@@ -1,5 +1,5 @@
 {
-  const $ = (s) => document.querySelector(s), TIPO = { 'content-type': 'application/json' }, espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  const $ = (s) => document.querySelector(s), TIPO = { 'content-type': 'application/json' }, VERSION = new URL(document.currentScript.src).search, espera = (ms) => new Promise((r) => setTimeout(r, ms));
   const { srv, poner, retocar } = MOTOR.arrancar(), pases = {}, ID = {}, CLAVE = {}, marcos = {}; let actual = 'inicio', tCartel, viendo = null, clave = '', respaldo = '', carpeta = '';
   const contenido = (v, n) => `%PDF-demo ${v}/${n}`;
   const pedir = async (metodo, ruta, cuerpo, quien) => { const c = /^\/v\/([^/]+)/.exec(ruta)?.[1], r = await srv.pedir(metodo, ruta, cuerpo && (typeof cuerpo === 'string' ? cuerpo : JSON.stringify(cuerpo)), { ...TIPO, ...(quien ? { 'x-quien': quien } : {}), ...(c && pases[c] ? { cookie: pases[c] } : {}) }); if (c && r.h['set-cookie']) pases[c] = r.h['set-cookie'].split(';')[0]; return r; };
@@ -30,18 +30,23 @@
     for (const id of Object.values(ID)) retocar(id, (w) => { w.historial.sort((a, b) => Date.parse(a.cuando) - Date.parse(b.cuando)); });
     poner(null); clave = CLAVE.cancun; respaldo = ID.cancun;
   }
-  const marco = (k, src) => { marcos[k]?.remove(); const f = marcos[k] = document.createElement('iframe'); f.id = k; f.title = { pasajero: 'Lo que ve el pasajero', vendedor: 'Lo que ve el vendedor', respaldo: 'Historial y respaldo' }[k]; f.allow = 'clipboard-write'; f.src = src; f.dataset.src = src; $('#pantallas').append(f); };
+  const marco = (k, src) => { marcos[k]?.remove(); const f = marcos[k] = document.createElement('iframe'); f.id = k; f.title = { pasajero: 'Lo que ve el pasajero', vendedor: 'Lo que ve el vendedor', respaldo: 'Historial y respaldo' }[k]; f.allow = 'clipboard-write'; f.src = src; f.dataset.src = src; f.hidden = k !== actual; $('#pantallas').append(f); return f; };
+  const direccion = (k) => ({ pasajero: `pasajero.html${VERSION}#v/${clave}`, vendedor: `vendedor.html${VERSION}${carpeta && '#' + carpeta}`, respaldo: `respaldo.html${VERSION}#${respaldo}` })[k];
+  async function adelantar() {
+    for (const k of ['pasajero', 'vendedor', 'respaldo']) if (!marcos[k]) { const f = marco(k, k === 'vendedor' ? 'vendedor.html' + VERSION : direccion(k)); await Promise.race([new Promise((r) => { f.onload = r; }), espera(15000)]); }
+    for (const v of ['cancun', 'porto', 'puntacana']) for (const n of PAPELES[v].nombres) await dibujo(v + '/' + n).catch(() => espera(3000));
+  }
   function ir(k) {
-    actual = k; const src = { pasajero: 'pasajero.html#v/' + clave, vendedor: 'vendedor.html' + (carpeta && '#' + carpeta), respaldo: 'respaldo.html#' + respaldo }[k];
+    actual = k; const src = direccion(k);
     if (src && (k === 'respaldo' || !marcos[k] || (marcos[k].dataset.src !== src && (k === 'pasajero' || carpeta)))) marco(k, src); else if (src) marcos[k].contentWindow.postMessage('recargar', '*');
     $('#inicio').hidden = k !== 'inicio'; for (const [n, f] of Object.entries(marcos)) f.hidden = n !== k;
     document.querySelectorAll('nav button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.ir === k));
   }
-  document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-ir]'); if (b) listo.then(() => { const deInicio = !!b.closest('#inicio'); if (deInicio) { clave = CLAVE.cancun; respaldo = ID.cancun; } carpeta = deInicio ? ID.porto : ''; ir(b.dataset.ir); }); });
-  const dibujo = (k) => DIBUJOS[k];
-  const dibujos = new Promise((ok, mal) => { const s = document.createElement('script'); s.src = 'dibujos.js'; s.onload = ok; s.onerror = () => mal(new Error('No bajaron los documentos')); document.body.append(s); }); dibujos.catch(() => {});
-  function aPdf(k) {
-    const { a, h, b } = dibujo(k), img = atob(b), p = [], pos = []; let n = 0; const mas = (s) => { p.push(s); n += s.length; }, obj = (i, s) => { pos[i] = n; mas(`${i} 0 obj\n${s}\nendobj\n`); };
+  document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-ir]'); if (!b) return; b.classList.add('espera'); listo.then(() => { b.classList.remove('espera'); const deInicio = !!b.closest('#inicio'); if (deInicio) { clave = CLAVE.cancun; respaldo = ID.cancun; } carpeta = deInicio ? ID.porto : ''; ir(b.dataset.ir); }); });
+  const bajados = {};
+  const dibujo = (k) => bajados[k] ??= new Promise((ok, mal) => { const [v, n] = k.split('/'), s = document.createElement('script'); s.src = `doc-${v}-${PAPELES[v].nombres.indexOf(n) + 1}.js${VERSION}`; s.onload = () => ok(DIBUJOS[k]); s.onerror = () => { delete bajados[k]; s.remove(); mal(new Error('No bajó ' + k)); }; document.body.append(s); });
+  function aPdf({ a, h, b }) {
+    const img = atob(b), p = [], pos = []; let n = 0; const mas = (s) => { p.push(s); n += s.length; }, obj = (i, s) => { pos[i] = n; mas(`${i} 0 obj\n${s}\nendobj\n`); };
     mas('%PDF-1.4\n'); obj(1, '<</Type/Catalog/Pages 2 0 R>>'); obj(2, '<</Type/Pages/Kids[3 0 R]/Count 1>>'); obj(3, '<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>');
     obj(4, `<</Type/XObject/Subtype/Image/Width ${a}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.length}>>\nstream\n${img}\nendstream`); const c = 'q 595 0 0 842 0 0 cm /I Do Q'; obj(5, `<</Length ${c.length}>>\nstream\n${c}\nendstream`);
     return cerrarPdf(p, pos, n, mas);
@@ -62,8 +67,13 @@
     if (enClaude) { const d = await Promise.race([enClaude, espera(4000)]); try { if (!d) throw {}; await d.save({ filename: nombre, data: blob }); cartel('Se descargó ' + nombre + '.'); } catch (x) { if (x.code === 'declined') return; if (k) abrir(k, nombre); cartel(k ? 'Desde acá no se puede descargar. Mantené apretada la imagen para guardarla.' : 'Desde acá no se puede descargar.'); } return; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); cartel('Se descargó ' + nombre + '.');
   }
-  function abrir(k, nombre) { viendo = { k, nombre }; const i = $('#visor img'); i.className = ''; i.src = 'data:image/jpeg;base64,' + dibujo(k).b; i.alt = nombre; $('#visor strong').textContent = nombre.replace('.pdf', ''); if (!$('#visor').open) $('#visor').showModal(); $('#visor .papel').scrollTo(0, 0); }
-  $('#cerrar').onclick = () => $('#visor').close(); $('#bajar').onclick = () => bajar(viendo.nombre, aPdf(viendo.k), viendo.k); $('#visor img').onclick = (ev) => ev.target.classList.toggle('grande');
+  function abrir(k, nombre) {
+    viendo = { k, nombre }; const i = $('#visor img'), p = $('#visor .papel p'), este = viendo; i.className = ''; i.hidden = true; i.alt = nombre; p.hidden = false; p.textContent = 'Abriendo el documento…';
+    dibujo(k).then((d) => { if (viendo === este) { i.src = 'data:image/jpeg;base64,' + d.b; i.hidden = false; p.hidden = true; } }, () => { p.textContent = 'No se pudo abrir. Fijate si tenés señal y probá de nuevo.'; });
+    $('#visor strong').textContent = nombre.replace('.pdf', ''); if (!$('#visor').open) $('#visor').showModal(); $('#visor .papel').scrollTo(0, 0);
+  }
+  async function bajarPapel(k, nombre) { const t = setTimeout(() => cartel('Bajando ' + nombre + '…'), 400); let d; try { d = await dibujo(k); } catch { return cartel('No se pudo bajar. Fijate si tenés señal y probá de nuevo.'); } finally { clearTimeout(t); } return bajar(nombre, aPdf(d), k); }
+  $('#cerrar').onclick = () => $('#visor').close(); $('#bajar').onclick = () => bajarPapel(viendo.k, viendo.nombre); $('#visor img').onclick = (ev) => ev.target.classList.toggle('grande');
   $('#visor').onclick = $('#pasan').onclick = (ev) => { if (ev.target === ev.currentTarget || ev.target.closest('[data-c]')) ev.currentTarget.close(); };
   function contar(titulo, texto, link) { $('#pasan h2').textContent = titulo; $('#pasan p').textContent = texto; $('#pasan .acc').innerHTML = '<button class="btn lleno" data-c>Entendido</button>'; if (link) { const a = document.createElement('a'); a.className = 'btn texto'; a.target = '_blank'; a.rel = 'noopener'; a.href = link; a.textContent = 'Abrir WhatsApp'; $('#pasan .acc').append(a); } $('#pasan').showModal(); }
   const PIDE = {
@@ -77,9 +87,9 @@
       if (p[1] === 'respaldo') { respaldo = p[2]; return ir('respaldo'); }
       if (p[1] === 'v' && p.length === 3) { clave = p[2]; return ir('pasajero'); }
       const r = await pedir('GET', u.pathname + u.search), t = r.t, k = /^%PDF-demo (.+)$/.exec(t)?.[1]; if (!k) return cartel(r.s >= 400 ? JSON.parse(t).error : 'En la demo sólo se abren los papeles de ejemplo.');
-      const n = k.split('/')[1]; await dibujos; return u.searchParams.has('bajar') ? bajar(n, aPdf(k), k) : abrir(k, n);
+      const n = k.split('/')[1]; return u.searchParams.has('bajar') ? bajarPapel(k, n) : abrir(k, n);
     },
   };
   addEventListener('message', async (ev) => { const d = ev.data?.carpeta, puerto = ev.ports[0]; if (!d || !puerto || !Object.values(marcos).some((f) => f.contentWindow === ev.source) || !Object.hasOwn(PIDE, d.pide)) return; let r; try { r = await PIDE[d.pide](d); } catch (x) { console.error(x); cartel('Algo falló. Probá de nuevo.'); } puerto.postMessage(r ?? null); });
-  const listo = preparar(); listo.then(() => ir('inicio'), (x) => { console.error(x); cartel('No pude armar la demo. Volvé a abrirla.'); });
+  const listo = preparar(); removeEventListener('click', self.temprano); listo.then(() => { ir('inicio'); self.PIDIO?.click(); adelantar(); }, (x) => { console.error(x); cartel('No pude armar la demo. Volvé a abrirla.'); });
 }

@@ -36,7 +36,7 @@ addEventListener('message', (ev) => { if (ev.data?.carpeta && ev.ports[0] && ev.
 document.addEventListener('click', (ev) => {
   const a = ev.target.closest('a[href]'), h = a?.getAttribute('href') || ''; if (!a || h.startsWith('#')) return;
   ev.preventDefault();
-  if (h === '/') location.href = 'vendedor.html'; else if (h === '/destinos') location.href = 'destinos.html'; else hablar({ pide: 'abrir', ruta: h });
+  if (h === '/') location.href = 'vendedor.html' + location.search; else if (h === '/destinos') location.href = 'destinos.html' + location.search; else hablar({ pide: 'abrir', ruta: h });
 }, true);
 const preguntar = (t) => new Promise((ok) => { const q = document.createElement('dialog'); q.className = 'pregunta'; q.innerHTML = '<p></p><div class="acc"><button class="btn lleno" value="si">Sí</button><button class="btn texto" value="">Cancelar</button></div>'; q.firstChild.textContent = t; q.onclick = (ev) => { const b = ev.target.closest('button'); if (b) { q.close(b.value); } }; q.onclose = () => { q.remove(); ok(q.returnValue === 'si'); }; document.body.append(q); q.showModal(); });
 async function papeles(id, subir) {

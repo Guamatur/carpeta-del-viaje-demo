@@ -31,6 +31,7 @@ html,body{height:100%}body{display:grid;grid-template-rows:auto minmax(0,1fr)}
 nav{background:#000;color:#fff}nav div{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
 nav button{border:0;background:none;color:#fff;min-height:48px;padding:6px 2px;font-size:14px;font-weight:600;border-bottom:4px solid transparent}nav button[aria-pressed=true]{border-color:var(--marca)}nav :focus-visible{outline-color:#fff;outline-offset:-4px}
 #pantallas{position:relative;min-height:0}#pantallas>*{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+#pantallas>iframe{background:none}#abriendo{display:grid;place-items:center;font-weight:600}.espera{opacity:.55}
 #inicio{overflow-y:auto}.foto{display:block;width:100%;height:clamp(170px,30vh,300px)}
 .franja{background:var(--marca);color:#fff}.franja>div{max-width:860px;margin:0 auto;padding:20px 22px 26px}.franja svg{height:30px;display:block;margin-bottom:18px}.franja p{margin-top:10px;font-size:17px;max-width:56ch}
 .pasos{max-width:860px;margin:0 auto;padding:8px 22px 20px}.pasos li{padding:20px 0;border-bottom:1px solid var(--gris);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center}.pasos p{margin-top:4px;max-width:58ch}.pasos .btn{min-width:150px;text-align:center}
@@ -43,7 +44,7 @@ nav button{border:0;background:none;color:#fff;min-height:48px;padding:6px 2px;f
 @media(min-width:921px){#pasajero{max-width:430px;inset:20px auto auto 50%!important;transform:translateX(-50%);height:calc(100% - 40px)!important;border:10px solid #000!important;border-radius:44px}#pantallas{background:var(--fondo)}}
 </style></head>
 <body><nav aria-label="Partes de la demo"><div><button data-ir="inicio">Inicio</button><button data-ir="pasajero">Pasajero</button><button data-ir="vendedor">Vendedor</button><button data-ir="respaldo">Respaldo</button></div></nav>
-<div id="pantallas"><main id="inicio">
+<div id="pantallas"><p id="abriendo">Abriendo…</p><main id="inicio">
 <svg class="foto" viewBox="0 0 364 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="var(--fondo)" d="M-600 0h1600v150H-600z"/><circle cx="250" cy="82" r="42" fill="var(--marca)"/><path d="M34 52c50-26 96-32 150-24" fill="none" stroke="var(--marca2)" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/><path fill="var(--marca2)" d="M206 32l-26-12 5 11-13 3 13 3-3 10z"/><path fill="var(--marca2)" opacity=".35" d="M-600 110h600v-6c50-34 92-30 140-8 60 26 130 4 224-14h640v68H-600z"/><path fill="var(--marca2)" d="M-600 128H0c70-28 130-12 190-2 64 10 116-6 174-20h640v44H-600z"/><path fill="var(--marca)" d="M-600 143H0c90-20 220 10 364-8h640v15H-600z"/></svg>
 <div class="franja"><div><svg role="img" aria-label="Guamatur Viajes" id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1975.6 467.3">
   <defs>
@@ -78,6 +79,8 @@ nav button{border:0;background:none;color:#fff;min-height:48px;padding:6px 2px;f
 <li><div><h2>Pasá del lado del vendedor</h2><p>La carpeta de Porto de Galinhas tiene errores. Mirá qué marcó el sistema y subí los papeles que faltan.</p></div><button class="btn lleno" data-ir="vendedor">Revisar una carpeta</button></li>
 <li><div><h2>Mirá qué quedó anotado</h2><p>Lo que hiciste como Julieta está en el respaldo, con fecha y hora.</p></div><button class="btn lleno" data-ir="respaldo">Ver el respaldo</button></li></ol>
 <p class="pie sub">Es un prototipo. Las personas, las empresas, los importes y los documentos son inventados. Lo que toques queda sólo en tu pantalla y se borra al cerrarla.</p></main></div>
-<dialog id="visor" aria-label="Documento"><header><strong></strong><button class="btn lleno" id="bajar">Descargar</button><button class="btn" id="cerrar">Cerrar</button></header><div class="papel"><img alt=""></div></dialog>
+<dialog id="visor" aria-label="Documento"><header><strong></strong><button class="btn lleno" id="bajar">Descargar</button><button class="btn" id="cerrar">Cerrar</button></header><div class="papel"><p></p><img alt="" hidden></div></dialog>
 <dialog id="pasan"><h2></h2><p></p><div class="acc"></div></dialog><div id="cartel" role="status" hidden></div>
-<script src="viajes.js"></script><script src="motor.js"></script><script src="demo.js"></script></body></html>
+<script>self.temprano = (ev) => { const b = ev.target.closest('[data-ir]'); if (b) { self.PIDIO = b; b.classList.add('espera'); } }; addEventListener('click', temprano);   // si tocan antes de que termine de cargar, el toque no se pierde
+</script>
+<script src="viajes.js?v=defea53b"></script><script src="motor.js?v=defea53b"></script><script src="demo.js?v=defea53b"></script></body></html>
