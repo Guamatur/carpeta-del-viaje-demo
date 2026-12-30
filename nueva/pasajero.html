@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es-UY"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Tu viaje, Guamatur Viajes</title>
+<meta name="theme-color" content="#cd0039"><meta property="og:title" content="Tu viaje, Guamatur Viajes"><meta property="og:description" content="Vuelos, hotel y archivos en un solo lugar.">
+<link rel="icon" href="data:,"><style>:root{--marca:#cd0039;--marca2:#981632;--fondo:#fcf6eb;--alerta:#cd0039;--alerta2:#981632}@font-face{font-family:Texto;src:url(letra.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--gris:#efefef;--suave:#4d4d4d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:#fff;color:#000;font:500 1rem/1.5 Texto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--marca);outline-offset:2px}
+h1{font-size:clamp(1.75rem,3.2vw,2.5rem);line-height:1.08;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:1.3125rem;line-height:1.25;font-weight:700}
+.sub{color:var(--suave);font-size:0.9375rem}
+.btn{display:inline-block;min-height:44px;border-radius:10px;padding:9px 18px;font-weight:600;border:1.5px solid #000;background:#fff;text-decoration:none;color:#000}
+.btn:hover:not(:disabled){background:var(--gris)}
+.btn.lleno{background:var(--marca);border-color:var(--marca);color:#fff}
+.btn.lleno:hover:not(:disabled){background:var(--marca2);border-color:var(--marca2)}
+.btn.texto{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:3px;padding-inline:4px;font-weight:500}
+input,textarea,select{width:100%;border:1.5px solid #8a8a8a;border-radius:10px;padding:9px 12px;background:#fff;min-height:44px}
+textarea{resize:vertical;line-height:1.5;display:block}
+label>span{display:block;font-size:0.875rem;font-weight:600;margin-bottom:4px}
+.error{color:var(--alerta2);font-weight:600}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#cartel{pointer-events:none;position:fixed;left:16px;right:16px;bottom:20px;width:fit-content;max-width:560px;margin-inline:auto;background:#000;color:#fff;border-radius:12px;padding:13px 20px;font-weight:600;z-index:9}
+html,body{overscroll-behavior-y:none}</style>
+<style>
+body{display:flex;flex-direction:column;background:#fff}
+.rueda{flex:1;overflow-y:auto;scrollbar-width:none}
+.ancho{max-width:640px;margin-inline:auto}
+.foto{display:block;width:100%;height:auto;max-height:240px;background:var(--marca);margin-bottom:-1px}
+.franja{background:var(--marca);color:#fff}
+.franja .ancho{padding:18px 22px 24px}
+.franja img{height:26px;display:block;margin-bottom:18px}
+.franja h1{font-size:2rem;overflow-wrap:anywhere}.franja p{margin-top:8px;font-size:0.9375rem}.franja .falta{font-weight:700}
+form{padding:22px}#socorro .sub{margin-top:14px}form label{font-weight:700;font-size:1.125rem;display:block}form label+.sub{margin-top:4px}#mas label{margin-top:16px}
+#cod,#ape{margin-top:12px;height:58px;font-size:1.5rem;font-weight:700;text-align:center}#cod{letter-spacing:.12em}#ape{margin-top:8px;font-size:1.25rem}
+form .btn{width:100%;margin-top:14px;min-height:52px;text-align:center}form .error{margin-top:12px}#priv{margin-top:26px;font-size:0.875rem}#priv a{color:var(--marca2)}.wa{margin-top:14px}
+.grande{font-size:1.25rem;font-weight:700;line-height:1.3}.grande+p{margin-top:8px}.tira{background:#000;color:#fff;padding:10px 22px;font-size:0.9375rem;text-align:center}.tira select{width:auto;max-width:100%;min-height:36px;padding:4px 8px;color:#000;margin-left:6px}
+.es-hoy{background:var(--fondo);border-radius:14px;padding-bottom:14px;margin-top:18px}.es-hoy h2{color:var(--marca2)}.es-hoy p{margin-top:6px}.es-hoy li{border-color:#e6dccb!important}.ojo{display:block;font-weight:700;margin-top:4px}.pie{padding:10px 22px 0}
+.pasados{padding:14px 22px 0}.pasados summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}.pasados .dia{padding-inline:0}.deotros{padding-inline:0}.deotros+.sub{margin-top:14px}
+.arch+.sub{margin-top:14px}.tel{background:var(--fondo);border-radius:14px;padding:16px 18px;margin:12px 0 8px}.tel .btn{margin-top:12px}.tel .btn.texto{margin-left:-5px}.yo{margin-top:34px;padding-top:14px;border-top:1px solid var(--gris)}
+.dia{padding:20px 22px 2px}.dia h2{font-size:1.0625rem}.dia h2::first-letter{text-transform:uppercase}
+.h:empty::before{content:"00:00";visibility:hidden}.dia .s .abrir{padding:0;font-size:inherit}
+.dia li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--gris)}
+.dia li:last-child{border:0}.h{font-weight:700;color:var(--marca);font-variant-numeric:tabular-nums}
+.dia .s{display:block;font-size:0.9375rem;color:var(--suave);overflow-wrap:anywhere}
+.tele{color:var(--marca2);font-weight:600;white-space:nowrap;text-underline-offset:3px;padding-block:12px}.abrir{display:inline-block;border:0;background:none;text-decoration:underline;padding:10px 18px 10px 0;font-size:0.9375rem;font-weight:600;color:var(--marca2);text-underline-offset:3px}
+.hoja{padding:22px}.hoja h2{margin-bottom:8px}.hoja h2:not(:first-child){margin-top:26px}
+.arch li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid var(--gris);padding:8px 0}
+.arch a{color:inherit}.arch .ver{text-decoration:none;padding:8px 0;font-weight:600}.arch .ver small{display:block;font-size:0.875rem;font-weight:500;color:var(--suave)}
+.avisos{padding:0 22px}.aviso.suave+.sub{margin-top:14px}.aviso{background:var(--marca2);color:#fff;border-radius:14px;padding:16px 18px;margin-top:16px}.aviso p{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600}.aviso small{display:block;font-size:0.875rem;margin-top:4px}.aviso .btn{margin-top:12px}.aviso.suave{background:var(--fondo);color:#000}
+.oferta{padding:22px;border-top:8px solid var(--gris);margin-top:14px}.oferta p{margin-top:4px}.dos{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px!important}
+.dos+.sub{margin-top:8px!important}.inc{margin-top:8px}.inc li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:8px 0;align-items:center}
+.pron{margin:6px 0 4px}.pron li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:10px;padding:7px 0;border-bottom:1px solid var(--gris);font-size:0.9375rem}.hoja .sub+p{margin-top:10px}
+.cons li{padding:9px 0;border-bottom:1px solid var(--gris)}.cons li:last-child{border:0}
+.pas li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--gris)}.pas .s{display:block;font-size:0.875rem;color:var(--suave)}.pas .ya{font-size:0.875rem;font-weight:700;color:var(--marca2)}
+.barra{border-top:1px solid var(--gris);background:#fff;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.barra .ancho{display:flex;flex-wrap:wrap}
+.barra button{flex:1 1 0;min-width:min-content;border:0;background:none;padding:10px 4px 6px;font-size:0.8125rem;font-weight:600;display:grid;justify-items:center;gap:3px;color:var(--suave);min-height:58px;position:relative}.barra .nuevo{position:absolute;top:5px;left:50%;margin-left:5px;padding:0 6px;border-radius:99px;font-size:0.6875rem}
+.barra button[aria-pressed=true]{color:var(--marca)}.nuevo{display:inline-block;background:var(--marca);color:#fff;border-radius:7px;padding:1px 7px;font-size:0.75rem;font-weight:700;line-height:1.5;vertical-align:middle}
+.tarda{animation:ver 1ms 12s both}@keyframes ver{from{visibility:hidden}}.avisos .tel{margin:16px 0 0}
+@media(max-height:480px),(max-width:300px){.foto{display:none}}
+@media print{body{display:block;height:auto}.rueda{overflow:visible}.barra,.foto,.oferta,.abrir,.aviso .btn{display:none!important}.franja{background:none;color:#000}.dia{break-inside:avoid}.aviso,.aviso.suave{background:none;color:#000;border:1.5px solid #000}.sub,.dia .s,.h{color:#000}}
+</style></head>
+<body data-doc="Cédula o pasaporte" data-ayuda="En la cédula, contá también el que va después del guion: 1.234.*567-8*" data-entero="En la cédula, con el que va después del guion." data-pais="Uruguay"><main class="rueda" id="cont" tabindex="-1"><p class="hoja ancho">Abriendo tu viaje…</p><p class="hoja ancho tarda">Está demorando más de lo normal. <a href="">Volver a cargar</a>. Si sigue igual, probá desde otro teléfono o pedile los archivos a tu vendedor.</p><noscript><p class="hoja ancho">Para ver tu viaje, abrí este link en el navegador del teléfono, con JavaScript prendido.</p></noscript></main><nav class="barra" id="barra" hidden></nav>
+<script type="module">
+if(parent===self)location.replace('./');
+const DEMO=parent.DEMO||parent.parent?.DEMO,ROL=frameElement?.dataset.rol||parent.frameElement?.dataset.rol,fetch=(ruta,o)=>DEMO.pedir(ROL,ruta,o),verPapel=(ruta)=>DEMO.abrir(ROL,ruta);
+const elegirPapeles=async(id,uno,listo)=>{const l=await DEMO.papeles(ROL,id,uno);if(l.length)listo(l.map((p)=>new File([p.contenido],p.nombre,{type:'application/pdf'})));};
+document.addEventListener('click',(ev)=>{
+const a=ev.target.closest?.('a[href]'),h=a?.getAttribute('href')||'';if(!a||h.startsWith('#'))return;
+ev.preventDefault();if(a.hasAttribute('download'))ev.stopPropagation();
+if(h==='/destinos')location.href='destinos.html'+location.search;else DEMO.abrir(ROL,h);
+},true);
+const M_publico_iconos=(()=>{
+const D={
+vuelo:'<path d="M21 4.5c-1-1-2.600-.8-3.500.1L14 8 5 5.500 3.500 7l7 4-3.300 3.500-2.700-.4L3.300 15.300l3.400 2 2 3.400 1.200-1.200-.4-2.700L13 13.500l4 7 1.500-1.500L16 10l3.400-3.500c.9-.9 2.600-1 1.600-2z"/>',
+hotel:'<path d="M3 19V6M3 15h18v4M21 15v-2a4 4 0 0 0-4-4h-6v6"/><circle cx="7" cy="11.500" r="1.800"/>',
+auto:'<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="7.500" cy="17" r="2"/><circle cx="16.500" cy="17" r="2"/>',
+barco:'<path d="M3 17h18l-2.500 4h-13zM11 3v11H4zM13 6l6 8h-6z"/>',
+bus:'<path d="M5 17V6h14v11zM5 12h14"/><circle cx="8.500" cy="18.500" r="1.500"/><circle cx="15.500" cy="18.500" r="1.500"/>',
+seguro:'<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/>',
+excursion:'<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/>',
+entrada:'<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v10"/>',
+factura:'<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/>',
+mapa:'<path d="M12 21c4-5 7-8 7-12a7 7 0 0 0-14 0c0 4 3 7 7 12z"/><circle cx="12" cy="9" r="2.500"/>',
+charla:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
+};
+D.cotizacion='<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 9l2 2 4-4M9 15h6"/>';
+D.traslado=D.auto;D.destino=D.excursion;D.otro=D.factura;D.archivos=D.factura;
+const icono=(n)=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${D[n]||D.otro}</svg>`;
+const e=(s)=>String(s??'').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function pedir(ruta,metodo='GET',datos,mas={}){
+let r;
+try{r=await fetch(ruta,{method:metodo,signal:metodo==='GET'?AbortSignal.timeout?.(/^\/v\//.test(ruta)?25_000:90_000):undefined,headers:{...(datos?{'content-type':'application/json'}:{}),...mas},body:datos instanceof Blob?datos:datos&&JSON.stringify(datos)});}catch{throw new Error('No hay conexión. Probá de nuevo.');}
+const x=await r.json().catch(()=>({}));
+if(!r.ok)throw Object.assign(new Error(x.error||'Algo falló. Probá de nuevo.'),{codigo:r.status,datos:x,motivo:r.headers.get('x-motivo')||''});
+const cuando=Number(r.headers.get('x-guardado'));if(cuando)x.guardado=cuando;
+return x;
+}
+async function agencia(...a){try{return await pedir(...a);}catch(x){if(x.codigo===401){location.assign('/ingreso?a='+encodeURIComponent(location.pathname)+location.hash);await new Promise(()=>{});}throw x;}}
+return{icono,e,pedir,agencia};
+})();
+const M_publico_guardado=(()=>{
+const sePuede=()=>true,barrer=async()=>{},deMuchos=(nombres,lista)=>nombres.length>9&&lista.length>25;
+const guardado=async(clave)=>DEMO.guardado(clave),guardar=(clave,lista,muchos,borrar,avance)=>DEMO.guardar(clave,lista,avance),borrarGuardado=async(clave)=>DEMO.olvidar(clave);
+return{sePuede,barrer,deMuchos,guardado,guardar,borrarGuardado};
+})();
+const{icono,e,pedir}=M_publico_iconos;
+const{deMuchos,barrer,borrarGuardado,guardado,guardar,sePuede}=M_publico_guardado;
+const $=(s)=>document.querySelector(s),[,modo,clave]=('/'+location.hash.slice(1)).split('/'),VISTA=modo==='vista';
+let D=null,vista='viaje',traido=0,pintado='',insistio=false,G=null,recienGuardo=false,fallas=0,recien=false,confirmando=false,como=(modo==='vista'&&sessionStorage.getItem('como '+clave))||'';
+const mirando=()=>VISTA||D?.interno,TEXTO=document.body.dataset;
+const FOTO=`<svg class="foto" viewBox="0 0 364 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="var(--fondo)" d="M0 0h364v150H0z"/><circle cx="250" cy="82" r="42" fill="var(--marca)"/><path d="M34 52c50-26 96-32 150-24" fill="none" stroke="var(--marca2)" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/><path fill="var(--marca2)" d="M206 32l-26-12 5 11-13 3 13 3-3 10z"/><path fill="var(--marca2)" opacity=".35" d="M0 104c50-34 92-30 140-8 60 26 130 4 224-14v68H0z"/><path fill="var(--marca2)" d="M0 128c70-28 130-12 190-2 64 10 116-6 174-20v44H0z"/><path fill="var(--marca)" d="M0 143c90-20 220 10 364-8v15H0z"/></svg>`;
+const TAPA=(h,p)=>`${FOTO}<div class="franja"><div class="ancho"><img src="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMiIgZGF0YS1uYW1lPSJMYXllciAyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTc1LjYgNDY3LjMiPgogIDxkZWZzPgogICAgPHN0eWxlPgogICAgICAuY2xzLTEgewogICAgICAgIGZpbGw6ICNmZmY7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxnIGlkPSJMYXllcl8xLTIiIGRhdGEtbmFtZT0iTGF5ZXIgMSI+CiAgICA8Zz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMCw0NjcuM2g0NjcuM1YwSDB2NDY3LjNoMFpNNDkuOCw0OS44aDM2Ny44djM2Ny44SDQ5LjhWNDkuOFoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNzQ1LjYsOTAuN2MtNy4xLTYuNy0xNS40LTEyLTI0LjctMTUuNi05LjMtMy44LTE5LjMtNS42LTMwLjEtNS44LTguOSwwLTE4LjIsMS41LTI3LjYsNC41LTkuNCwzLTE4LjIsNy44LTI2LjYsMTQuNS04LjMsNi43LTE1LjEsMTUuNS0yMC40LDI2LjUtNS4yLDEwLjktNy44LDIzLjgtNy44LDM4LjhzMy40LDI3LjcsMTAuMiwzOS45YzYuNywxMi4zLDE2LjIsMjIuMiwyOC40LDI5LjYsMTIuMiw3LjUsMjUuNiwxMS41LDQwLjUsMTIuMiwxMy4xLDAsMjYuOC0zLjQsNDEuMy0xMC4zdi0zMC4zYy0xNC44LDguNi0yNy42LDEyLjktMzguNSwxMi45cy0xOS43LTIuNC0yNy41LTcuMWMtNy43LTQuOC0xMy43LTExLTE3LjktMTguNnMtNi41LTE1LjQtNi45LTIzLjNjMC0xLjktLjItMy43LS43LTUsLjEtMTMuMiwyLjgtMjQuMSw3LjktMzIuNSw1LjItOC41LDExLjctMTQuNywxOS44LTE4LjVzMTctNS43LDI2LjctNS43LDE2LjMsMi4zLDIzLjgsNi45YzcuNSw0LjcsMTMuNCwxMS4zLDE3LjgsMjAsNC41LDguOCw2LjksMTguOSw3LjEsMzAuNHY3Ny45YzAsOS40LTIuMywxNy43LTYuOSwyNS00LjYsNy4yLTExLDEyLjgtMTkuMiwxNi44LTguMiwzLjktMTcuNCw1LjktMjcuNSw1LjlzLTE0LjYtLjYtMjEuMi0xLjhjLTYuNi0xLjItMTQuOS0zLjMtMjUtNi4ybC03LjMsMjYuNWMxNy44LDYuMSwzNS45LDkuMiw1NC40LDkuMiwxNy41LS4yLDMxLjktMy42LDQzLjEtMTAuMywxMS4zLTYuNywxOS43LTE0LjgsMjUuMi0yNC4yLDUuNi05LjQsOS4zLTE4LjMsMTEtMjYuNywxLjktOC40LDIuOC0xNS40LDIuOC0yMC44di04MS43Yy0uNy0xMC41LTMuMS0yMC4zLTcuMi0yOS4yLTQuMS05LjEtOS44LTE2LjktMTYuOS0yMy43bC0uMS0uMloiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNOTA5LjcsMTY4LjdjLS44LDEwLjEtNC44LDE5LjEtMTIuMSwyN3MtMTYuNSwxMS45LTI3LjQsMTEuOWMtNi40LS4zLTEyLjQtMi0xOC4xLTUuMi01LjctMy4yLTEwLjQtNy43LTE0LTEzLjUtMy43LTUuOC01LjctMTIuNS02LjEtMjAuMnYtOTZoLTI5LjR2OTAuNmMwLDI0LDYuNiw0MS43LDE5LjcsNTMuNCwxMy4xLDExLjcsMjksMTcuOCw0Ny45LDE4LjcsMTMuMywwLDI1LjEtMywzNS43LTksMTAuNS01LjksMTguNi0xNC4xLDI0LjQtMjQuNiw1LjktMTAuNCw4LjctMjEuOSw4LjctMzQuNXYtOTQuNmgtMjkuM3Y5NmgwWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMTExLDkxLjNjLTYuOC02LjgtMTUuMi0xMi4yLTI1LjQtMTYtMTAuMS00LTIxLjUtNS45LTM0LjMtNS45cy0zMi45LDMuNy00NS42LDExYy0xMi42LDcuMy0yMi4yLDE3LjItMjguNywyOS42LTYuNCwxMi40LTkuNSwyNi4xLTkuNSw0MS4yczMuNywzMS40LDExLjQsNDQuMmM3LjUsMTIuOSwxNy40LDIyLjcsMjkuNSwyOS42LDEyLjIsNi45LDI0LjcsMTAuNCwzNy45LDEwLjQsNy40LS4zLDEzLjYtMSwxOC40LTIuM3M4LjUtMi42LDExLjMtNC4yLDcuNS00LjMsMTMuOC04LjN2LTM1LjFjLTExLjksMTQuOS0yNS41LDIyLjMtNDAuOCwyMi4zcy0xNy40LTIuMy0yNS40LTYuN2MtOC00LjUtMTQuNC0xMS0xOS4zLTE5LjZzLTcuMy0xOC43LTcuMy0zMC4zYy4yLTEyLjksMy4xLTIzLjUsOC44LTMxLjYsNS42LTguMSwxMi40LTEzLjksMjAuNC0xNy4zLDcuOS0zLjQsMTUuNi01LjEsMjIuOS01LjEsMTAuNSwwLDE5LjYsMS45LDI3LjMsNS42LDcuNywzLjcsMTMuOCw4LjgsMTguMSwxNS4zLDQuMiw2LjUsNi42LDEzLjgsNywyMS45djkyLjFoMzAuMnYtODkuNmMwLTkuNy0xLjctMTktNS4yLTI3LjctMy42LTguOC04LjUtMTYuNi0xNS4zLTIzLjNsLS4yLS4yWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMzQ4LjQsNzYuNWMtOC42LTQuOC0xNy44LTcuMS0yNy40LTcuMXMtMjAuNywyLjEtMjksNi41Yy04LjQsNC4yLTE0LjgsOS41LTE5LjEsMTUuOS0xMS40LTE0LjUtMjYuMS0yMS45LTQ0LTIyLjQtMTEuOSwwLTIyLjMsMi40LTMxLjQsNy40cy0xNiwxMS41LTIwLjgsMTkuNi03LjQsMTYuOS03LjYsMjYuMXYxMDkuNmgyOS4zdi05Ni44YzAtMTEuNCwyLTIwLjUsNi4xLTI3LjQsNC03LDEyLTEwLjYsMjMuNy0xMC44LDkuNiwwLDE3LDMuMiwyMiw5LjcsNC45LDYuNSw3LjUsMTUuMyw3LjUsMjYuNXY5OC44aDMwLjF2LTEwMC43YzAtOS4zLDIuNC0xNy40LDcuMS0yNC4yLDQuNy02LjcsMTIuNy0xMC4xLDI0LTEwLjEsMTAuMS4zLDE3LjQsMy45LDIxLjgsMTAuOCw0LjQsNi45LDYuNSwxNC43LDYuNSwyMy40djEwMC43aDI5LjN2LTEwOS42YzAtOS41LTIuNS0xOC4zLTcuNi0yNi41cy0xMi4xLTE0LjctMjAuNi0xOS40aC4xWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNTI4LjYsMTg1LjNjLTExLjgsMTQuOS0yNS41LDIyLjMtNDAuOCwyMi4zcy0xNy40LTIuMy0yNS40LTYuN2MtOC00LjUtMTQuNC0xMS0xOS4zLTE5LjZzLTcuNC0xOC43LTcuNC0zMC4zYy4zLTEyLjksMy4yLTIzLjUsOC44LTMxLjYsNS43LTguMSwxMi41LTEzLjksMjAuNC0xNy4zLDcuOS0zLjQsMTUuNi01LjEsMjIuOS01LjEsMTAuNSwwLDE5LjYsMS45LDI3LjQsNS42LDcuNywzLjcsMTMuNyw4LjgsMTgsMTUuM3M2LjYsMTMuOCw3LjEsMjEuOXY5Mi4xaDMwLjF2LTg5LjZjMC05LjctMS43LTE5LTUuMS0yNy43LTMuNC04LjgtOC42LTE2LjYtMTUuMy0yMy4zLTYuOC02LjgtMTUuMi0xMi4yLTI1LjQtMTYtMTAuMi00LTIxLjUtNS45LTM0LjMtNS45cy0zMywzLjctNDUuNiwxMS0yMi4yLDE3LjItMjguNywyOS42Yy02LjQsMTIuNC05LjYsMjYuMS05LjYsNDEuMnMzLjgsMzEuNCwxMS40LDQ0LjJjNy42LDEyLjksMTcuNCwyMi43LDI5LjUsMjkuNnMyNC43LDEwLjQsMzcuOSwxMC40YzcuNS0uMywxMy41LTEsMTguMy0yLjMsNC43LTEuMyw4LjYtMi42LDExLjQtNC4yLDIuOS0xLjYsNy40LTQuMywxMy43LTguM3YtMzUuM1oiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTYzNy4yLDMyLjFoLTI5LjF2MTUwLjFjMCw5LDEuNiwxNy4zLDQuOCwyNC44LDMuMyw3LjUsOC43LDEzLjUsMTYuMSwxOCw3LjMsNC42LDE2LjcsNi45LDI4LjEsNi45aDM2Ljl2LTI3LjdoLTM2LjFjLTYuOCwwLTExLjktMS41LTE1LjQtNC44LTMuNi0zLjItNS40LTcuMS01LjQtMTEuNXYtODcuNmg1Ni45di0yNy43aC01Ni45di00MC42bC4xLjFaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE4MjkuNCwxNjguN2MtLjcsMTAuMS00LjgsMTkuMS0xMi4xLDI3LTcuMyw3LjktMTYuNCwxMS45LTI3LjQsMTEuOS02LjQtLjMtMTIuNS0yLTE4LjItNS4ycy0xMC4yLTcuNy0xNC0xMy41Yy0zLjctNS44LTUuNy0xMi41LTYtMjAuMnYtOTZoLTI5LjR2OTAuNmMwLDI0LDYuNSw0MS43LDE5LjYsNTMuNCwxMy4xLDExLjcsMjkuMSwxNy44LDQ4LDE4LjcsMTMuMiwwLDI1LjEtMywzNS41LTksMTAuNi01LjksMTguNy0xNC4xLDI0LjUtMjQuNiw1LjgtMTAuNCw4LjgtMjEuOSw4LjgtMzQuNXYtOTQuNmgtMjkuM3Y5NmgwWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xOTY2LjUsNjkuM2MtOS43LDAtMTguMSwyLTI1LjEsNi4yLTcuMSw0LjEtMTIuNiw5LjItMTYuNCwxNS42di0xOC40aC0yNy45djE1OS4zaDI5LjR2LTgzLjhjLjQtMTIuNCwzLjgtMjQsMTAuMi0zNC45LDYuNC0xMC45LDE3LTE2LjMsMzItMTYuM2g2Ljl2LTI3LjdoLTkuMVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTAxMS4xLDM4My4yYy03LjIsMjMuMS0xMC44LDM2LjEtMTAuOCwzOS4zaC0xLjRjMC0zLjItMy42LTE2LjgtMTAuOC00MC43LTcuMi0yMy45LTEwLjgtMzcuOC0xMC44LTQxLjhoLTI1LjZjMCwzLjksNS43LDIxLjQsMTcsNTIuMywxMS4zLDMxLDE3LDQ4LjUsMTcsNTIuNmgyMi4yYzAtNC4zLDYuMS0yMS44LDE4LjQtNTIuNCwxMi4zLTMwLjYsMTguNC00OC4yLDE4LjQtNTIuNmgtMjIuN2MwLDUuOC0zLjYsMjAuMi0xMC44LDQzLjJsLS4xLjFaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEwOTAuMiwzNDBjLjcsMTMuOCwxLDMwLjQsMSw1MC4xcy0uNCwzOC4yLTEsNTQuOWgyMi44Yy0uNy0xNi4zLTEtMzQuNi0xLTU0LjlzLjQtMzYuNSwxLTUwLjFoLTIyLjhaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEyMjYuNywzNDBoLTMwLjVjMCwzLjMtNi4zLDIxLjEtMTguOCw1My40cy0xOC44LDQ5LjUtMTguOCw1MS42aDI0LjNjMC0zLjgsMi41LTEzLjksNy42LTMwLjJoMzcuMmM0LjksMTYuNiw3LjMsMjYuNiw3LjMsMzAuMmgyNS44YzAtMi45LTUuNy0yMC40LTE3LjEtNTIuNHMtMTcuMS00OS41LTE3LjEtNTIuNmguMVpNMTE5NC4yLDM5OS40YzkuNS0yNy45LDE0LjMtNDIuOSwxNC4zLTQ1aDEuM2MwLDIuMyw0LjYsMTcuMywxMy44LDQ1aC0yOS40WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMzMwLDQwMWMwLDEyLjMtMi4zLDIwLjYtNi45LDI1LTMuMiwzLjEtOC4zLDQuNi0xNS4zLDQuNnMtNy4yLS44LTEwLjgtMi40bC0xLjUsMTcuM2M0LjcsMS4xLDkuNCwxLjcsMTQuMSwxLjcsMTMuMiwwLDIyLjktMy4yLDI5LjEtOS43LDcuNC03LjUsMTEtMjAuMiwxMS0zOC4xcy4zLTQzLjMsMS01OS4zaC0yMmMuOCwxNi4xLDEuMiwzNi40LDEuMiw2MWwuMS0uMVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTQyNi44LDM5OGMxMS40LDAsMjMuNS4zLDM2LC44di0xNi44Yy0xMi44LjYtMjQuOC45LTM2LC45LDAtMTAuMi0uMy0xOS0uOC0yNi40LDEzLjEsMCwyNy43LjQsNDMuOSwxLjNsLjktMTcuN2gtNjUuNWMuNywxMy44LDEsMzAuNSwxLDUwLjFzLS40LDM4LjctMSw1NC45aDY4LjZsLjYtMTcuN2MtMTYuNy45LTMyLjQsMS40LTQ3LjEsMS40LS40LTkuNS0uNi0xOS43LS42LTMwLjZ2LS4yWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNTY0LjEsMzgyYy04LjctMy41LTE0LjMtNi4yLTE2LjktOC4xLTMtMi4zLTQuNC01LjItNC40LTguOCwwLTYuOCw2LjMtMTAuMiwxOS0xMC4yczE2LjMsMS4zLDIzLjUsMy45bDMtMTcuOWMtNy4xLTEuOC0xNi0yLjctMjYuNS0yLjdzLTIyLjcsMi42LTI5LjUsNy44Yy02LjksNS4yLTEwLjMsMTIuNC0xMC4zLDIxLjdzMi42LDE0LjYsNy44LDIwLjFjNC4xLDQuMywxMC41LDguMywxOC45LDExLjksOS40LDQsMTUuNiw3LjIsMTguNiw5LjcsMy41LDIuOCw1LjMsNi4yLDUuMywxMC4zcy0xLjksNi43LTUuNiw4LjRjLTMuOCwxLjctOS45LDIuNS0xOC41LDIuNXMtMTYtMS41LTI0LjctNC41bC00LDE4YzguOCwyLjUsMTguNCwzLjcsMjguNiwzLjcsMzAuMiwwLDQ1LjMtMTAuNSw0NS4zLTMxLjVzLTMtMTYuMS05LjEtMjIuMWMtNC42LTQuNS0xMS40LTguNS0yMC42LTEyLjNsLjEuMVoiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo=" alt=""><h1>${h}</h1>${p?`<p>${p}</p>`:''}</div></div>`;
+const whatsapp=(w,texto)=>(w?`<p class="wa"><a class="btn" target="_blank" rel="noopener" href="${e(w.link)}">${texto}</a></p>`:'');
+const archivo=(id,bajar)=>(VISTA?`/api/viajes/${clave}/archivos/${id}`:`/v/${clave}/archivo/${id}${bajar?'?bajar':''}`);
+const ver=(x,uno,de)=>(!x.a?'':x.cuantos>1?`<button type="button" class="abrir" data-ir="archivos" aria-label="Ver los ${x.cuantos} archivos: ${e(de)}">Ver los ${x.cuantos} archivos</button>`:`<a class="abrir" target="_blank" rel="noopener" href="${archivo(x.a)}" aria-label="${uno}: ${e(de)}">${uno}</a>`);
+const VER={vuelo:'Ver el pasaje',bus:'Ver el pasaje',barco:'Ver el pasaje',hotel:'Ver el voucher',traslado:'Ver el voucher',auto:'Ver el voucher',excursion:'Ver el voucher',entrada:'Ver la entrada'};
+const conLlamada=(t)=>e(t).replace(/\+\d[\d ().-]{7,18}\d/g,(n)=>`<a class="abrir" href="tel:${n.replace(/[^\d+]/g,'')}">${n}</a>`);
+const dia=(t)=>new Date(t).toLocaleDateString('es-UY',{day:'numeric',month:'long'}),hora=(t)=>new Date(t).toLocaleTimeString('es-UY',{hour:'2-digit',minute:'2-digit',hour12:false});
+const suyo=(si,no)=>(D.viaja===false?no:si);
+const hoy=()=>{const h=new Date();return new Date(Date.UTC(h.getFullYear(),h.getMonth(),h.getDate())).toISOString().slice(0,10);};
+async function entrar(aviso=''){
+$('#barra').hidden=true;D=null;document.title='Tu viaje';
+$('#cont').innerHTML=`${TAPA('Tu viaje','Vuelos, hotel y archivos en un solo lugar.')}<form class="ancho" id="fentrar"><label for="cod" id="lcod">Poné los últimos 4 números de tu documento</label><p class="sub" id="ayuda">${e(TEXTO.doc)}. ${e(TEXTO.ayuda).replace(/\*(.+?)\*/,'<strong>$1</strong>')}</p><input id="cod" inputmode="numeric" autocomplete="off" maxlength="20" required aria-describedby="ayuda err">
+  <div id="mas"></div><button class="btn lleno">Ver mi viaje</button><p class="error" id="err" role="alert">${e(aviso)}</p><div id="socorro"></div><p class="sub" id="priv"></p></form>`;
+$('#fentrar').insertAdjacentHTML('beforeend',`<p class="sub" style="margin-top:18px">${e(DEMO.codigos(clave))}</p>`);
+$('#fentrar').onsubmit=async(ev)=>{
+ev.preventDefault();const b=$('#fentrar button');b.disabled=true;b.textContent='Abriendo…';
+try{await pedir(`/v/${clave}/entrar`,'POST',{codigo:$('#cod').value,apellido:$('#ape')?.value});recordar(SALIO);recien=true;await traer();recien=false;}catch(x){
+recien=false;if(!$('#err'))return;if(x.codigo===410)return cortado(x);$('#err').textContent=x.message;b.disabled=false;b.textContent='Ver mi viaje';$('#cod').select();
+if(++fallas>1||x.codigo!==401)$('#socorro').innerHTML=whatsapp(x.datos?.escribir,'No puedo entrar: escribir por WhatsApp')+(x.datos?.guardia&&x.codigo!==401?`<p class="sub">Si viajás hoy o mañana, llamá: <a class="abrir" href="tel:${e(x.datos.guardia.replace(/[^\d+]/g,''))}">${e(x.datos.guardia)}</a></p>`:'');
+}
+};
+try{
+const p=await pedir(`/v/${clave}/puerta`);if(!$('#fentrar'))return;
+if(p.largo){$('#lcod').textContent='Poné el número de tu documento';$('#ayuda').textContent=`${TEXTO.doc}, completo. ${TEXTO.entero}`;}
+if(p.apellido)$('#mas').innerHTML='<label for="ape">Tu apellido</label><input id="ape" autocomplete="family-name" maxlength="60" required>';
+if(p.privacidad)$('#priv').innerHTML=`Guardamos los papeles de tu viaje para darte el servicio que contrataste. Se guardan en servidores fuera de ${e(TEXTO.pais)} y se borran a los ${p.privacidad} meses de tu regreso. <a href="/privacidad" target="_blank" rel="noopener">Más información</a>`;
+}catch(x){if(x.codigo===410||x.codigo===404)cortado(x);}
+}
+function cortado(x){$('#barra').hidden=true;D=null;$('#cont').innerHTML=`${TAPA('Tu viaje')}<div class="hoja ancho"><p class="grande">${e(x.message)}</p>${x.codigo===404?'<p>Fijate si tu agencia te mandó un link más nuevo.</p>':''}${whatsapp(x.datos?.escribir,'Escribir por WhatsApp')}</div>`;}
+function falta(){if(!D.desde||!D.dias.length)return'';const n=Math.round((Date.parse(D.desde)-Date.parse(hoy()))/864e5);return n>1?`Faltan ${n} días`:n===1?(D.dias.some((d)=>d.fecha===D.desde&&d.cosas.some((c)=>c.ojo))?'Es esta noche':'Es mañana'):n===0?'Es hoy':'';}
+const arriba=()=>[...(D.mezcla?[`<div class="aviso"><p>Otra persona de este viaje entra con los mismos números que vos, así que no te podemos mostrar lo que es sólo tuyo. Escribinos y lo corregimos.</p>${D.escribir?`<a class="btn" target="_blank" rel="noopener" href="${e(D.escribir.link)}">Escribir por WhatsApp</a>`:''}</div>`]:[]),...D.avisos.filter((a)=>!a.leido).map((a)=>`<div class="aviso"><p>${e(a.texto)}</p><small>${dia(a.cuando)}, ${hora(a.cuando)}</small><button type="button" class="btn" data-h="leido" data-id="${a.id}">Entendido</button></div>`),saldo(),...(paso()?[]:D.avisos.filter((a)=>a.leido).slice(0,2).map((a)=>`<div class="aviso suave"><p>${e(a.texto)}</p><small>${dia(a.cuando)}, ${hora(a.cuando)}</small></div>`)),...(D.cotizacion&&!D.cotizacion.confirmada&&!paso()?['<div class="aviso suave"><p>Mirá si está todo lo que contrataste.</p><button type="button" class="btn" data-ir="archivos" data-a="contrato">Ver mi cotización</button></div>']:[])].join('');
+const llevar=()=>(recienGuardo&&G?enElTelefono():G!==false||!D.dias.length||D.guardado||!sePuede()||mirando()||!D.archivos.length||!D.desde||D.desde<hoy()||Date.parse(D.desde)-Date.parse(hoy())>7*864e5?'':'<div class="tel"><p>En el aeropuerto puede no haber internet. Si este teléfono es tuyo, guardá el viaje acá.</p><button type="button" class="btn" data-h="guardar">Guardar todo</button></div>');
+const saldo=()=>{
+if(!D.saldos||D.guardado)return'';const{son,link}=D.saldos,vence=(s)=>(s.vence?` Vence el ${e(s.vence)}.`:''),viejos=son.filter((s)=>s.paso),vienen=son.filter((s)=>!s.paso);
+return`<div class="aviso suave" id="saldo">${viejos.map((s)=>`<p>Figura un saldo de ${e(s.monto)}. Si ya lo pagaste, avisanos y lo anotamos.</p>`).join('')}${vienen.map((s,i)=>`<p>${i?'Después':'Te queda pendiente'} ${e(s.monto)}.${vence(s)}</p>`).join('')}${mirando()&&D.gente?.length?`<small>Esto lo ve sólo ${e(D.yo)}.</small>`:''}${link?`<a class="btn" target="_blank" rel="noopener" href="${e(link)}">${vienen.length?'Coordinar el pago':'Escribir por WhatsApp'}</a>`:''}</div>`;
+};
+const paso=()=>!!D.fin&&D.fin<hoy();
+const cosa=(c)=>`<li><span class="h">${e(c.h)}</span><div><strong>${e(c.t)}</strong><span class="s">${conLlamada(c.s)}</span>${c.ojo?`<span class="ojo">${e(c.ojo)}</span>`:''}${ver(c,VER[c.clase]||'Ver el archivo',c.t)}${c.mapa?`<a class="abrir" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.mapa)}">Cómo llegar</a>`:''}</div></li>`;
+const unDia=(d)=>`<section class="dia ancho"><h2>${e(d.dia)}</h2><ul>${d.cosas.map(cosa).join('')}</ul></section>`;
+function dias(){
+if(!D.dias.length)return`<div class="hoja ancho"><p class="grande">Estamos armando ${suyo('tu','la')} carpeta.</p><p>Los vuelos, el hotel y lo demás van a ir apareciendo acá, en este mismo link.${D.archivos.length?' Ya podés bajar lo que está en Archivos.':''}</p></div>`;
+const h=hoy(),viejos=D.dias.filter((d)=>d.fecha<h),este=D.dias.find((d)=>d.fecha===h),vienen=D.dias.filter((d)=>d.fecha>h),viajando=D.desde&&D.desde<=h&&!paso();
+const noche=vienen.filter((d)=>Date.parse(d.fecha)-Date.parse(h)===864e5).flatMap((d)=>d.cosas).filter((c)=>c.ojo).map((c)=>({...c,ojo:'Sale mañana de madrugada: tenés que estar en el aeropuerto esta noche.'})),hotel=viejos.flatMap((d)=>d.cosas).filter((c)=>c.sale>h).pop();
+const deHoy=[...(este?este.cosas:[]),...noche,...(hotel?[{...hotel,h:'',t:hotel.clase==='barco'?suyo('Tu crucero','El crucero'):suyo('Tu hotel','El hotel')}]:[])];
+const pasados=viejos.length?`<details class="ancho pasados"><summary>${paso()?'Ver el viaje día por día':viejos.length>1?`Los ${viejos.length} días que ya pasaron`:'El día que ya pasó'}</summary>${viejos.map((d)=>unDia(d)).join('')}</details>`:'';
+if(paso())return`<div class="hoja ancho"><p class="grande">${suyo('Tu','El')} viaje ya terminó.</p><p>${D.cierra?`Podés seguir bajando los archivos hasta el ${dia(D.cierra+'T12:00:00')}.`:'Los archivos siguen acá.'}</p></div>${pasados}`;
+return`${este||noche.length||viajando?`<section class="dia ancho es-hoy"><h2>Hoy${este?', '+e(este.dia):''}</h2>${este||noche.length?'':`<p>No hay nada con horario.${vienen[0]?` Lo próximo es el ${e(vienen[0].dia)}.`:''}</p>`}<ul>${deHoy.map(cosa).join('')}</ul></section>`:''}${vienen.map((d)=>unDia(d)).join('')}<p class="sub ancho pie">Las horas son las de cada lugar.</p>${pasados}`;
+}
+const oferta=(t,botones)=>`<div class="oferta ancho"><h2>Seguro de viaje</h2><p>${t}</p><div class="dos">${botones}</div></div>`,EQUIVOQUE='<button type="button" class="btn texto" data-h="deshacer">Me equivoqué</button>';
+const seguro=()=>({ofrecer:()=>oferta('No figura un seguro en tu carpeta. Si querés, te contamos qué opciones hay.','<button type="button" class="btn lleno" data-h="pedido" data-que="seguro">Quiero saber más</button><button type="button" class="btn texto" data-h="yatengo">Ya tengo uno</button>'),pedido:()=>oferta('Ya avisamos que querés información. Te van a escribir.',EQUIVOQUE),tiene:()=>oferta('Nos dijiste que ya tenés uno. Llevá la póliza a mano.',EQUIVOQUE)})[D.seguro]?.()||'';
+function contrato(){
+const q=D.cotizacion;if(!q)return'';
+return`<h2 id="contrato">Lo que contrataste</h2>${q.opcion?`<p>${e(q.opcion)}</p>`:''}<ul class="inc">${q.incluye.map((x)=>`<li>${icono(x.clase)}<span>${e(x.t)}</span></li>`).join('')}</ul><p class="dos"><a class="btn" target="_blank" rel="noopener" href="${archivo(q.id)}">Ver la cotización</a>${q.confirmada||confirmando?'':'<button type="button" class="btn lleno" data-h="preguntar">Es lo que contraté</button>'}</p>
+  ${confirmando&&!q.confirmada?`<div class="aviso suave"><p>¿Está todo bien? Queda registrado que hoy confirmaste que es lo que ya habías contratado.</p><div class="dos"><button type="button" class="btn lleno" data-h="confirmar" data-id="${q.id}" data-sello="${q.sello}">Sí, lo confirmo</button><button type="button" class="btn texto" data-h="todavia">Todavía no</button></div></div>`:''}<p class="sub">${q.confirmada?`Lo confirmaste el ${dia(q.confirmada)}.${q.copia&&!mirando()?` <a class="abrir" target="_blank" rel="noopener" href="${e(q.copia)}">Guardate una copia por WhatsApp</a>`:''}`:'¿Algo no coincide? <button type="button" class="abrir" data-ir="ayuda">Escribinos antes de confirmar</button>'}</p>`;
+}
+const unArchivo=(a)=>`<li>${icono(a.clase)}<a class="ver" target="_blank" rel="noopener" href="${archivo(a.id)}" data-ver="${a.id}">${e(a.t)}${a.nuevo?' <b class="nuevo">Nuevo</b>':''}<small>${e(a.s)}</small></a><a class="btn" href="${archivo(a.id,1)}" download aria-label="Descargar ${e(a.t)}">Descargar</a></li>`;
+function lista(){
+const otros=D.archivos.filter((a)=>a.mio>1),aparte=otros.length>6&&otros.length<D.archivos.length;
+return`<ul class="arch">${(aparte?D.archivos.filter((a)=>a.mio<2):D.archivos).map(unArchivo).join('')}</ul>${aparte?`<details class="pasados deotros"><summary>De las demás personas: ${otros.length}</summary><ul class="arch">${otros.map(unArchivo).join('')}</ul></details>`:''}`;
+}
+const IPHONE=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+function enElTelefono(){
+if(mirando()||!D.archivos.length)return'';if(!sePuede())return'<div class="tel"><p>Para tenerlos aunque no haya internet, bajá cada uno con «Descargar».</p></div>';
+if(G)return`<div class="tel" tabindex="-1"><p><strong>Guardado en este teléfono.</strong> ${G.cuantos<G.de?`${G.cuantos===1?'Entró':'Entraron'} ${G.cuantos} de ${G.de} archivos: fijate que haya señal y lugar.`:'Abrí este mismo link aunque no haya internet.'}${IPHONE?' Abrilo una vez el día antes de salir: si pasan siete días sin abrirlo, se borra solo.':''} Cuando vuelvas, borralo desde acá.</p>${G.cuantos<G.de?'<button type="button" class="btn" data-h="guardar">Probar de nuevo</button>':''}<button type="button" class="btn texto" data-h="olvidar">Borrarlo de este teléfono</button></div>`;
+return'<div class="tel"><p><strong>Guardá todo en este teléfono</strong> para verlo aunque no haya internet, por ejemplo en el aeropuerto. Hacelo sólo si el teléfono es tuyo.'+(muchos()?' Se guarda lo tuyo y lo de todo el grupo; lo de otra persona, cuando lo abrís.':'')+(IPHONE?' En un iPhone o un iPad, hacelo en la semana del viaje: si pasan siete días sin abrir este link, se borra solo.':'')+'</p><button type="button" class="btn lleno" data-h="guardar">Guardar todo</button></div>';
+}
+const VISTAS={
+viaje:()=>`${FOTO}<div class="franja"><div class="ancho"><h1>${e(D.destino||suyo('Tu viaje','El viaje'))}</h1><p>${e([D.fechas,D.nombres.length>6?`${D.nombres.length} pasajeros`:D.nombres.length>1?D.nombres.slice(0,-1).join(', ')+' y '+D.nombres[D.nombres.length-1]:D.nombres[0]].filter(Boolean).join('. '))}</p>${falta()?`<p class="falta">${falta()}</p>`:''}</div></div><div class="ancho avisos">${arriba()}${llevar()}</div>${dias()}${paso()?'':seguro()}`,
+archivos:()=>`<div class="hoja ancho"><h2>${suyo('Tus archivos','Archivos')}</h2>${D.archivos.length?`${enElTelefono()}${lista()}<p class="sub">Los pagos se arreglan siempre con tu agencia. Si un archivo te pide una transferencia, escribinos antes de hacerla.</p>`:'<p>Todavía no hay archivos. Cuando estén, los vas a encontrar acá.</p>'}${contrato()}</div>`,
+destino:()=>{const g=D.guia,p=D.pronostico;
+return`<div class="hoja ancho">${g.llegada?`<h2>Cuando llegues</h2><p>${e(g.llegada)}</p>`:''}${g.clima||p.length?`<h2>El clima</h2>${p.length?`<ul class="pron">${p.map((d)=>`<li><span>${e(d.dia)}</span><span>${e(d.cielo)}</span><strong>${d.min}° a ${d.max}°</strong></li>`).join('')}</ul><p class="sub">Pronóstico de MET Norway.</p>`:''}<p>${e(g.clima)}</p>`:''}${g.consejos.length?`<h2>Para tener en cuenta</h2><ul class="cons">${g.consejos.map((c)=>`<li>${e(c)}</li>`).join('')}</ul>`:''}
+    ${g.paseos.length?`<h2>Paseos para sumar</h2><p class="sub">Tocá los que te interesen y te pasamos precio y disponibilidad.</p><ul class="pas">${g.paseos.map((x)=>`<li><div><strong>${e(x.nombre)}</strong><span class="s">${e(x.detalle)}</span></div>${x.pedido?'<span class="ya">Avisado</span>':`<button type="button" class="btn" data-h="pedido" data-que="${e(x.nombre)}" aria-label="Me interesa ${e(x.nombre)}">Me interesa</button>`}</li>`).join('')}</ul>`:''}</div>`;},
+ayuda:()=>{const v=D.vendedor,g=D.marca.guardia||{},w=D.escribir,viejos=D.avisos.filter((a)=>a.leido);
+return`<div class="hoja ancho"><h2>${e(v.nombre&&!w?.a?'Te atiende '+v.nombre:D.marca.agencia)}</h2><p>Escribinos por cualquier cambio o duda sobre el viaje.</p>${w?`<p style="margin-top:14px"><a class="btn lleno" target="_blank" rel="noopener" href="${e(w.link)}">Escribir por WhatsApp</a></p>${w.tel?`<p class="sub wa">¿No usás WhatsApp? Llamá al <a class="tele" href="tel:${e(w.tel.replace(/[^\d+]/g,''))}">${e(w.tel)}</a></p>`:''}`:''}
+    ${g.telefono?`<h2>Urgencias durante el viaje</h2><p>${e(g.texto)}</p><p class="wa"><a class="btn" href="tel:${e(g.telefono.replace(/[^\d+]/g,''))}">Llamar al ${e(g.telefono)}</a></p>`:''}
+    ${D.seguros.map((s)=>`<h2>Seguro de viaje</h2><p>${e([s.empresa,s.numero&&'Póliza '+s.numero].filter(Boolean).join('. '))}</p><p>${conLlamada(s.detalle)}</p>${ver(s,'Ver la póliza','Seguro '+s.empresa)}`).join('')}
+    ${viejos.length?`<h2>Avisos anteriores</h2><ul class="cons">${viejos.map((a)=>`<li>${e(a.texto)} <span class="sub">${dia(a.cuando)}, ${hora(a.cuando)}.</span></li>`).join('')}</ul>`:''}
+    ${mirando()?'':`<p class="yo">Entraste como ${e(D.yo)}. <button type="button" class="abrir" data-h="salir">No soy yo, o quiero salir</button></p>`}</div>`;},
+};
+function pintar(){
+const cont=$('#cont'),entra=!!$('#fentrar'),y=entra?0:cont.scrollTop;pintado=hoy();document.title=D.destino||suyo('Tu viaje','El viaje');if(vista==='destino'&&!D.guia)vista='viaje';
+cont.innerHTML=`${D.guardado?`<p class="tira">Sin conexión o con poca señal. Esto es lo guardado el ${dia(D.guardado)} a las ${hora(D.guardado)}.</p>`:D.interno&&(!VISTA||D.gente.length)?`<p class="tira">${VISTA?'':'Estás mirando como agencia: no queda anotado. '}${D.gente.length?`<label for="como">Así lo ve</label> <select id="como">${D.gente.map((n,i)=>`<option value="${i}" ${i===D.este?'selected':''}>${e(n)}</option>`).join('')}</select>`:''}</p>`:''}${VISTAS[vista]()}`;cont.scrollTop=y;$('#barra').hidden=false;if(entra)cont.focus({preventScroll:true});
+pintarBarra();
+}
+function pintarBarra(){
+const nuevos=D.archivos.filter((a)=>a.nuevo).length,tiene=D.guia&&(D.guia.llegada||D.guia.clima||D.guia.consejos.length||D.guia.paseos.length),l=[['viaje','El viaje','mapa'],['archivos','Archivos','archivos'],tiene&&['destino','Destino','destino'],['ayuda','Ayuda','charla']].filter(Boolean);
+$('#barra').innerHTML=`<div class="ancho">${l.map(([k,t,i])=>`<button type="button" data-ir="${k}" aria-pressed="${vista===k}" ${k==='archivos'&&nuevos?`aria-label="Archivos, ${nuevos} sin abrir"`:''}>${icono(i)}<span>${t}${k==='archivos'&&nuevos?` <b class="nuevo">${nuevos}</b>`:''}</span></button>`).join('')}</div>`;
+}
+async function traer(callado=false){
+try{
+const x=await pedir((VISTA?`/api/viajes/${clave}/vista`:`/v/${clave}/datos`)+(como&&'?de='+como)),igual=callado&&D&&JSON.stringify({...x,hora:0})===JSON.stringify({...D,hora:0});D=x;traido=Date.now();if(!igual||pintado!==hoy())pintar();
+if(D.guardado&&!insistio){insistio=true;setTimeout(()=>traer(true),8000);}
+if(!mirando()){const sabia=G;G=await guardado(clave).catch(()=>null)||false;if(G&&!D.guardado)guardar(clave,D.archivos,muchos(),limite()).then((m)=>{if(m)G=m;}).catch(()=>{});if(G!==sabia&&(vista==='archivos'?G:llevar()))pintar();}
+}catch(x){
+if(x.codigo===401&&!VISTA)return entrar(x.motivo==='afuera'?'Cambió la lista de pasajeros. Volvé a poner tus números.':recien?'Los números están bien, pero este teléfono no deja guardar la entrada. Fijate que no tenga bloqueadas las cookies, o abrí el link en otro navegador.':'');if(x.codigo===410||x.codigo===404)return cortado(x);
+if(callado){if(D&&pintado!==hoy())pintar();}else $('#cont').innerHTML=`<div class="hoja ancho"><p class="grande">${e(x.message)}</p><p style="margin-top:16px"><button type="button" class="btn" data-h="recargar">Probar de nuevo</button></p></div>`;
+}
+}
+const SALIO='salio '+clave,recordar=(k,x)=>{try{if(x)localStorage.setItem(k,x);else localStorage.removeItem(k);}catch{}},salio=()=>{try{return!!localStorage.getItem(SALIO);}catch{return false;}};
+const cerrarPase=()=>pedir(`/v/${clave}/salir`,'POST',{}).then(()=>recordar(SALIO),()=>{});
+const muchos=()=>deMuchos(D.nombres,D.archivos),limite=()=>(D.hasta?Date.parse(D.hasta)+8*864e5:Date.now()+90*864e5);
+const mostrar=(v,a)=>{vista=v;confirmando=false;pintar();$('#cont').scrollTop=0;$(`#barra [data-ir=${v}]`)?.focus({preventScroll:true});if(a)$('#'+a)?.scrollIntoView();};
+addEventListener('popstate',(ev)=>{if(D)mostrar(ev.state?.vista||'viaje');});
+const AL_SERVIDOR={leido:(b)=>['leido',{id:b.dataset.id}],confirmar:(b)=>['confirmar',{id:b.dataset.id,sello:b.dataset.sello}],pedido:(b)=>['pedido',{que:b.dataset.que}],yatengo:()=>['pedido',{que:'seguro',no:true}],deshacer:()=>['pedido',{que:'seguro',deshacer:true}]};
+const seLoQueda=()=>D?.guardado&&!confirm('Ahora no hay internet: si lo borrás, no vas a poder ver tu viaje hasta que haya. ¿Lo borrás igual?');
+const ACA={
+recargar:()=>traer(),preguntar:()=>{confirmando=true;pintar();$('[data-h=confirmar]').focus();},todavia:()=>{confirmando=false;pintar();$('[data-h=preguntar]')?.focus({preventScroll:true});},
+guardar:async(b)=>{b.disabled=true;b.textContent='Guardando…';const m=await guardar(clave,D.archivos,muchos(),limite(),(n,de)=>{b.textContent=`Guardando ${n} de ${de}…`;});if(!m)return;G=m;recienGuardo=true;pintar();$('.tel')?.focus({preventScroll:true});},
+olvidar:async()=>{if(seLoQueda())return pintar();await borrarGuardado(clave);G=false;recienGuardo=false;pintar();},
+salir:async()=>{if(seLoQueda())return pintar();await borrarGuardado(clave).catch(()=>{});G=null;recordar(SALIO,'1');await cerrarPase();vista='viaje';fallas=0;entrar();},
+};
+async function delTelefono(b){
+const r=await fetch(b.pathname).catch(()=>null),n=r?.headers.get('content-disposition')?.split("filename*=UTF-8''")[1];if(!r?.ok){b.textContent='No se pudo';return;}
+const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download=n?decodeURIComponent(n):'archivo';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60_000);
+}
+$('#barra').onclick=$('#cont').onclick=async(ev)=>{
+const baja=G&&ev.target.closest('a[download]'),leyo=ev.target.closest('[data-ver]');if(baja){ev.preventDefault();return delTelefono(baja);}
+if(leyo){const a=D.archivos.find((x)=>x.id===leyo.dataset.ver);if(a?.nuevo){a.nuevo=false;leyo.querySelector('.nuevo')?.remove();pintarBarra();}return;}
+const b=ev.target.closest('[data-ir]'),h=ev.target.closest('[data-h]');
+if(b){if(b.dataset.ir!==vista&&!VISTA)history.pushState({vista:b.dataset.ir},'');return mostrar(b.dataset.ir,b.dataset.a);}
+if(!h)return;const accion=h.dataset.h;
+if(mirando()&&!['recargar','preguntar','todavia'].includes(accion)){h.disabled=true;h.textContent='Acá sólo se ve';return;}
+const antes=h.textContent;if(accion!=='preguntar')h.disabled=true;
+try{if(ACA[accion])await ACA[accion](h);else{const[que,datos]=AL_SERVIDOR[accion](h);D=await pedir(`/v/${clave}/${que}`,'POST',datos);confirmando=false;pintar();$('#cont').focus({preventScroll:true});}}catch(x){
+if(x.codigo===401)return entrar();if(x.codigo===409){confirmando=false;await traer(true);const c=$('#contrato');c?.insertAdjacentHTML('afterend',`<p class="error" role="alert">${e(x.message)}</p>`);return c?.scrollIntoView();}
+if(!h.isConnected)return;h.disabled=false;h.textContent=antes;h.parentElement.querySelector('.error')?.remove();h.insertAdjacentHTML('afterend',`<span class="error" role="alert">${e(x.message)}</span>`);
+}
+};
+$('#cont').onchange=(ev)=>{if(ev.target.id==='como'){como=ev.target.value;if(VISTA)sessionStorage.setItem('como '+clave,como);traer();}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&D&&Date.now()-traido>300&&!confirmando)traer(true);});
+if(!VISTA)barrer().catch(()=>{});
+async function arrancar(){if(!VISTA&&salio()){await cerrarPase();if(salio())return entrar();}return traer();}
+arrancar();
+</script></body></html>

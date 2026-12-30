@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es-UY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Guías de destino</title><link rel="icon" href="data:,"><style>:root{--marca:#cd0039;--marca2:#981632;--fondo:#fcf6eb;--alerta:#cd0039;--alerta2:#981632}@font-face{font-family:Texto;src:url(letra.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--gris:#efefef;--suave:#4d4d4d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:#fff;color:#000;font:500 1rem/1.5 Texto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--marca);outline-offset:2px}
+h1{font-size:clamp(1.75rem,3.2vw,2.5rem);line-height:1.08;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:1.3125rem;line-height:1.25;font-weight:700}
+.sub{color:var(--suave);font-size:0.9375rem}
+.btn{display:inline-block;min-height:44px;border-radius:10px;padding:9px 18px;font-weight:600;border:1.5px solid #000;background:#fff;text-decoration:none;color:#000}
+.btn:hover:not(:disabled){background:var(--gris)}
+.btn.lleno{background:var(--marca);border-color:var(--marca);color:#fff}
+.btn.lleno:hover:not(:disabled){background:var(--marca2);border-color:var(--marca2)}
+.btn.texto{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:3px;padding-inline:4px;font-weight:500}
+input,textarea,select{width:100%;border:1.5px solid #8a8a8a;border-radius:10px;padding:9px 12px;background:#fff;min-height:44px}
+textarea{resize:vertical;line-height:1.5;display:block}
+label>span{display:block;font-size:0.875rem;font-weight:600;margin-bottom:4px}
+.error{color:var(--alerta2);font-weight:600}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#cartel{pointer-events:none;position:fixed;left:16px;right:16px;bottom:20px;width:fit-content;max-width:560px;margin-inline:auto;background:#000;color:#fff;border-radius:12px;padding:13px 20px;font-weight:600;z-index:9}
+html,body{overscroll-behavior-y:none}</style>
+<style>
+main{max-width:860px;margin:0 auto;padding:28px 20px 64px}.cab{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.cab img{height:34px;display:block}
+.guias{margin-top:22px}.guias>li{border-bottom:1px solid var(--gris)}summary{cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;font-weight:600;font-size:1.125rem}summary span{font-size:0.875rem;color:var(--suave);font-weight:500;text-align:right}summary .si{color:#000;font-weight:700}
+form{display:grid;gap:14px;padding:6px 0 26px}.tilde{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.tilde input{width:20px;height:20px;min-height:0;accent-color:var(--marca);margin:2px 0 0;flex:none}
+
+</style></head><body><main id="app"></main><div id="cartel" role="status" hidden></div><script type="module">
+if(parent===self)location.replace('./');
+const DEMO=parent.DEMO||parent.parent?.DEMO,ROL=frameElement?.dataset.rol||parent.frameElement?.dataset.rol,fetch=(ruta,o)=>DEMO.pedir(ROL,ruta,o),verPapel=(ruta)=>DEMO.abrir(ROL,ruta);
+const elegirPapeles=async(id,uno,listo)=>{const l=await DEMO.papeles(ROL,id,uno);if(l.length)listo(l.map((p)=>new File([p.contenido],p.nombre,{type:'application/pdf'})));};
+document.addEventListener('click',(ev)=>{
+const a=ev.target.closest?.('a[href]'),h=a?.getAttribute('href')||'';if(!a||h.startsWith('#'))return;
+ev.preventDefault();if(a.hasAttribute('download'))ev.stopPropagation();
+if(h==='/destinos')location.href='destinos.html'+location.search;else DEMO.abrir(ROL,h);
+},true);
+const M_publico_iconos=(()=>{
+const D={
+vuelo:'<path d="M21 4.5c-1-1-2.600-.8-3.500.1L14 8 5 5.500 3.500 7l7 4-3.300 3.500-2.700-.4L3.300 15.300l3.400 2 2 3.400 1.200-1.200-.4-2.700L13 13.500l4 7 1.500-1.500L16 10l3.400-3.500c.9-.9 2.600-1 1.600-2z"/>',
+hotel:'<path d="M3 19V6M3 15h18v4M21 15v-2a4 4 0 0 0-4-4h-6v6"/><circle cx="7" cy="11.500" r="1.800"/>',
+auto:'<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="7.500" cy="17" r="2"/><circle cx="16.500" cy="17" r="2"/>',
+barco:'<path d="M3 17h18l-2.500 4h-13zM11 3v11H4zM13 6l6 8h-6z"/>',
+bus:'<path d="M5 17V6h14v11zM5 12h14"/><circle cx="8.500" cy="18.500" r="1.500"/><circle cx="15.500" cy="18.500" r="1.500"/>',
+seguro:'<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/>',
+excursion:'<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/>',
+entrada:'<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v10"/>',
+factura:'<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/>',
+mapa:'<path d="M12 21c4-5 7-8 7-12a7 7 0 0 0-14 0c0 4 3 7 7 12z"/><circle cx="12" cy="9" r="2.500"/>',
+charla:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
+};
+D.cotizacion='<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 9l2 2 4-4M9 15h6"/>';
+D.traslado=D.auto;D.destino=D.excursion;D.otro=D.factura;D.archivos=D.factura;
+const icono=(n)=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${D[n]||D.otro}</svg>`;
+const e=(s)=>String(s??'').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function pedir(ruta,metodo='GET',datos,mas={}){
+let r;
+try{r=await fetch(ruta,{method:metodo,signal:metodo==='GET'?AbortSignal.timeout?.(/^\/v\//.test(ruta)?25_000:90_000):undefined,headers:{...(datos?{'content-type':'application/json'}:{}),...mas},body:datos instanceof Blob?datos:datos&&JSON.stringify(datos)});}catch{throw new Error('No hay conexión. Probá de nuevo.');}
+const x=await r.json().catch(()=>({}));
+if(!r.ok)throw Object.assign(new Error(x.error||'Algo falló. Probá de nuevo.'),{codigo:r.status,datos:x,motivo:r.headers.get('x-motivo')||''});
+const cuando=Number(r.headers.get('x-guardado'));if(cuando)x.guardado=cuando;
+return x;
+}
+async function agencia(...a){try{return await pedir(...a);}catch(x){if(x.codigo===401){location.assign('/ingreso?a='+encodeURIComponent(location.pathname)+location.hash);await new Promise(()=>{});}throw x;}}
+return{icono,e,pedir,agencia};
+})();
+const{e,agencia:pedir}=M_publico_iconos;
+const $=(s)=>document.querySelector(s);let G=[],conPaseos=false,abierta='',reloj;
+const cartel=(t)=>{$('#cartel').textContent=t;$('#cartel').hidden=false;clearTimeout(reloj);reloj=setTimeout(()=>{$('#cartel').hidden=true;},5000);};
+const VACIA={nombre:'',otros:[],llegada:'',clima:'',consejos:[],paseos:[],lat:null,lon:null,lista:false};
+const area=(n,t,v,f)=>`<label><span>${t}</span><textarea name="${n}" rows="${f}">${e(v)}</textarea></label>`;
+const form=(g)=>`<form data-antes="${e(g.nombre)}"><label><span>Destino</span><input name="nombre" value="${e(g.nombre)}" required maxlength="60"></label><label><span>Otros nombres del mismo lugar, separados por coma</span><input name="otros" value="${e(g.otros.join(', '))}"></label>
+  ${area('llegada','Cuando llega',g.llegada,3)}${area('clima','Clima',g.clima,2)}${area('consejos','Consejos, uno por renglón',g.consejos.join('\n'),Math.max(3,g.consejos.length))}${!conPaseos?'':area('paseos','Paseos que vendemos, uno por renglón. Nombre: detalle',g.paseos.map((p)=>p.nombre+(p.detalle?': '+p.detalle:'')).join('\n'),Math.max(3,g.paseos.length))}
+  <label class="tilde"><input type="checkbox" name="lista" ${g.lista?'checked':''}><span style="margin:0">La revisé: los pasajeros la pueden ver</span></label><div><button class="btn lleno">Guardar</button></div></form>`;
+function pintar(){
+$('#app').innerHTML=`<div class="cab"><a href="/"><img src="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMiIgZGF0YS1uYW1lPSJMYXllciAyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTc1LjYgNDY3LjMiPgogIDxkZWZzPgogICAgPHN0eWxlPgogICAgICAuY2xzLTEgewogICAgICAgIGZpbGw6ICNjZDAwMzk7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxnIGlkPSJMYXllcl8xLTIiIGRhdGEtbmFtZT0iTGF5ZXIgMSI+CiAgICA8Zz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMCw0NjcuM2g0NjcuM1YwSDB2NDY3LjNoMFpNNDkuOCw0OS44aDM2Ny44djM2Ny44SDQ5LjhWNDkuOFoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNzQ1LjYsOTAuN2MtNy4xLTYuNy0xNS40LTEyLTI0LjctMTUuNi05LjMtMy44LTE5LjMtNS42LTMwLjEtNS44LTguOSwwLTE4LjIsMS41LTI3LjYsNC41LTkuNCwzLTE4LjIsNy44LTI2LjYsMTQuNS04LjMsNi43LTE1LjEsMTUuNS0yMC40LDI2LjUtNS4yLDEwLjktNy44LDIzLjgtNy44LDM4LjhzMy40LDI3LjcsMTAuMiwzOS45YzYuNywxMi4zLDE2LjIsMjIuMiwyOC40LDI5LjYsMTIuMiw3LjUsMjUuNiwxMS41LDQwLjUsMTIuMiwxMy4xLDAsMjYuOC0zLjQsNDEuMy0xMC4zdi0zMC4zYy0xNC44LDguNi0yNy42LDEyLjktMzguNSwxMi45cy0xOS43LTIuNC0yNy41LTcuMWMtNy43LTQuOC0xMy43LTExLTE3LjktMTguNnMtNi41LTE1LjQtNi45LTIzLjNjMC0xLjktLjItMy43LS43LTUsLjEtMTMuMiwyLjgtMjQuMSw3LjktMzIuNSw1LjItOC41LDExLjctMTQuNywxOS44LTE4LjVzMTctNS43LDI2LjctNS43LDE2LjMsMi4zLDIzLjgsNi45YzcuNSw0LjcsMTMuNCwxMS4zLDE3LjgsMjAsNC41LDguOCw2LjksMTguOSw3LjEsMzAuNHY3Ny45YzAsOS40LTIuMywxNy43LTYuOSwyNS00LjYsNy4yLTExLDEyLjgtMTkuMiwxNi44LTguMiwzLjktMTcuNCw1LjktMjcuNSw1LjlzLTE0LjYtLjYtMjEuMi0xLjhjLTYuNi0xLjItMTQuOS0zLjMtMjUtNi4ybC03LjMsMjYuNWMxNy44LDYuMSwzNS45LDkuMiw1NC40LDkuMiwxNy41LS4yLDMxLjktMy42LDQzLjEtMTAuMywxMS4zLTYuNywxOS43LTE0LjgsMjUuMi0yNC4yLDUuNi05LjQsOS4zLTE4LjMsMTEtMjYuNywxLjktOC40LDIuOC0xNS40LDIuOC0yMC44di04MS43Yy0uNy0xMC41LTMuMS0yMC4zLTcuMi0yOS4yLTQuMS05LjEtOS44LTE2LjktMTYuOS0yMy43bC0uMS0uMloiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNOTA5LjcsMTY4LjdjLS44LDEwLjEtNC44LDE5LjEtMTIuMSwyN3MtMTYuNSwxMS45LTI3LjQsMTEuOWMtNi40LS4zLTEyLjQtMi0xOC4xLTUuMi01LjctMy4yLTEwLjQtNy43LTE0LTEzLjUtMy43LTUuOC01LjctMTIuNS02LjEtMjAuMnYtOTZoLTI5LjR2OTAuNmMwLDI0LDYuNiw0MS43LDE5LjcsNTMuNCwxMy4xLDExLjcsMjksMTcuOCw0Ny45LDE4LjcsMTMuMywwLDI1LjEtMywzNS43LTksMTAuNS01LjksMTguNi0xNC4xLDI0LjQtMjQuNiw1LjktMTAuNCw4LjctMjEuOSw4LjctMzQuNXYtOTQuNmgtMjkuM3Y5NmgwWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMTExLDkxLjNjLTYuOC02LjgtMTUuMi0xMi4yLTI1LjQtMTYtMTAuMS00LTIxLjUtNS45LTM0LjMtNS45cy0zMi45LDMuNy00NS42LDExYy0xMi42LDcuMy0yMi4yLDE3LjItMjguNywyOS42LTYuNCwxMi40LTkuNSwyNi4xLTkuNSw0MS4yczMuNywzMS40LDExLjQsNDQuMmM3LjUsMTIuOSwxNy40LDIyLjcsMjkuNSwyOS42LDEyLjIsNi45LDI0LjcsMTAuNCwzNy45LDEwLjQsNy40LS4zLDEzLjYtMSwxOC40LTIuM3M4LjUtMi42LDExLjMtNC4yLDcuNS00LjMsMTMuOC04LjN2LTM1LjFjLTExLjksMTQuOS0yNS41LDIyLjMtNDAuOCwyMi4zcy0xNy40LTIuMy0yNS40LTYuN2MtOC00LjUtMTQuNC0xMS0xOS4zLTE5LjZzLTcuMy0xOC43LTcuMy0zMC4zYy4yLTEyLjksMy4xLTIzLjUsOC44LTMxLjYsNS42LTguMSwxMi40LTEzLjksMjAuNC0xNy4zLDcuOS0zLjQsMTUuNi01LjEsMjIuOS01LjEsMTAuNSwwLDE5LjYsMS45LDI3LjMsNS42LDcuNywzLjcsMTMuOCw4LjgsMTguMSwxNS4zLDQuMiw2LjUsNi42LDEzLjgsNywyMS45djkyLjFoMzAuMnYtODkuNmMwLTkuNy0xLjctMTktNS4yLTI3LjctMy42LTguOC04LjUtMTYuNi0xNS4zLTIzLjNsLS4yLS4yWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMzQ4LjQsNzYuNWMtOC42LTQuOC0xNy44LTcuMS0yNy40LTcuMXMtMjAuNywyLjEtMjksNi41Yy04LjQsNC4yLTE0LjgsOS41LTE5LjEsMTUuOS0xMS40LTE0LjUtMjYuMS0yMS45LTQ0LTIyLjQtMTEuOSwwLTIyLjMsMi40LTMxLjQsNy40cy0xNiwxMS41LTIwLjgsMTkuNi03LjQsMTYuOS03LjYsMjYuMXYxMDkuNmgyOS4zdi05Ni44YzAtMTEuNCwyLTIwLjUsNi4xLTI3LjQsNC03LDEyLTEwLjYsMjMuNy0xMC44LDkuNiwwLDE3LDMuMiwyMiw5LjcsNC45LDYuNSw3LjUsMTUuMyw3LjUsMjYuNXY5OC44aDMwLjF2LTEwMC43YzAtOS4zLDIuNC0xNy40LDcuMS0yNC4yLDQuNy02LjcsMTIuNy0xMC4xLDI0LTEwLjEsMTAuMS4zLDE3LjQsMy45LDIxLjgsMTAuOCw0LjQsNi45LDYuNSwxNC43LDYuNSwyMy40djEwMC43aDI5LjN2LTEwOS42YzAtOS41LTIuNS0xOC4zLTcuNi0yNi41cy0xMi4xLTE0LjctMjAuNi0xOS40aC4xWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNTI4LjYsMTg1LjNjLTExLjgsMTQuOS0yNS41LDIyLjMtNDAuOCwyMi4zcy0xNy40LTIuMy0yNS40LTYuN2MtOC00LjUtMTQuNC0xMS0xOS4zLTE5LjZzLTcuNC0xOC43LTcuNC0zMC4zYy4zLTEyLjksMy4yLTIzLjUsOC44LTMxLjYsNS43LTguMSwxMi41LTEzLjksMjAuNC0xNy4zLDcuOS0zLjQsMTUuNi01LjEsMjIuOS01LjEsMTAuNSwwLDE5LjYsMS45LDI3LjQsNS42LDcuNywzLjcsMTMuNyw4LjgsMTgsMTUuM3M2LjYsMTMuOCw3LjEsMjEuOXY5Mi4xaDMwLjF2LTg5LjZjMC05LjctMS43LTE5LTUuMS0yNy43LTMuNC04LjgtOC42LTE2LjYtMTUuMy0yMy4zLTYuOC02LjgtMTUuMi0xMi4yLTI1LjQtMTYtMTAuMi00LTIxLjUtNS45LTM0LjMtNS45cy0zMywzLjctNDUuNiwxMS0yMi4yLDE3LjItMjguNywyOS42Yy02LjQsMTIuNC05LjYsMjYuMS05LjYsNDEuMnMzLjgsMzEuNCwxMS40LDQ0LjJjNy42LDEyLjksMTcuNCwyMi43LDI5LjUsMjkuNnMyNC43LDEwLjQsMzcuOSwxMC40YzcuNS0uMywxMy41LTEsMTguMy0yLjMsNC43LTEuMyw4LjYtMi42LDExLjQtNC4yLDIuOS0xLjYsNy40LTQuMywxMy43LTguM3YtMzUuM1oiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTYzNy4yLDMyLjFoLTI5LjF2MTUwLjFjMCw5LDEuNiwxNy4zLDQuOCwyNC44LDMuMyw3LjUsOC43LDEzLjUsMTYuMSwxOCw3LjMsNC42LDE2LjcsNi45LDI4LjEsNi45aDM2Ljl2LTI3LjdoLTM2LjFjLTYuOCwwLTExLjktMS41LTE1LjQtNC44LTMuNi0zLjItNS40LTcuMS01LjQtMTEuNXYtODcuNmg1Ni45di0yNy43aC01Ni45di00MC42bC4xLjFaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE4MjkuNCwxNjguN2MtLjcsMTAuMS00LjgsMTkuMS0xMi4xLDI3LTcuMyw3LjktMTYuNCwxMS45LTI3LjQsMTEuOS02LjQtLjMtMTIuNS0yLTE4LjItNS4ycy0xMC4yLTcuNy0xNC0xMy41Yy0zLjctNS44LTUuNy0xMi41LTYtMjAuMnYtOTZoLTI5LjR2OTAuNmMwLDI0LDYuNSw0MS43LDE5LjYsNTMuNCwxMy4xLDExLjcsMjkuMSwxNy44LDQ4LDE4LjcsMTMuMiwwLDI1LjEtMywzNS41LTksMTAuNi01LjksMTguNy0xNC4xLDI0LjUtMjQuNiw1LjgtMTAuNCw4LjgtMjEuOSw4LjgtMzQuNXYtOTQuNmgtMjkuM3Y5NmgwWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xOTY2LjUsNjkuM2MtOS43LDAtMTguMSwyLTI1LjEsNi4yLTcuMSw0LjEtMTIuNiw5LjItMTYuNCwxNS42di0xOC40aC0yNy45djE1OS4zaDI5LjR2LTgzLjhjLjQtMTIuNCwzLjgtMjQsMTAuMi0zNC45LDYuNC0xMC45LDE3LTE2LjMsMzItMTYuM2g2Ljl2LTI3LjdoLTkuMVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTAxMS4xLDM4My4yYy03LjIsMjMuMS0xMC44LDM2LjEtMTAuOCwzOS4zaC0xLjRjMC0zLjItMy42LTE2LjgtMTAuOC00MC43LTcuMi0yMy45LTEwLjgtMzcuOC0xMC44LTQxLjhoLTI1LjZjMCwzLjksNS43LDIxLjQsMTcsNTIuMywxMS4zLDMxLDE3LDQ4LjUsMTcsNTIuNmgyMi4yYzAtNC4zLDYuMS0yMS44LDE4LjQtNTIuNCwxMi4zLTMwLjYsMTguNC00OC4yLDE4LjQtNTIuNmgtMjIuN2MwLDUuOC0zLjYsMjAuMi0xMC44LDQzLjJsLS4xLjFaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEwOTAuMiwzNDBjLjcsMTMuOCwxLDMwLjQsMSw1MC4xcy0uNCwzOC4yLTEsNTQuOWgyMi44Yy0uNy0xNi4zLTEtMzQuNi0xLTU0LjlzLjQtMzYuNSwxLTUwLjFoLTIyLjhaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEyMjYuNywzNDBoLTMwLjVjMCwzLjMtNi4zLDIxLjEtMTguOCw1My40cy0xOC44LDQ5LjUtMTguOCw1MS42aDI0LjNjMC0zLjgsMi41LTEzLjksNy42LTMwLjJoMzcuMmM0LjksMTYuNiw3LjMsMjYuNiw3LjMsMzAuMmgyNS44YzAtMi45LTUuNy0yMC40LTE3LjEtNTIuNHMtMTcuMS00OS41LTE3LjEtNTIuNmguMVpNMTE5NC4yLDM5OS40YzkuNS0yNy45LDE0LjMtNDIuOSwxNC4zLTQ1aDEuM2MwLDIuMyw0LjYsMTcuMywxMy44LDQ1aC0yOS40WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMzMwLDQwMWMwLDEyLjMtMi4zLDIwLjYtNi45LDI1LTMuMiwzLjEtOC4zLDQuNi0xNS4zLDQuNnMtNy4yLS44LTEwLjgtMi40bC0xLjUsMTcuM2M0LjcsMS4xLDkuNCwxLjcsMTQuMSwxLjcsMTMuMiwwLDIyLjktMy4yLDI5LjEtOS43LDcuNC03LjUsMTEtMjAuMiwxMS0zOC4xcy4zLTQzLjMsMS01OS4zaC0yMmMuOCwxNi4xLDEuMiwzNi40LDEuMiw2MWwuMS0uMVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTQyNi44LDM5OGMxMS40LDAsMjMuNS4zLDM2LC44di0xNi44Yy0xMi44LjYtMjQuOC45LTM2LC45LDAtMTAuMi0uMy0xOS0uOC0yNi40LDEzLjEsMCwyNy43LjQsNDMuOSwxLjNsLjktMTcuN2gtNjUuNWMuNywxMy44LDEsMzAuNSwxLDUwLjFzLS40LDM4LjctMSw1NC45aDY4LjZsLjYtMTcuN2MtMTYuNy45LTMyLjQsMS40LTQ3LjEsMS40LS40LTkuNS0uNi0xOS43LS42LTMwLjZ2LS4yWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNTY0LjEsMzgyYy04LjctMy41LTE0LjMtNi4yLTE2LjktOC4xLTMtMi4zLTQuNC01LjItNC40LTguOCwwLTYuOCw2LjMtMTAuMiwxOS0xMC4yczE2LjMsMS4zLDIzLjUsMy45bDMtMTcuOWMtNy4xLTEuOC0xNi0yLjctMjYuNS0yLjdzLTIyLjcsMi42LTI5LjUsNy44Yy02LjksNS4yLTEwLjMsMTIuNC0xMC4zLDIxLjdzMi42LDE0LjYsNy44LDIwLjFjNC4xLDQuMywxMC41LDguMywxOC45LDExLjksOS40LDQsMTUuNiw3LjIsMTguNiw5LjcsMy41LDIuOCw1LjMsNi4yLDUuMywxMC4zcy0xLjksNi43LTUuNiw4LjRjLTMuOCwxLjctOS45LDIuNS0xOC41LDIuNXMtMTYtMS41LTI0LjctNC41bC00LDE4YzguOCwyLjUsMTguNCwzLjcsMjguNiwzLjcsMzAuMiwwLDQ1LjMtMTAuNSw0NS4zLTMxLjVzLTMtMTYuMS05LjEtMjIuMWMtNC42LTQuNS0xMS40LTguNS0yMC42LTEyLjNsLjEuMVoiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo=" alt="Volver a los viajes"></a><a class="btn texto" href="/">Todos los viajes</a></div>
+  <h1>Guías de destino</h1><p class="sub">Se escriben una vez y sirven para todos los viajes a ese lugar. Mientras diga «borrador», el pasajero no la ve.${conPaseos?' En paseos dejá sólo los que vendemos.':''}</p>
+  <ul class="guias">${G.map((g)=>`<li><details ${abierta===g.nombre?'open':''}><summary>${e(g.nombre)}<span class="${g.lista?'si':''}">${g.lista?'La ven los pasajeros':'Borrador'}</span></summary>${form(g)}</details></li>`).join('')}<li><details><summary>Agregar un destino</summary>${form(VACIA)}</details></li></ul>`;
+}
+document.addEventListener('submit',async(ev)=>{
+ev.preventDefault();const f=ev.target,v=(n)=>f.elements[n].value,r=(t)=>t.split('\n').map((x)=>x.trim()).filter(Boolean),antes=f.dataset.antes,vieja=G.find((g)=>g.nombre===antes)||VACIA;
+const paseos=!conPaseos?vieja.paseos:r(v('paseos')).map((x)=>{const i=x.indexOf(':');return i<0?{nombre:x,detalle:''}:{nombre:x.slice(0,i),detalle:x.slice(i+1)};});
+try{G=(await pedir('/api/destinos','POST',{antes,era:vieja===VACIA?undefined:vieja,guia:{...vieja,nombre:v('nombre'),otros:v('otros').split(','),llegada:v('llegada'),clima:v('clima'),consejos:r(v('consejos')),paseos,lista:f.elements.lista.checked}})).guias;abierta=v('nombre').trim();pintar();cartel('Guía guardada.');}catch(x){cartel(x.message);}
+});
+try{const x=await pedir('/api/destinos');G=x.guias;conPaseos=x.paseos;pintar();}catch(x){$('#app').textContent=x.message;}
+</script></body></html>

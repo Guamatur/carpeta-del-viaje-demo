@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es-UY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Carpeta del viaje</title><link rel="icon" href="data:,"><style>:root{--marca:#cd0039;--marca2:#981632;--fondo:#fcf6eb;--alerta:#cd0039;--alerta2:#981632}@font-face{font-family:Texto;src:url(letra.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--gris:#efefef;--suave:#4d4d4d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:#fff;color:#000;font:500 1rem/1.5 Texto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--marca);outline-offset:2px}
+h1{font-size:clamp(1.75rem,3.2vw,2.5rem);line-height:1.08;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:1.3125rem;line-height:1.25;font-weight:700}
+.sub{color:var(--suave);font-size:0.9375rem}
+.btn{display:inline-block;min-height:44px;border-radius:10px;padding:9px 18px;font-weight:600;border:1.5px solid #000;background:#fff;text-decoration:none;color:#000}
+.btn:hover:not(:disabled){background:var(--gris)}
+.btn.lleno{background:var(--marca);border-color:var(--marca);color:#fff}
+.btn.lleno:hover:not(:disabled){background:var(--marca2);border-color:var(--marca2)}
+.btn.texto{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:3px;padding-inline:4px;font-weight:500}
+input,textarea,select{width:100%;border:1.5px solid #8a8a8a;border-radius:10px;padding:9px 12px;background:#fff;min-height:44px}
+textarea{resize:vertical;line-height:1.5;display:block}
+label>span{display:block;font-size:0.875rem;font-weight:600;margin-bottom:4px}
+.error{color:var(--alerta2);font-weight:600}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#cartel{pointer-events:none;position:fixed;left:16px;right:16px;bottom:20px;width:fit-content;max-width:560px;margin-inline:auto;background:#000;color:#fff;border-radius:12px;padding:13px 20px;font-weight:600;z-index:9}
+html,body{overscroll-behavior-y:none}</style>
+<style>
+.aviso{background:#000;color:#fff;padding:9px max(20px,3vw);font-size:0.875rem;display:flex;gap:4px 20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;padding:18px max(20px,3vw)}.cab img{height:34px;display:block}.cab nav{display:flex;flex-wrap:wrap;gap:2px 18px}.lista.cab{padding-bottom:0}
+.lista{max-width:900px;margin:0 auto;padding:24px 20px 64px}main.lista h1{margin-top:4px}
+.enlace{border:0;background:none;padding:6px 0;text-decoration:underline;text-underline-offset:3px;color:var(--marca2);font-weight:600}
+.pasos{margin:26px 0 20px;padding:0;list-style:none;counter-reset:p;display:grid;gap:16px}.pasos li{counter-increment:p;display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 14px}.pasos li::before{content:counter(p);grid-row:span 2;width:38px;height:38px;border-radius:50%;background:var(--marca);color:#fff;font-weight:700;display:grid;place-items:center}.pasos span{color:var(--suave)}
+.reparto{background:var(--fondo);border-radius:14px;padding:18px;margin-top:16px}.reparto ul{margin:10px 0 14px}.reparto li{display:grid;grid-template-columns:minmax(0,1fr) 130px auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #e6dccb;overflow-wrap:anywhere}.reparto small{display:block}.reparto .subidos{margin:0}.reparto .subidos li{display:block}.reparto a{color:var(--marca2)}
+.deq{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:6px;font-size:0.9375rem}.deq select{width:auto;min-height:36px;padding:4px 8px}.docs .fallo{color:var(--alerta2)}.docs .fallo .f{color:var(--suave)}
+.zona{border:2px dashed #b9b9b9;border-radius:14px;padding:20px;display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.zona p{flex:1 1 280px}.sobre{border-color:var(--marca)!important;background:var(--fondo)}
+.viajes{margin-top:12px}.viajes a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--gris);text-decoration:none;color:inherit}
+.viajes a:hover strong{text-decoration:underline}.viajes .n{font-size:0.875rem;font-weight:600;text-align:right}.viajes .n b{display:inline-block;font-weight:700;margin-bottom:3px;background:var(--marca);color:#fff;border-radius:8px;padding:3px 10px}
+.ope{color:var(--alerta2);margin-bottom:5px}.nuevo{background:var(--marca);color:#fff;border-radius:6px;padding:1px 8px;font-size:0.8125rem;margin-left:6px}
+form.zona label{flex:1 1 260px}form.zona .btn{align-self:flex-end}form.zona p{flex:1 1 100%;color:var(--suave);font-size:0.9375rem}
+.ficpax{border:0;padding:0;margin:0;display:grid;gap:8px}.ficpax legend{font-weight:700;padding:0}.fpax{display:grid;grid-template-columns:minmax(0,1fr) 108px 52px;gap:10px;align-items:center}.fpax .btn{font-size:0.875rem}.fpax [data-p=codigo],.fpax [data-p=familia]{text-align:center;letter-spacing:.12em}.fpax ::placeholder{letter-spacing:0;font-size:0.875rem}.nov{margin-top:8px}.ficpax:not(.fam) :is(.confam,[data-p=familia]),.fam .sinfam{display:none}.fam .fpax{grid-template-columns:minmax(0,1fr) 108px 92px 52px}.cabp{font-size:0.875rem;font-weight:600}
+.atl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px;padding:14px 16px;border-radius:14px}.atl p{flex:1 1 260px}.atl+h1{margin-top:16px}
+.quien{margin-top:4px}.quien summary{font-weight:500}p.quien{margin-top:12px;font-weight:500}.quien li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:9px 0;border-bottom:1px solid var(--gris);font-size:0.9375rem}.quien li span{color:var(--suave)}
+.cabl{display:flex;justify-content:space-between;align-items:center;gap:16px}.cabl select{width:auto;max-width:60%}
+.pide{margin-top:16px;border:1.5px solid var(--gris);border-radius:14px;padding:14px 18px 6px}.pide h3{font-size:1.0625rem}.pide li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--gris)}.pide li:last-child{border:0}.pide .nova{color:var(--suave)}.pide>p{padding:4px 0 8px}.pide .btn{font-size:0.875rem;min-height:36px;padding-block:6px}.f{color:var(--suave);font-size:0.875rem;overflow-wrap:anywhere}
+.si{margin-top:4px;font-size:0.9375rem}.acep{background:var(--fondo);border-radius:12px;padding:12px 14px;margin-top:8px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;font-size:0.9375rem}.acep p{flex:1 1 100%}.acep label{flex:1 1 240px}
+.extras{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:4px}.extras>details[open]{flex:1 0 100%}
+#fnums{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 14px;align-items:end;margin-top:12px;background:var(--fondo);border-radius:14px;padding:14px 18px}#fnums p{grid-column:1/-1}#fnums .btn{justify-self:start}#dmsj{margin-top:4px}
+.paraq{display:flex;gap:10px;align-items:center;font-size:0.875rem;margin-top:4px}.paraq span{margin:0}.paraq select{width:auto;max-width:100%;min-height:36px;padding:4px 8px}
+#faviso{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px;justify-items:start}#faviso .paraq{max-width:100%}.avs li{padding:14px 0 6px;border-bottom:1px solid var(--gris)}.avs p{white-space:pre-wrap;overflow-wrap:anywhere}.avs .btn{font-size:0.875rem;min-height:36px;padding-block:6px}.fin{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center}.fin>.btn.texto,.avs .btn.texto,.ficpax .btn.texto{margin-left:-5px}
+.pie+.pie{margin-top:20px}.pie{margin-top:40px;border-top:1px solid var(--gris);padding-top:20px;display:flex;gap:10px 20px;flex-wrap:wrap;align-items:center}.pie p{flex:1 1 320px}
+.marco{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,36%);}
+.vend .zona{padding:12px 18px}.vend{padding:14px max(24px,4vw) 64px}.vend>*{max-width:760px;margin-inline:auto}
+section{margin-top:36px}
+.salto{display:inline-block;margin-top:14px;background:var(--marca);color:#fff;font-weight:700;border-radius:10px;padding:10px 16px;text-decoration:none}
+.docs>li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px 14px;padding:15px 0;border-bottom:1px solid var(--gris)}
+.cabd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}.cabd>div:first-child{flex:1 1 300px}
+.cambiar{background:var(--gris);border-radius:14px;padding:12px 18px 14px;margin-top:10px}.cambiar .ficha{padding:0;margin-top:10px}.cambiar>.acc{margin-top:10px;padding-top:6px;border-top:1px solid #cfcfcf}
+.tilde{display:flex;gap:9px;align-items:center;font-size:0.875rem;margin-top:4px;min-height:32px;width:fit-content;cursor:pointer}.tilde input{width:19px;height:19px;min-height:0;accent-color:var(--marca);margin:0;flex:none}
+.cuidado{font-size:0.875rem;background:var(--fondo);border-radius:8px;padding:8px 12px;margin-top:6px}
+.acc{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}.docs .acc .btn{font-size:0.875rem;min-height:36px;padding-block:6px}
+.marcas{margin-top:14px;display:grid;gap:10px}.marcas li{background:var(--fondo);border-radius:14px;padding:16px 18px}
+.marcas li.grave{background:var(--alerta);color:#fff}.marcas h3{font-size:1.0625rem;line-height:1.3;font-weight:700}.marcas p{margin-top:3px;font-size:0.9375rem;overflow-wrap:anywhere}.marcas .acc{margin-top:12px}.marcas .btn.texto{margin-left:-5px}.pleg{display:block!important}.pleg>details>ul{display:grid;gap:10px}.docs .pleg>details>ul{gap:0;padding-left:16px}.docs .pleg li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--gris)}.marcas>li.pleg{padding:4px 18px}.marcas>li.pleg details[open]{padding-bottom:14px}.marcas .pleg li{padding:12px 14px;background:#fff}.marcas .pleg li.grave{background:var(--alerta)}
+.grave .btn{border-color:#fff;color:var(--alerta2)}.grave .btn.texto{border-color:transparent;color:#fff}.grave .btn.texto:hover{background:var(--alerta2)!important}.grave :focus-visible{outline-color:#fff}
+.listo{background:var(--gris);border-radius:14px;padding:16px 18px;margin-top:14px;font-weight:600}
+.vistas{margin-top:14px;font-size:0.875rem;color:var(--suave)}.vistas summary{color:#000;font-size:0.9375rem}.fin form{flex:1 1 100%}.celu{display:none}.vistas li{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--gris)}
+.ficha{background:var(--gris);border-radius:14px;padding:18px;margin-top:14px;display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.ficha .todo{grid-column:1/-1}
+.mom{border-top:1px solid #cfcfcf;padding-top:12px;display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}.mom .dos{grid-column:span 2}.mom .todo{grid-column:1/-1}
+details>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;text-decoration:underline;text-underline-offset:3px}
+.env{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:14px}.estado{flex:1 1 260px;font-size:0.9375rem}
+.pas{background:var(--fondo);padding:28px 24px 48px}.fijo{position:sticky;top:20px;display:grid;justify-items:center;gap:14px}.fijo>p a{color:var(--marca2)}.solocot,.cot .nocot{display:none!important}.cot .solocot{display:block!important}.fijo>p{font-size:0.875rem;color:var(--suave);text-align:center;max-width:40ch}
+iframe{width:min(100%,390px);height:min(760px,calc(100vh - 130px));min-height:520px;border:10px solid #000;border-radius:44px;background:#fff}
+
+@media(max-width:920px){.marco{display:block}.pas{display:none}.celu{display:inline-block}.vend{padding:10px 16px 40px}.cab{padding-inline:16px}}
+@media(max-width:560px){.viajes a{grid-template-columns:minmax(0,1fr)}.viajes .n{text-align:left}.ficha{grid-template-columns:minmax(0,1fr)}.mom{grid-template-columns:repeat(2,minmax(0,1fr))}.cab img{height:28px}.fpax{grid-template-columns:minmax(0,1fr) 84px 48px;gap:8px}.fam .fpax{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px}.fam .fpax [data-p=nombre]{grid-column:1/-1}.fam .cabp span:first-child{display:none}.fam .cabp{text-align:center}.reparto li{grid-template-columns:minmax(0,1fr) auto}.reparto li>span{grid-column:1/-1}}
+</style></head>
+<body><div id="app"><p class="lista">Abriendo…</p></div><div id="cartel" role="status" hidden></div><input type="file" id="elegir" multiple accept=".pdf,.jpg,.jpeg,.png,.webp" hidden><input type="file" id="elegirbok" accept=".pdf" hidden>
+<noscript><p class="lista">Para usar la carpeta hay que tener JavaScript prendido.</p></noscript>
+<script type="module">
+if(parent===self)location.replace('./');
+const DEMO=parent.DEMO||parent.parent?.DEMO,ROL=frameElement?.dataset.rol||parent.frameElement?.dataset.rol,fetch=(ruta,o)=>DEMO.pedir(ROL,ruta,o),verPapel=(ruta)=>DEMO.abrir(ROL,ruta);
+const elegirPapeles=async(id,uno,listo)=>{const l=await DEMO.papeles(ROL,id,uno);if(l.length)listo(l.map((p)=>new File([p.contenido],p.nombre,{type:'application/pdf'})));};
+document.addEventListener('click',(ev)=>{
+const a=ev.target.closest?.('a[href]'),h=a?.getAttribute('href')||'';if(!a||h.startsWith('#'))return;
+ev.preventDefault();if(a.hasAttribute('download'))ev.stopPropagation();
+if(h==='/destinos')location.href='destinos.html'+location.search;else DEMO.abrir(ROL,h);
+},true);
+const M_publico_iconos=(()=>{
+const D={
+vuelo:'<path d="M21 4.5c-1-1-2.600-.8-3.500.1L14 8 5 5.500 3.500 7l7 4-3.300 3.500-2.700-.4L3.300 15.300l3.400 2 2 3.400 1.200-1.200-.4-2.700L13 13.500l4 7 1.500-1.500L16 10l3.400-3.500c.9-.9 2.600-1 1.600-2z"/>',
+hotel:'<path d="M3 19V6M3 15h18v4M21 15v-2a4 4 0 0 0-4-4h-6v6"/><circle cx="7" cy="11.500" r="1.800"/>',
+auto:'<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="7.500" cy="17" r="2"/><circle cx="16.500" cy="17" r="2"/>',
+barco:'<path d="M3 17h18l-2.500 4h-13zM11 3v11H4zM13 6l6 8h-6z"/>',
+bus:'<path d="M5 17V6h14v11zM5 12h14"/><circle cx="8.500" cy="18.500" r="1.500"/><circle cx="15.500" cy="18.500" r="1.500"/>',
+seguro:'<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/>',
+excursion:'<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/>',
+entrada:'<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v10"/>',
+factura:'<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/>',
+mapa:'<path d="M12 21c4-5 7-8 7-12a7 7 0 0 0-14 0c0 4 3 7 7 12z"/><circle cx="12" cy="9" r="2.500"/>',
+charla:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
+};
+D.cotizacion='<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 9l2 2 4-4M9 15h6"/>';
+D.traslado=D.auto;D.destino=D.excursion;D.otro=D.factura;D.archivos=D.factura;
+const icono=(n)=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${D[n]||D.otro}</svg>`;
+const e=(s)=>String(s??'').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function pedir(ruta,metodo='GET',datos,mas={}){
+let r;
+try{r=await fetch(ruta,{method:metodo,signal:metodo==='GET'?AbortSignal.timeout?.(/^\/v\//.test(ruta)?25_000:90_000):undefined,headers:{...(datos?{'content-type':'application/json'}:{}),...mas},body:datos instanceof Blob?datos:datos&&JSON.stringify(datos)});}catch{throw new Error('No hay conexión. Probá de nuevo.');}
+const x=await r.json().catch(()=>({}));
+if(!r.ok)throw Object.assign(new Error(x.error||'Algo falló. Probá de nuevo.'),{codigo:r.status,datos:x,motivo:r.headers.get('x-motivo')||''});
+const cuando=Number(r.headers.get('x-guardado'));if(cuando)x.guardado=cuando;
+return x;
+}
+async function agencia(...a){try{return await pedir(...a);}catch(x){if(x.codigo===401){location.assign('/ingreso?a='+encodeURIComponent(location.pathname)+location.hash);await new Promise(()=>{});}throw x;}}
+return{icono,e,pedir,agencia};
+})();
+const M_publico_subir=(()=>{
+const{agencia}=M_publico_iconos;
+const MB=1048576,TOPE=20*MB,LADO=2576,esperar=(ms)=>new Promise((r)=>setTimeout(r,ms));
+async function liviana(f){
+if(!/^image\/(jpeg|png|webp)$/.test(f.type))return f;
+try{
+const b=await createImageBitmap(f,{imageOrientation:'from-image'}),largo=Math.max(b.width,b.height),ancho=Math.min(b.width,b.height);if(f.size<1.5*MB&&largo<=8000)return f;
+const k=Math.min(1,(largo>ancho*3?8000:LADO)/largo),c=document.createElement('canvas'),g=c.getContext('2d');
+c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(b,0,0,c.width,c.height);b.close();
+const x=await new Promise((r)=>c.toBlob(r,'image/jpeg',0.85));return x&&x.size<f.size?new File([x],f.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):f;
+}catch{return f;}
+}
+async function uno(viaje,original,reemplaza){
+const f=await liviana(original);if(f.size>TOPE)throw new Error('Pesa más de 20 MB.');
+for(let i=0;;i++){
+try{return await agencia(`/api/viajes/${viaje}/archivos${reemplaza?'?reemplaza='+reemplaza:''}`,'POST',f,{'content-type':'application/octet-stream','x-nombre':encodeURIComponent(f.name.toWellFormed?.()??f.name)});}catch(x){
+if(i&&/ya está/.test(x.message))return null;
+if(i>=(x.codigo===503?7:2)||(x.codigo&&x.codigo!==503))throw x;await esperar(Math.min(2500*(i+1),10_000));
+}
+}
+}
+async function mandar(lista,alTerminar){
+const cola=[...lista],seguir=async()=>{for(let x;(x=cola.shift());)try{await alTerminar(x,await uno(x.viaje,x.archivo,x.reemplaza),null);}catch(y){await alTerminar(x,null,y);}};
+await Promise.all([seguir(),seguir()]);
+}
+return{liviana,mandar};
+})();
+const M_publico_ficha=(()=>{
+const arreglarFicha=(x)=>{
+const f=String(x??'').toUpperCase().replace(/^(?:FICHA|NRO\.?|N[°º.]|#|:|\s)+/,'').replace(/\s+/g,'').replace(/[/\\]/g,'-');
+return/^[\d.]+$/.test(f)?f.replace(/\./g,'').replace(/^0+(?=\d{4})/,''):f;
+};
+return{arreglarFicha};
+})();
+const M_publico_lista=(()=>{
+const{e,agencia}=M_publico_iconos;
+const{arreglarFicha}=M_publico_ficha;
+const{mandar}=M_publico_subir;
+const $=(s)=>document.querySelector(s),pelado=(t)=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),numero=(t)=>(/^[\d.\s]+$/.test(t)?t.replace(/\D/g,''):'');
+const varios=(n,uno,muchos)=>`${n} ${n===1?uno:muchos}`;
+const esFicha=(f)=>new RegExp(I.ficha.forma).test(f),laFicha=(t)=>{const f=arreglarFicha(t);return esFicha(f)?f:'';};
+let I,cartel=()=>{},abrir,ver='vienen',busca='',esperan=[],subidos=[],otros={de:'',viajes:[],hay:0},espera;
+const CABEZA=(I,volver)=>`${I.publicada?'':`<div class="aviso"><span>Prueba en esta computadora: los links sólo abren acá.</span><span>Estás como ${e(I.yo.nombre)}, ${e(I.yo.rol==='admin'?'administrador':I.yo.rol)}</span></div>`}<div class="${volver?'':'lista '}cab"><a href="#"><img src="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMiIgZGF0YS1uYW1lPSJMYXllciAyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTc1LjYgNDY3LjMiPgogIDxkZWZzPgogICAgPHN0eWxlPgogICAgICAuY2xzLTEgewogICAgICAgIGZpbGw6ICNjZDAwMzk7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxnIGlkPSJMYXllcl8xLTIiIGRhdGEtbmFtZT0iTGF5ZXIgMSI+CiAgICA8Zz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMCw0NjcuM2g0NjcuM1YwSDB2NDY3LjNoMFpNNDkuOCw0OS44aDM2Ny44djM2Ny44SDQ5LjhWNDkuOFoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNzQ1LjYsOTAuN2MtNy4xLTYuNy0xNS40LTEyLTI0LjctMTUuNi05LjMtMy44LTE5LjMtNS42LTMwLjEtNS44LTguOSwwLTE4LjIsMS41LTI3LjYsNC41LTkuNCwzLTE4LjIsNy44LTI2LjYsMTQuNS04LjMsNi43LTE1LjEsMTUuNS0yMC40LDI2LjUtNS4yLDEwLjktNy44LDIzLjgtNy44LDM4LjhzMy40LDI3LjcsMTAuMiwzOS45YzYuNywxMi4zLDE2LjIsMjIuMiwyOC40LDI5LjYsMTIuMiw3LjUsMjUuNiwxMS41LDQwLjUsMTIuMiwxMy4xLDAsMjYuOC0zLjQsNDEuMy0xMC4zdi0zMC4zYy0xNC44LDguNi0yNy42LDEyLjktMzguNSwxMi45cy0xOS43LTIuNC0yNy41LTcuMWMtNy43LTQuOC0xMy43LTExLTE3LjktMTguNnMtNi41LTE1LjQtNi45LTIzLjNjMC0xLjktLjItMy43LS43LTUsLjEtMTMuMiwyLjgtMjQuMSw3LjktMzIuNSw1LjItOC41LDExLjctMTQuNywxOS44LTE4LjVzMTctNS43LDI2LjctNS43LDE2LjMsMi4zLDIzLjgsNi45YzcuNSw0LjcsMTMuNCwxMS4zLDE3LjgsMjAsNC41LDguOCw2LjksMTguOSw3LjEsMzAuNHY3Ny45YzAsOS40LTIuMywxNy43LTYuOSwyNS00LjYsNy4yLTExLDEyLjgtMTkuMiwxNi44LTguMiwzLjktMTcuNCw1LjktMjcuNSw1LjlzLTE0LjYtLjYtMjEuMi0xLjhjLTYuNi0xLjItMTQuOS0zLjMtMjUtNi4ybC03LjMsMjYuNWMxNy44LDYuMSwzNS45LDkuMiw1NC40LDkuMiwxNy41LS4yLDMxLjktMy42LDQzLjEtMTAuMywxMS4zLTYuNywxOS43LTE0LjgsMjUuMi0yNC4yLDUuNi05LjQsOS4zLTE4LjMsMTEtMjYuNywxLjktOC40LDIuOC0xNS40LDIuOC0yMC44di04MS43Yy0uNy0xMC41LTMuMS0yMC4zLTcuMi0yOS4yLTQuMS05LjEtOS44LTE2LjktMTYuOS0yMy43bC0uMS0uMloiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNOTA5LjcsMTY4LjdjLS44LDEwLjEtNC44LDE5LjEtMTIuMSwyN3MtMTYuNSwxMS45LTI3LjQsMTEuOWMtNi40LS4zLTEyLjQtMi0xOC4xLTUuMi01LjctMy4yLTEwLjQtNy43LTE0LTEzLjUtMy43LTUuOC01LjctMTIuNS02LjEtMjAuMnYtOTZoLTI5LjR2OTAuNmMwLDI0LDYuNiw0MS43LDE5LjcsNTMuNCwxMy4xLDExLjcsMjksMTcuOCw0Ny45LDE4LjcsMTMuMywwLDI1LjEtMywzNS43LTksMTAuNS01LjksMTguNi0xNC4xLDI0LjQtMjQuNiw1LjktMTAuNCw4LjctMjEuOSw4LjctMzQuNXYtOTQuNmgtMjkuM3Y5NmgwWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMTExLDkxLjNjLTYuOC02LjgtMTUuMi0xMi4yLTI1LjQtMTYtMTAuMS00LTIxLjUtNS45LTM0LjMtNS45cy0zMi45LDMuNy00NS42LDExYy0xMi42LDcuMy0yMi4yLDE3LjItMjguNywyOS42LTYuNCwxMi40LTkuNSwyNi4xLTkuNSw0MS4yczMuNywzMS40LDExLjQsNDQuMmM3LjUsMTIuOSwxNy40LDIyLjcsMjkuNSwyOS42LDEyLjIsNi45LDI0LjcsMTAuNCwzNy45LDEwLjQsNy40LS4zLDEzLjYtMSwxOC40LTIuM3M4LjUtMi42LDExLjMtNC4yLDcuNS00LjMsMTMuOC04LjN2LTM1LjFjLTExLjksMTQuOS0yNS41LDIyLjMtNDAuOCwyMi4zcy0xNy40LTIuMy0yNS40LTYuN2MtOC00LjUtMTQuNC0xMS0xOS4zLTE5LjZzLTcuMy0xOC43LTcuMy0zMC4zYy4yLTEyLjksMy4xLTIzLjUsOC44LTMxLjYsNS42LTguMSwxMi40LTEzLjksMjAuNC0xNy4zLDcuOS0zLjQsMTUuNi01LjEsMjIuOS01LjEsMTAuNSwwLDE5LjYsMS45LDI3LjMsNS42LDcuNywzLjcsMTMuOCw4LjgsMTguMSwxNS4zLDQuMiw2LjUsNi42LDEzLjgsNywyMS45djkyLjFoMzAuMnYtODkuNmMwLTkuNy0xLjctMTktNS4yLTI3LjctMy42LTguOC04LjUtMTYuNi0xNS4zLTIzLjNsLS4yLS4yWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMzQ4LjQsNzYuNWMtOC42LTQuOC0xNy44LTcuMS0yNy40LTcuMXMtMjAuNywyLjEtMjksNi41Yy04LjQsNC4yLTE0LjgsOS41LTE5LjEsMTUuOS0xMS40LTE0LjUtMjYuMS0yMS45LTQ0LTIyLjQtMTEuOSwwLTIyLjMsMi40LTMxLjQsNy40cy0xNiwxMS41LTIwLjgsMTkuNi03LjQsMTYuOS03LjYsMjYuMXYxMDkuNmgyOS4zdi05Ni44YzAtMTEuNCwyLTIwLjUsNi4xLTI3LjQsNC03LDEyLTEwLjYsMjMuNy0xMC44LDkuNiwwLDE3LDMuMiwyMiw5LjcsNC45LDYuNSw3LjUsMTUuMyw3LjUsMjYuNXY5OC44aDMwLjF2LTEwMC43YzAtOS4zLDIuNC0xNy40LDcuMS0yNC4yLDQuNy02LjcsMTIuNy0xMC4xLDI0LTEwLjEsMTAuMS4zLDE3LjQsMy45LDIxLjgsMTAuOCw0LjQsNi45LDYuNSwxNC43LDYuNSwyMy40djEwMC43aDI5LjN2LTEwOS42YzAtOS41LTIuNS0xOC4zLTcuNi0yNi41cy0xMi4xLTE0LjctMjAuNi0xOS40aC4xWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNTI4LjYsMTg1LjNjLTExLjgsMTQuOS0yNS41LDIyLjMtNDAuOCwyMi4zcy0xNy40LTIuMy0yNS40LTYuN2MtOC00LjUtMTQuNC0xMS0xOS4zLTE5LjZzLTcuNC0xOC43LTcuNC0zMC4zYy4zLTEyLjksMy4yLTIzLjUsOC44LTMxLjYsNS43LTguMSwxMi41LTEzLjksMjAuNC0xNy4zLDcuOS0zLjQsMTUuNi01LjEsMjIuOS01LjEsMTAuNSwwLDE5LjYsMS45LDI3LjQsNS42LDcuNywzLjcsMTMuNyw4LjgsMTgsMTUuM3M2LjYsMTMuOCw3LjEsMjEuOXY5Mi4xaDMwLjF2LTg5LjZjMC05LjctMS43LTE5LTUuMS0yNy43LTMuNC04LjgtOC42LTE2LjYtMTUuMy0yMy4zLTYuOC02LjgtMTUuMi0xMi4yLTI1LjQtMTYtMTAuMi00LTIxLjUtNS45LTM0LjMtNS45cy0zMywzLjctNDUuNiwxMS0yMi4yLDE3LjItMjguNywyOS42Yy02LjQsMTIuNC05LjYsMjYuMS05LjYsNDEuMnMzLjgsMzEuNCwxMS40LDQ0LjJjNy42LDEyLjksMTcuNCwyMi43LDI5LjUsMjkuNnMyNC43LDEwLjQsMzcuOSwxMC40YzcuNS0uMywxMy41LTEsMTguMy0yLjMsNC43LTEuMyw4LjYtMi42LDExLjQtNC4yLDIuOS0xLjYsNy40LTQuMywxMy43LTguM3YtMzUuM1oiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTYzNy4yLDMyLjFoLTI5LjF2MTUwLjFjMCw5LDEuNiwxNy4zLDQuOCwyNC44LDMuMyw3LjUsOC43LDEzLjUsMTYuMSwxOCw3LjMsNC42LDE2LjcsNi45LDI4LjEsNi45aDM2Ljl2LTI3LjdoLTM2LjFjLTYuOCwwLTExLjktMS41LTE1LjQtNC44LTMuNi0zLjItNS40LTcuMS01LjQtMTEuNXYtODcuNmg1Ni45di0yNy43aC01Ni45di00MC42bC4xLjFaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE4MjkuNCwxNjguN2MtLjcsMTAuMS00LjgsMTkuMS0xMi4xLDI3LTcuMyw3LjktMTYuNCwxMS45LTI3LjQsMTEuOS02LjQtLjMtMTIuNS0yLTE4LjItNS4ycy0xMC4yLTcuNy0xNC0xMy41Yy0zLjctNS44LTUuNy0xMi41LTYtMjAuMnYtOTZoLTI5LjR2OTAuNmMwLDI0LDYuNSw0MS43LDE5LjYsNTMuNCwxMy4xLDExLjcsMjkuMSwxNy44LDQ4LDE4LjcsMTMuMiwwLDI1LjEtMywzNS41LTksMTAuNi01LjksMTguNy0xNC4xLDI0LjUtMjQuNiw1LjgtMTAuNCw4LjgtMjEuOSw4LjgtMzQuNXYtOTQuNmgtMjkuM3Y5NmgwWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xOTY2LjUsNjkuM2MtOS43LDAtMTguMSwyLTI1LjEsNi4yLTcuMSw0LjEtMTIuNiw5LjItMTYuNCwxNS42di0xOC40aC0yNy45djE1OS4zaDI5LjR2LTgzLjhjLjQtMTIuNCwzLjgtMjQsMTAuMi0zNC45LDYuNC0xMC45LDE3LTE2LjMsMzItMTYuM2g2Ljl2LTI3LjdoLTkuMVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTAxMS4xLDM4My4yYy03LjIsMjMuMS0xMC44LDM2LjEtMTAuOCwzOS4zaC0xLjRjMC0zLjItMy42LTE2LjgtMTAuOC00MC43LTcuMi0yMy45LTEwLjgtMzcuOC0xMC44LTQxLjhoLTI1LjZjMCwzLjksNS43LDIxLjQsMTcsNTIuMywxMS4zLDMxLDE3LDQ4LjUsMTcsNTIuNmgyMi4yYzAtNC4zLDYuMS0yMS44LDE4LjQtNTIuNCwxMi4zLTMwLjYsMTguNC00OC4yLDE4LjQtNTIuNmgtMjIuN2MwLDUuOC0zLjYsMjAuMi0xMC44LDQzLjJsLS4xLjFaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEwOTAuMiwzNDBjLjcsMTMuOCwxLDMwLjQsMSw1MC4xcy0uNCwzOC4yLTEsNTQuOWgyMi44Yy0uNy0xNi4zLTEtMzQuNi0xLTU0LjlzLjQtMzYuNSwxLTUwLjFoLTIyLjhaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEyMjYuNywzNDBoLTMwLjVjMCwzLjMtNi4zLDIxLjEtMTguOCw1My40cy0xOC44LDQ5LjUtMTguOCw1MS42aDI0LjNjMC0zLjgsMi41LTEzLjksNy42LTMwLjJoMzcuMmM0LjksMTYuNiw3LjMsMjYuNiw3LjMsMzAuMmgyNS44YzAtMi45LTUuNy0yMC40LTE3LjEtNTIuNHMtMTcuMS00OS41LTE3LjEtNTIuNmguMVpNMTE5NC4yLDM5OS40YzkuNS0yNy45LDE0LjMtNDIuOSwxNC4zLTQ1aDEuM2MwLDIuMyw0LjYsMTcuMywxMy44LDQ1aC0yOS40WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMzMwLDQwMWMwLDEyLjMtMi4zLDIwLjYtNi45LDI1LTMuMiwzLjEtOC4zLDQuNi0xNS4zLDQuNnMtNy4yLS44LTEwLjgtMi40bC0xLjUsMTcuM2M0LjcsMS4xLDkuNCwxLjcsMTQuMSwxLjcsMTMuMiwwLDIyLjktMy4yLDI5LjEtOS43LDcuNC03LjUsMTEtMjAuMiwxMS0zOC4xcy4zLTQzLjMsMS01OS4zaC0yMmMuOCwxNi4xLDEuMiwzNi40LDEuMiw2MWwuMS0uMVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTQyNi44LDM5OGMxMS40LDAsMjMuNS4zLDM2LC44di0xNi44Yy0xMi44LjYtMjQuOC45LTM2LC45LDAtMTAuMi0uMy0xOS0uOC0yNi40LDEzLjEsMCwyNy43LjQsNDMuOSwxLjNsLjktMTcuN2gtNjUuNWMuNywxMy44LDEsMzAuNSwxLDUwLjFzLS40LDM4LjctMSw1NC45aDY4LjZsLjYtMTcuN2MtMTYuNy45LTMyLjQsMS40LTQ3LjEsMS40LS40LTkuNS0uNi0xOS43LS42LTMwLjZ2LS4yWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNTY0LjEsMzgyYy04LjctMy41LTE0LjMtNi4yLTE2LjktOC4xLTMtMi4zLTQuNC01LjItNC40LTguOCwwLTYuOCw2LjMtMTAuMiwxOS0xMC4yczE2LjMsMS4zLDIzLjUsMy45bDMtMTcuOWMtNy4xLTEuOC0xNi0yLjctMjYuNS0yLjdzLTIyLjcsMi42LTI5LjUsNy44Yy02LjksNS4yLTEwLjMsMTIuNC0xMC4zLDIxLjdzMi42LDE0LjYsNy44LDIwLjFjNC4xLDQuMywxMC41LDguMywxOC45LDExLjksOS40LDQsMTUuNiw3LjIsMTguNiw5LjcsMy41LDIuOCw1LjMsNi4yLDUuMywxMC4zcy0xLjksNi43LTUuNiw4LjRjLTMuOCwxLjctOS45LDIuNS0xOC41LDIuNXMtMTYtMS41LTI0LjctNC41bC00LDE4YzguOCwyLjUsMTguNCwzLjcsMjguNiwzLjcsMzAuMiwwLDQ1LjMtMTAuNSw0NS4zLTMxLjVzLTMtMTYuMS05LjEtMjIuMWMtNC42LTQuNS0xMS40LTguNS0yMC42LTEyLjNsLjEuMVoiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo=" alt="${volver?'Volver a los viajes':e(I.agencia)}"></a>${volver?'<a class="btn texto" href="#">Todos los viajes</a>':`<nav>${I.puede.usuarios?'<a class="btn texto" href="/usuarios">Usuarios</a>':''}${I.puede.ajustes?'<a class="btn texto" href="/destinos">Guías de destino</a>':''}</nav>`}</div>`;
+const atender=(v)=>v.pedidos||v.rojas||(v.mia&&v.nuevos)||(v.pronto&&(!v.enviado||v.falta.length));
+const VIEJOS=['pasados','cerradas'],FILTROS={vienen:['Los que vienen',(v)=>!v.yaViajo&&!v.cerrada],atender:['Para atender',(v)=>!v.yaViajo&&!v.cerrada&&atender(v)],mios:['Los míos',(v)=>v.mia&&!v.yaViajo&&!v.cerrada],pasados:['Ya viajaron',(v)=>v.yaViajo&&!v.cerrada],cerradas:['Cerradas',(v)=>v.cerrada]};
+function renglon(v,conVendedor){
+if(v.rota)return`<li class="sub">Ficha ${e(v.ficha)}: no se puede leer esta carpeta. Avisale a quien mantiene el sistema.</li>`;
+if(v.constancia)return`<li><a href="/respaldo/${v.id}"><div><strong>${e([v.destino,v.titular].filter(Boolean).join(', '))}</strong><div class="sub">${e(['Ficha '+v.ficha,v.fechas].filter(Boolean).join('. '))}</div></div><div class="n"><div class="sub">Constancia: los papeles ya se borraron</div></div></a></li>`;
+const estado=v.cerrada||(v.entraron?(v.cuantos>1?`${v.entraron===1?'Entró':'Entraron'} ${v.entraron} de ${v.cuantos}`:'El pasajero ya entró'):v.enviado?'Mandado, nadie entró':'Sin mandar');
+return`<li><a href="#${v.id}"><div><strong>${e([v.destino,v.titular].filter(Boolean).join(', ')||(v.archivos?'Falta completar los archivos':'Sin archivos todavía'))}</strong><div class="sub">${e([v.ejemplo?'Ejemplo':'Ficha '+v.ficha,v.fechas,v.cuantos&&varios(v.cuantos,'pasajero','pasajeros'),(conVendedor||!v.mia)&&!v.ejemplo&&(v.vendedor||'Sin vendedor')].filter(Boolean).join('. '))}</div></div><div class="n">${v.pedidos?'<b>Pidieron información</b>':''}${v.nuevos&&v.mia?`<div>Operaciones cargó ${varios(v.nuevos,'archivo','archivos')}</div>`:''}${v.cerrada?'':`${v.archivos||!(v.destino||v.titular)?'':`<div class="${v.pronto?'ope':''}">Sin archivos todavía</div>`}${v.revisar?`<div class="${v.rojas?'ope':''}">${v.revisar} para revisar</div>`:''}${v.falta.length?`<div class="${v.pronto?'ope':''}">Falta: ${e(v.falta.join(', '))}</div>`:''}`}<div class="sub">${e(estado)}</div></div></a></li>`;
+}
+const mirando=()=>(busca.trim()?(numero(busca)||pelado(busca)).length>=3&&'q='+encodeURIComponent(busca.trim()):VIEJOS.includes(ver)&&'ver='+ver)||'';
+function pedirViejos(){
+const de=mirando();clearTimeout(espera);if(!I.viejas||!de||otros.de===de)return;
+espera=setTimeout(async()=>{try{const x=await agencia('/api/viajes?'+de);if(mirando()!==de)return;otros={de,...x};if($('#viajes'))$('#viajes').innerHTML=viajes();}catch(x){cartel(x.message);}},busca?300:0);
+}
+function viajes(){
+pedirViejos();const deAntes=otros.de&&otros.de===mirando()?otros:{viajes:[],hay:0};
+if(!I.viajes.length&&!I.viejas)return`<ol class="pasos"><li><strong>Poné el número de ficha</strong><span>Se abre su carpeta${I.conAtlas?', con los pasajeros que tiene en Atlas':''}.</span></li><li><strong>Subí los papeles</strong><span>Pasajes, hotel, traslados, seguro. Te marca lo que falta o no cierra.</span></li><li><strong>Mandá el link</strong><span>El pasajero ve todo su viaje en el teléfono.</span></li></ol><p><button class="btn" data-h="ejemplo">Ver un viaje de ejemplo</button></p>`;
+const b=pelado(busca),n=numero(busca),f=laFicha(busca),hallado=(v)=>(n?v.ficha.includes(n):pelado(`${v.ficha} ${v.destino} ${v.nombres} ${v.vendedor} ${(v.falta||[]).map((x)=>'falta '+x).join(' ')}`).includes(b)),vend=I.puede.verTodas?[...new Set(I.viajes.map((v)=>v.vendedor))].sort():[];
+if(!FILTROS[ver]&&!vend.some((x)=>'v:'+x===ver))ver='vienen';
+const l=[...I.viajes.filter(b?hallado:ver.startsWith('v:')?(v)=>v.vendedor===ver.slice(2)&&!v.yaViajo&&!v.cerrada:FILTROS[ver][1]),...deAntes.viajes],hay=l.length-deAntes.viajes.length+deAntes.hay,cuantos=(f)=>I.viajes.filter(f).length;
+const op=Object.entries(FILTROS).filter(([k,[,f]])=>k==='vienen'||k===ver||(VIEJOS.includes(k)&&I.viejas)||(cuantos(f)&&(k!=='mios'||I.puede.verTodas))).map(([k,[t,f]])=>[k,VIEJOS.includes(k)?t:`${t} (${cuantos(f)})`]);
+return`<div class="cabl"><h2>${b?(hay?varios(hay,'viaje encontrado','viajes encontrados'):'Ninguno coincide'):'Viajes'}</h2>${b?'':`<select id="ver" aria-label="Qué viajes mostrar">${[...op,...(vend.length>1?vend.map((x)=>['v:'+x,x?'De '+x:'Sin vendedor']):[])].map(([k,t])=>`<option value="${e(k)}" ${k===ver?'selected':''}>${e(t)}</option>`).join('')}</select>`}</div><ul class="viajes">${l.slice(0,200).map((v)=>renglon(v,I.puede.verTodas)).join('')||(b?'':'<li class="sub">No hay ninguno.</li>')}</ul>${hay>Math.min(l.length,200)?'<p class="sub">Hay más. Buscá por ficha, apellido o destino.</p>':''}${b&&f&&!l.some((v)=>v.ficha===f)?`<p class="sub">La ficha ${e(f)} no está en tu lista. Tocá «Abrir la carpeta»: si ya existe se abre esa, y si no, se crea.</p>`:''}`;
+}
+function esDe(ficha){if(ficha.length<4)return'';if(!esFicha(ficha))return`No es un número de ficha: va como ${I.ficha.ejemplo}`;const v=I.viajes.find((x)=>x.ficha===ficha);return v?[v.titular,v.destino].filter(Boolean).join(', ')||'Tiene carpeta, todavía sin pasajeros':I.puede.verTodas?'No tiene carpeta: se va a abrir una':'No está en tu lista';}
+const bien=()=>subidos.filter((x)=>!x.ojo&&!x.nueva);
+const aMedias=()=>esperan.length>0;
+function reparto(){
+if(!esperan.length&&!subidos.length)return'';
+return`<form class="reparto" id="reparto">${esperan.length?`<h2>¿De qué ficha es cada archivo?</h2><p class="sub">Si son todos de la misma, poné el número en el primero.</p><ul>${esperan.map((x,i)=>`<li><span>${e(x.archivo.name)}${x.error?`<small class="error">${e(x.error)}</small>`:''}<small class="sub" data-esde="${i}">${e(esDe(x.ficha))}</small></span><input data-ficha="${i}" ${I.ficha.numeros?'inputmode="numeric" ':''}maxlength="24" placeholder="Ficha" aria-label="Ficha de ${e(x.archivo.name)}" value="${e(x.ficha)}" ${x.va?'disabled':''}><button class="btn texto" type="button" data-h="sacarespera" data-i="${i}" ${x.va?'disabled':''}>Sacar</button></li>`).join('')}</ul><button class="btn lleno" ${esperan.some((x)=>x.va)?'disabled':''}>${esperan.some((x)=>x.va)?'Subiendo…':'Subir a sus carpetas'}</button>`:''}
+  ${subidos.length?`<ul class="subidos">${bien().length>5?`<li>${bien().length} archivos quedaron en sus carpetas, sin nada raro.</li>`:''}${subidos.filter((x)=>bien().length<=5||!bien().includes(x)).map((x)=>`<li>${e(x.nombre)}: quedó en la <a href="#${x.id}">ficha ${e(x.ficha)}</a>${x.de?', '+e(x.de):''}.${x.nueva?' <strong>No tenía carpeta: se abrió ahora. Fijate que el número esté bien.</strong>':''}${x.ojo?`<div class="error">${e(x.ojo)}</div>`:''}</li>`).join('')}</ul>`:''}</form>`;
+}
+function faltanCarpetas(){
+const l=I.sinCarpeta;return!l.length?'':`<details class="sinc"><summary>${l.length>1?l.length+' fichas salen':'1 ficha sale'} en los próximos 15 días y no ${l.length>1?'tienen':'tiene'} carpeta</summary><ul>${l.map((x)=>`<li><button class="enlace" type="button" data-h="abrirficha" data-f="${e(x.ficha)}">Ficha ${e(x.ficha)}</button>, sale el ${e(x.sale)}${x.de?'. '+e(x.de):''}</li>`).join('')}</ul></details>`;
+}
+function pintar(){
+document.title='Carpeta del viaje';
+$('#app').innerHTML=`${CABEZA(I)}<main class="lista"><h1>Carpeta del viaje</h1>${I.noAnda.length?`<div class="cuidado atl"><p><strong>Algo no anda.</strong> ${e(I.noAnda.join(' '))}</p><a class="btn" href="/usuarios#con">Ver las conexiones</a></div>`:''}${I.respaldo?`<p class="cuidado">${e(I.respaldo)}</p>`:''}
+  <form class="zona" id="buscar"><label><span>Ficha, apellido o destino</span><input id="busca" autocomplete="off" maxlength="60" value="${e(busca)}"></label><button class="btn lleno">Abrir la carpeta</button><p>Cada ficha tiene una sola carpeta. Si ya tenés los archivos, <button class="enlace" type="button" data-h="elegir">elegilos acá</button> o arrastralos.${I.puede.verTodas?' Para ver los vouchers que faltan, buscá «falta hotel».':''}</p></form>
+  <div id="rep">${reparto()}</div>${faltanCarpetas()}<section id="viajes">${viajes()}</section>
+  ${I.puede.ajustes&&I.conBok?`<div class="pie"><p class="sub">${I.bok?`Reporte del BOK cargado el ${e(I.bok.fecha.split('-').reverse().join('/'))}, con ${I.bok.fichas} fichas. Sirve para avisar qué está vendido y falta en la carpeta.`:'Cargá el PDF «Listado de Comisiones» del BOK para que avise qué está vendido y falta en la carpeta.'}</p><button class="btn" data-h="bok">${I.bok?'Cargar uno nuevo':'Cargar el reporte del BOK'}</button></div>`:''}
+  ${I.lee?'':'<p class="sub" style="margin-top:20px">La lectura automática está apagada: los archivos se completan a mano. Los de ejemplo se leen solos.</p>'}${I.puede.verTodas?'':'<p class="sub" style="margin-top:20px">Para probar desde cero, poné la ficha 106450.</p>'}</main>`;
+}
+function mostrarLista(inicio,op){I=inicio;otros={de:'',viajes:[],hay:0};({cartel,abrir}=op);pintar();}
+function dejarLista(){busca='';subidos=[];}
+const suFicha=(nombre)=>{const l=nombre.match(/\d+/g)||[],ya=(f)=>I.viajes.find(f)?.ficha;return!I.ficha.numeros?ya((v)=>nombre.toUpperCase().includes(v.ficha))||'':l.find((n)=>ya((v)=>v.ficha===n))||laFicha(/ficha\D{0,3}(\d{4,7})(?!\d)/i.exec(nombre)?.[1]);};
+function soltar(archivos){cartel('');esperan.push(...archivos.map((archivo)=>({archivo,ficha:suFicha(archivo.name)})));$('#rep').innerHTML=reparto();$('#rep [data-ficha]')?.focus();}
+const enEso=()=>esperan[document.activeElement?.dataset?.ficha];
+function repintar(x=enEso()){if(!$('#rep'))return;$('#rep').innerHTML=reparto();const q=x&&$(`#rep [data-ficha="${esperan.indexOf(x)}"]`);if(q){q.focus({preventScroll:true});q.setSelectionRange(24,24);}}
+const soloUna=()=>esperan.length>1&&esperan[0].ficha&&esperan.slice(1).every((x)=>!x.ficha);
+async function repartir(){
+const f0=esperan[0]?.ficha;if(soloUna()){const de=esDe(f0);if(!confirm(`¿Los ${esperan.length} archivos son de la ficha ${f0}${/^(No |Tiene)/.test(de)||!de?'':', '+de}?`))return $('#rep [data-ficha="1"]')?.focus();esperan.forEach((x)=>{x.ficha=f0;});}
+if(esperan.some((x)=>!x.ficha)){esperan.forEach((x)=>{x.error=x.ficha?'':'Falta la ficha';});$('#rep').innerHTML=reparto();const q=$(`#rep [data-ficha="${esperan.findIndex((x)=>!x.ficha)}"]`);q.focus();q.scrollIntoView({block:'center'});return;}
+cartel('');
+let tomo;const una=new Set(esperan.map((x)=>x.ficha)).size===1,ids={},nuevas=new Set();esperan.forEach((x)=>{x.va=true;x.error='';});$('#rep').innerHTML=reparto();
+for(const x of esperan)try{if(!ids[x.ficha]){const r=await agencia('/api/viajes','POST',{ficha:x.ficha});ids[x.ficha]=r.id;tomo=r.tomo;if(!r.ya)nuevas.add(x.ficha);}}catch(y){x.error=y.message;x.va=false;}
+const van=esperan.filter((x)=>x.va);if(una&&van.length===esperan.length){const archivos=van.map((x)=>x.archivo);esperan=[];return abrir(ids[f0],{archivos,nueva:nuevas.has(f0),tomo});}
+await mandar(van.map((x)=>({viaje:ids[x.ficha],archivo:x.archivo,x})),({viaje,x},r,error)=>{const yo=enEso();x.va=false;if(error)x.error=error.message;else{esperan=esperan.filter((y)=>y!==x);const a=r?.viaje.archivos.findLast((y)=>y.nombre===x.archivo.name),m=a&&r.activas.find((y)=>y.grave&&y.k.split(':').slice(1,3).includes(a.id));subidos.push({nombre:x.archivo.name,id:viaje,ficha:x.ficha,nueva:nuevas.has(x.ficha),de:r?[r.viaje.pasajeros[0],r.viaje.destino].filter(Boolean).join(', '):'',ojo:m?`Ojo. ${m.t}: ${m.d}`:''});}repintar(yo);});
+if($('#viajes')){I=await agencia('/api/inicio');otros={de:'',viajes:[],hay:0};$('#viajes').innerHTML=viajes();}
+}
+const entrar=(v)=>(v.constancia?location.assign('/respaldo/'+v.id):abrir(v.id));
+document.addEventListener('keydown',(ev)=>{
+if(ev.key!=='Enter'||!ev.target.dataset?.ficha||(soloUna()&&!I.puede.verTodas))return;const l=[...document.querySelectorAll('#rep [data-ficha]:not(:disabled)')],i=l.indexOf(ev.target),q=l.slice(i+1).find((x)=>!x.value)||l.find((x)=>!x.value);if(!q)return;ev.preventDefault();q.focus();
+});
+const HACER_LISTA={
+abrirficha:async(b)=>{const r=await agencia('/api/viajes','POST',{ficha:b.dataset.f});abrir(r.id,{nueva:!r.ya,ya:r.ya,tomo:r.tomo});},
+sacarespera:(b)=>{esperan.splice(b.dataset.i,1);$('#rep').innerHTML=reparto();},
+ejemplo:async()=>abrir((await agencia('/api/ejemplo','POST',{})).id),
+};
+document.addEventListener('input',(ev)=>{const t=ev.target;if(t.id==='busca'){busca=t.value;$('#viajes').innerHTML=viajes();}if(t.dataset.ficha){const f=esperan[t.dataset.ficha].ficha=arreglarFicha(t.value);$(`[data-esde="${t.dataset.ficha}"]`).textContent=esDe(f);}});
+document.addEventListener('change',(ev)=>{if(ev.target.id==='ver'){ver=ev.target.value;$('#viajes').innerHTML=viajes();$('#ver')?.focus();}});
+async function enviarLista(f){
+if(f.id==='reparto'){await repartir();return true;}if(f.id!=='buscar')return false;
+const n=laFicha(busca),l=busca.trim()?[...I.viajes,...(otros.de===mirando()?otros.viajes:[])].filter((v)=>(n?v.ficha===n:pelado(`${v.destino} ${v.nombres}`).includes(pelado(busca)))):[];
+if(n&&l.length===1){entrar(l[0]);return true;}if(!n){if(l.length===1)entrar(l[0]);else cartel(l.length?'Hay varios: elegí uno de la lista.':`Poné el número de ficha, como ${I.ficha.ejemplo}, para abrir su carpeta.`);return true;}
+const b=f.querySelector('button');b.disabled=true;b.textContent='Buscando la ficha…';
+try{let r=await agencia('/api/viajes','POST',{ficha:n,mirar:true});if(r.no){if(!confirm(r.no+' ¿Abrimos una nueva?'))return true;r=await agencia('/api/viajes','POST',{ficha:n});}abrir(r.id,{nueva:!r.ya,ya:r.ya,tomo:r.tomo});}finally{b.disabled=false;b.textContent='Abrir la carpeta';}return true;
+}
+return{CABEZA,aMedias,mostrarLista,dejarLista,soltar,HACER_LISTA,enviarLista};
+})();
+const{icono,e,agencia:pedir}=M_publico_iconos;
+const{mandar}=M_publico_subir;
+const{CABEZA,HACER_LISTA,aMedias,dejarLista,enviarLista,mostrarLista,soltar}=M_publico_lista;
+const $=(s)=>document.querySelector(s),app=$('#app');
+let I=null,X=null,subiendo=[],abierto='',datosAbiertos=false,mensaje=null,tCartel,nuevos=new Set(),avisoNuevo='',avisoPara='',recien='',reemplaza='',cerrando=false,saldoAbierto='',loQueVeia='',alto=0;
+const id=()=>location.hash.slice(1),V=(r='')=>`/api/viajes/${id()}${r}`;
+const cartel=(t)=>{$('#cartel').textContent=t;$('#cartel').hidden=!t;clearTimeout(tCartel);if(!t)return;tCartel=setTimeout(()=>{$('#cartel').hidden=true;},Math.max(5000,t.length*70));};
+const probar=(fn)=>async(...a)=>{try{return await fn(...a);}catch(x){cartel(x.message);}};
+const dia=(t)=>new Date(t).toLocaleDateString('es-UY',{day:'numeric',month:'long'}),renglones=(t)=>t.split('\n').map((x)=>x.trim()).filter(Boolean),op=(k,t,si)=>`<option value="${e(k)}" ${si?'selected':''}>${e(t)}</option>`;
+const c=(n,t,v,extra='',cl='')=>`<label class="${cl}"><span>${t}</span><input data-c="${n}" value="${e(v)}" ${extra}></label>`;
+const MOM=(m={})=>`<div class="mom todo nocot">${c('fecha','Desde el día',m.fecha,'type="date"')}${c('hora','Hora',m.hora,'type="time"')}${c('hasta_fecha','Hasta el día',m.hasta_fecha,'type="date"')}${c('hasta_hora','Hora',m.hasta_hora,'type="time"')}${c('desde','Desde dónde',m.desde,'','dos')}${c('hasta','Hasta dónde',m.hasta,'','dos')}${c('detalle','Detalle para el pasajero',m.detalle,'','todo')}</div>`;
+function editor(a){
+const d=a.datos||{momentos:[{}],nombres:[]},inc=(d.incluye||[]).map((x)=>I.clases[x.clase]+(x.detalle?': '+x.detalle:''));
+return`<form class="ficha ${d.clase==='cotizacion'?'cot':''}" id="ed-${a.id}" data-doc="${a.id}" data-rev="${a.rev||1}"><label><span>Qué es</span><select data-c="clase">${a.datos?'':'<option value="">Elegir</option>'}${Object.entries(I.clases).map(([k,t])=>op(k,t,d.clase===k)).join('')}</select></label>${c('empresa','Aerolínea, hotel o empresa',d.empresa)}${c('confirmacion','Número de confirmación',d.confirmacion)}${c('cantidad','Para cuántas personas',d.cantidad||'','type="number" min="0" max="500"')}<label class="todo solocot"><span>Qué incluye, uno por renglón. Por ejemplo, Hotel: 7 noches con desayuno</span><textarea data-c="incluye" rows="${Math.max(4,inc.length)}">${e(inc.join('\n'))}</textarea></label><label class="todo solocot"><span>Hoteles que ofrece, uno por renglón</span><textarea data-c="opciones" rows="2">${e((d.opciones||[]).join('\n'))}</textarea></label><label class="todo nocot"><span>Nombres, uno por renglón</span><textarea data-c="nombres" rows="${Math.max(2,d.nombres.length)}">${e(d.nombres.join('\n'))}</textarea></label>${(d.momentos.length?d.momentos:[{}]).map(MOM).join('')}
+  ${a.datos?'':'<label class="todo tilde nocot"><input type="checkbox" data-compartelo checked><span>El pasajero lo puede descargar. Fijate que no muestre precios del proveedor.</span></label>'}<div class="acc todo"><button class="btn lleno">Guardar</button><button class="btn nocot" type="button" data-h="tramo">Agregar otra fecha</button><button class="btn texto" type="button" data-h="cancelar">Cancelar</button></div></form>`;
+}
+function resumen(d,de){
+const anios=[X.viaje.desde,X.viaje.hasta].filter(Boolean).map((x)=>x.slice(0,4)),f=(x)=>x.split('-').reverse().slice(0,anios.length&&!anios.includes(x.slice(0,4))?3:2).join('/'),que=d.momentos.map((x)=>[x.fecha&&f(x.fecha)+(x.hora?' '+x.hora:'')+(x.hasta_fecha&&x.hasta_fecha!==x.fecha?' al '+f(x.hasta_fecha):''),[x.desde,x.hasta].filter(Boolean).join(' a ')].filter(Boolean).join(', ')).filter(Boolean).slice(0,4).join('. ');
+return[d.empresa,que,de?'De '+de:d.cantidad?`Para ${d.cantidad}`:''].filter(Boolean).map((x)=>x+'.').join(' ');
+}
+const pelado=(t)=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const aIncluye=(t,viejos=[])=>renglones(t).map((r)=>{const i=r.indexOf(':'),a=pelado(i<0?r:r.slice(0,i)),k=a&&Object.entries(I.clases).find(([q,n])=>!['cotizacion','factura','documento'].includes(q)&&(pelado(n)===a||pelado(n).split(' ')[0]===a.split(' ')[0]))?.[0],detalle=k&&i>=0?r.slice(i+1).trim():k?'':r;return{fecha:'',hasta_fecha:'',...viejos.find((x)=>x.clase===(k||'otro')&&x.detalle===detalle),clase:k||'otro',detalle};});
+const variasPersonas=()=>X.viaje.pasajeros.length+X.otros.length>1,comoSeLlama=(n)=>X.familias.find((f)=>f.de===n)?.t||n;
+const variosDe=(l)=>{const t=l.map(comoSeLlama);return t.some((x)=>x.includes(' y '))?t.join(', y '):t.join(', ').replace(/, ([^,]*)$/,' y $1');};
+const seFue=(es)=>es?.length===1&&![...X.viaje.pasajeros,...X.otros.map((o)=>o.nombre)].includes(es[0]);
+function aQuien(es){
+const l=es&&es!=='*'?[es].flat():null,fam=X.familias.length>0,hay=[...(fam?X.familias.map((f)=>[f.de,f.t]):X.viaje.pasajeros.map((p)=>[p,'Sólo '+p])),...X.otros.map((o)=>[o.nombre,`Sólo ${o.nombre}, que no viaja`])],uno=l?.length===1&&hay.find(([k])=>k===l[0]);
+return(!l||uno?'':`<option value="" selected>${e(!l.length?'Elegir':variosDe(l)+(seFue(l)?', que ya no está':''))}</option>`)+op(fam?'*':'',fam?'Todos':'Todo el grupo',!l)+hay.map((x)=>op(...x,x===uno)).join('');
+}
+function aceptada(d){
+const a=d.aceptada,o=d.datos.opciones,es=X.ven[d.id];
+const i=X.activas.findIndex((m)=>m.k==='aceptar:'+d.id),no=X.descartadas.some((m)=>m.k==='aceptar:'+d.id);
+if(!a)return!X.puede.aceptar||no?'':`<form class="acep" id="ac-${d.id}" data-acepta="${d.id}"><p>¿Es la que aceptó el pasajero? Queda como respaldo y él también la ve. Fijate que no sea la del proveedor.</p>${o.length>1?`<label><span>Qué opción eligió</span><select data-c="opcion" required><option value="">Elegir</option>${o.map((x)=>op(x,x)).join('')}</select></label>`:''}${variasPersonas()?`<label><span>De quién es</span><select data-c="para" ${X.familias.length?'required':''}>${aQuien(es)}</select></label>`:''}<div class="acc"><button class="btn">Sí, es la que aceptó</button>${i<0?'':`<button class="btn texto" type="button" data-h="descartar" data-i="${i}">${e(X.activas[i].no)}</button>`}</div></form>`;
+const q=Object.values(a.confirmaron);
+return`<p class="si"><strong>Aceptada${a.opcion?': '+e(a.opcion):''}${es?.length?`, sólo de ${e(variosDe(es))}`:''}.</strong> ${q.length?e(q.map((x)=>`${x.nombre} la confirmó el ${dia(x.cuando)}`).join('. '))+'.':es?.length===0||seFue(es)?'Hoy no la ve nadie.':'El pasajero la ve y todavía no la confirmó.'}</p>`;
+}
+const quienLoVe=(d)=>{const k=d.datos.clase,es=X.ven[d.id],nadie=es?.length===0||seFue(es);return k==='documento'||(k==='cotizacion'&&!(d.aceptada&&nadie))||!(nadie||(variasPersonas()&&(X.familias.length||d.para||d.mirar==='salud'||(d.compartir&&k==='factura'))))?'':`<label class="paraq"><span>${['cotizacion','factura'].includes(k)?'La ve':'Lo ve'}</span><select data-para="${d.id}">${aQuien(es)}</select></label>`;};
+function pide(){
+const falta=X.pide.map((x,i)=>({...x,i})).filter((x)=>!x.esta);if(!falta.length)return'';
+return`<div class="pide">${falta.some((x)=>!x.descartado)?`<h3 class="${X.pronto?'error':''}">${X.pronto?`Salen el ${dia(X.viaje.desde+'T12:00:00')} y falta`:'Según la cotización, falta'}</h3>`:''}<ul>${falta.map((x)=>`<li class="${x.descartado?'nova':'falta'}"><div><strong>${e(I.clases[x.clase])}</strong>${x.descartado?`: ${e(x.no.toLowerCase())}`:''}<div class="f">${e(x.detalle)}${x.clase==='hotel'&&!x.descartado&&I.yo.rol==='vendedor'&&I.conOperaciones?`${x.detalle?'. ':''}Lo carga Operaciones.`:''}</div></div><button class="btn texto" data-h="nova" data-i="${x.i}">${x.descartado?'Volver a pedir':e(x.no)}</button></li>`).join('')}</ul></div>`;
+}
+const JUNTAR=6;
+function plegar(l,clave,titulo,dibujar,mirando=()=>false){
+const g={};for(const x of l)(g[clave(x)]??=[]).push(x);const abiertos=new Set([...document.querySelectorAll('details[data-pleg][open]')].map((d)=>d.dataset.pleg)),ya=new Set();
+return l.map((x)=>{const k=clave(x);if(g[k].length<JUNTAR)return dibujar(x);if(ya.has(k))return'';ya.add(k);return`<li class="pleg"><details data-pleg="${e(k)}" ${abiertos.has(k)||g[k].some(mirando)?'open':''}><summary>${e(titulo(x))}: ${g[k].length}</summary><ul>${g[k].map(dibujar).join('')}</ul></details></li>`;}).join('');
+}
+function archivo(d){
+const k=d.datos?.clase,pasado=d.reemplaza&&X.viaje.archivos.find((a)=>a.id===d.reemplaza),aparte=['cotizacion','documento'].includes(k),que=d.datos&&resumen(d.datos,X.suyos[d.id]);
+const nota=[(!d.datos||X.viaje.archivos.some((a)=>a!==d&&a.datos?.clase===k&&resumen(a.datos,X.suyos[a.id])===que))&&d.nombre,d.quien==='operaciones'&&'Lo cargó Operaciones',d.datos&&!d.compartir&&!aparte&&!d.retenido&&!d.datos.muestra_precio&&'El pasajero no lo puede descargar'].filter(Boolean).join('. ');
+return`<li id="a-${d.id}">${icono(k)}<div><div class="cabd"><div><strong>${e(d.datos?I.clases[k]:'Sin completar')}</strong>${nuevos.has(d.id)?' <b class="nuevo">Nuevo</b>':''}${d.datos?`<div>${e(que)}</div>`:`<div class="error">${e(d.motivo)}</div>`}${nota?`<div class="f">${e(nota)}</div>`:''}</div>
+    <div class="acc">${!d.datos&&I.lee?`<button class="btn texto" data-h="leer" data-a="${d.id}">Volver a leer</button>`:''}<a class="btn texto" target="_blank" rel="noopener" href="${V('/archivos/'+d.id)}">Ver</a><button class="btn texto" data-h="editar" data-a="${d.id}" aria-expanded="${abierto===d.id}">${d.datos?'Cambiar':'Completar'}</button></div></div>
+    ${pasado?`<p class="cuidado">Cuando lo completes, reemplaza a «${e(pasado.nombre)}».</p>`:''}${d.datos?.muestra_precio&&!d.compartir&&k!=='cotizacion'?'<p class="cuidado">Muestra un precio, así que no se comparte solo.'+(['factura','otro'].includes(k)?'':' El pasajero ve los datos, no el archivo.')+'</p>':''}${d.retenido&&d.datos&&!aparte?'<p class="cuidado">El pasajero todavía no lo ve: antes resolvé lo que está marcado más abajo.</p>':''}
+    ${k==='cotizacion'?aceptada(d):''}${d.datos?quienLoVe(d):''}${abierto===d.id?`<div class="cambiar">${d.datos&&!aparte?`<label class="tilde"><input type="checkbox" data-compartir="${d.id}" ${d.compartir?'checked':''}><span>El pasajero lo puede descargar</span></label>`:''}${editor(d)}<div class="acc">${d.datos&&k!=='documento'?`<button class="btn texto" data-h="reemplazar" data-a="${d.id}">Reemplazar por otro archivo</button>`:''}${d.aceptada&&X.puede.aceptar?`<button class="btn texto" data-h="desmarcar" data-a="${d.id}">No es la que aceptó</button>`:''}<button class="btn texto" data-h="quitar" data-a="${d.id}">Quitar de la carpeta</button></div><p class="f">${e(d.nombre)}. ${d.subio?`Lo subió ${e(d.subio)} el`:'Subido el'} ${dia(d.cuando)}.</p></div>`:''}</div></li>`;
+}
+function avisos(){
+const v=X.viaje;if(!v.enviado&&!v.visitas.n)return'';const avisoAbierto=$('#avisos details')?.open;
+return`<section id="avisos"><details ${avisoAbierto||avisoNuevo||X.sugeridos.length?'open':''}><summary>Avisarle algo</summary><p class="sub">Lo ve cuando entra a su carpeta y queda anotado quién lo vio. No le suena nada: copialo y mandáselo también por WhatsApp.</p><form id="faviso"><textarea data-c="texto" rows="3" maxlength="600" required aria-label="Aviso para los pasajeros">${e(avisoNuevo||X.sugeridos[0]?.texto||'')}</textarea>${X.familias.length||X.sugeridos.some((s)=>s.para)?`<label class="paraq"><span>Para</span><select data-c="para">${aQuien(avisoNuevo?avisoPara:X.sugeridos[0]?.para||'')}</select></label>`:''}<button class="btn">Publicar aviso</button></form></details>
+  <ul class="avs">${X.avisos.map((a)=>{const no=a.faltan,l=a.vieron;return`<li><p>${e(a.texto)}</p><div class="f">${e([`Del ${dia(a.cuando)}`,a.para&&'Para '+a.para,l.length&&(l.length>4?`Lo vieron ${l.length}`:`Lo vi${l.length>1?'eron':'o'} ${l.join(', ')}`),no.length&&(no.length>4?`Falta que lo vean ${no.length}`:`Falta que lo vea${no.length>1?'n':''} ${no.join(', ')}`)].filter(Boolean).join('. '))}.</div><div class="acc"><button class="btn texto" data-h="copiaraviso" data-a="${a.id}">Copiar para WhatsApp</button><button class="btn texto" data-h="quitaraviso" data-a="${a.id}">Dejar de mostrar</button></div></li>`;}).join('')}</ul></section>`;
+}
+const FILA=(n='',k='',g='',con='')=>`<div class="fpax" ${con?`data-con="${e(con)}" data-g="${g}"`:''}><input data-p="nombre" aria-label="Nombre y apellido" value="${e(n)}"><input data-p="codigo" aria-label="Últimos 4 números del documento de ${e(n||'esta persona')}" value="${e(k)}" inputmode="numeric" maxlength="12" placeholder="4 números"><input data-p="familia" aria-label="Número de familia de ${e(n||'esta persona')}" value="${g}" inputmode="numeric" maxlength="3" placeholder="${!con?'Familia':con==='*'?'Todas':'Elegir'}"><button class="btn texto" type="button" data-h="sacarpax" aria-label="Sacar a ${e(n||'esta persona')}">Sacar</button></div>`;
+const NO_VIAJAN='<p class="sub nov">No viajan, pero entran a mirar: quien paga, quien coordina. <span class="sinfam">Ven todo, menos la factura que sea de uno solo.</span><span class="confam">Ven lo de la familia que pongas. Si queda vacío, todo menos lo que pagó cada familia.</span></p>';
+function datos(){
+const v=X.viaje,faltan=v.archivos.length>0&&(!v.pasajeros.length||!v.destino),conCot=v.archivos.some((a)=>a.datos?.clase==='cotizacion'&&a.datos.incluye.length),fam=X.familias.length>0,g=(n)=>X.grupos[n]||'',filas=(v.pasajeros.length?X.accesos.filter((p)=>p.viaja):[{}]).map((p)=>FILA(p.nombre,p.codigo,g(p.nombre))).join(''),otros=X.otros.map((o)=>FILA(o.nombre,o.codigo,g(o.con),o.con||'?')).join('');
+return`<details ${datosAbiertos||faltan?'open':''} id="datos"><summary>Datos del viaje</summary><form class="ficha" id="fdatos" data-eran="${e(JSON.stringify({destino:v.destino,ficha:v.ficha,desde:v.desde,hasta:v.hasta,vendido:v.vendido.join('\n'),pax:X.gente}))}">${c('destino','Destino',v.destino)}${v.ejemplo?'':c('ficha','Número de ficha',v.ficha,I.ficha.numeros?'inputmode="numeric" required':'required')}${c('desde','Salen el',v.desde,'type="date"')}${c('hasta','Vuelven el',v.hasta,'type="date"')}
+   <fieldset class="todo ficpax ${fam?'fam':''}"><legend>Pasajeros${v.atlas.cuando&&v.nombresDe==='atlas'?', traídos de Atlas':''}</legend><p class="sub">Cada uno entra con los últimos 4 números de su documento.<span class="confam"> Ponele el mismo número de familia a los que viajan juntos: cada familia ve lo suyo y lo que es de todos.</span></p><div class="fpax cabp" aria-hidden="true"><span>Nombre y apellido</span><span>4 números</span><span class="confam">Familia</span><span></span></div>${filas}${otros?NO_VIAJAN+otros:''}<div class="acc"><button class="btn texto" type="button" data-h="otropax">Agregar pasajero</button><button class="btn texto" type="button" data-h="noviaja">Agregar a alguien que no viaja</button>${v.pasajeros.length>1?`<button class="btn texto" type="button" data-h="separar">${fam?'No separar por familia':'Son varias familias'}</button>`:''}${v.ejemplo||v.atlas.motivo||!I.conAtlas?'':'<button class="btn texto" type="button" data-h="atlas">Traer de Atlas otra vez</button>'}</div></fieldset>
+   ${conCot&&!v.vendido.length?'':`<label class="todo"><span>Qué más se vendió que haya que mandar, uno por renglón (entradas, trenes, excursiones)</span><textarea data-c="vendido" rows="2">${e(v.vendido.join('\n'))}</textarea></label>`}<div class="acc todo"><button class="btn lleno">Guardar datos</button></div></form>${vendedor()}</details>`;
+}
+function saldos(){
+const l=X.saldos,nuevo=!X.viaje.cerrada&&(!l.length||saldoAbierto==='nuevo'),todos=l.map(saldo).join('')+(nuevo?saldo(null):'');return l.length>3?`<details ${saldoAbierto?'open':''}><summary>Saldos pendientes: ${l.length}</summary>${todos}</details>`:todos;
+}
+function saldo(s){
+const v=X.viaje,q=X.accesos.filter((p)=>!p.bebe),n=s?.id||'nuevo',ve=s?s.para:(q.find((p)=>p.codigo&&!X.saldos.some((y)=>y.para===p.nombre))||q.find((p)=>p.codigo)||q[0])?.nombre||'';
+const fecha=s?'':X.saldoVence?`La fecha viene puesta ${X.saldoDias} días antes de la salida: cambiala si hace falta.`:v.desde?`Faltan menos de ${X.saldoDias} días para la salida: poné vos la fecha.`:'Todavía no está la fecha del viaje: poné vos hasta cuándo.';
+return`<details id="saldo-${n}" ${saldoAbierto===n?'open':''}><summary>${s?`Saldo pendiente${X.saldos.length>1&&s.para?' de '+e(s.para):''}: ${e(s.dice)}`:X.saldos.length?'Cargar otro saldo':'Cargar un saldo pendiente'}</summary><form class="ficha" id="fsaldo-${n}" data-saldo="${e(s?.id||'')}" data-eran="${e(s?s.sello:X.selloSaldos)}"><p class="sub todo">${s?`${s.para?`Lo ve sólo ${e(s.para)}${s.vio?`. Lo vio el ${dia(s.vio)}`:'. Todavía no lo vio'}.`:'No lo ve nadie: elegí quién.'} Cuando pague, tocá «Ya pagó» y deja de verlo.`:`Opcional. Lo ve sólo la persona que elijas, cuando entra a su carpeta. ${fecha}`}</p>
+   ${c('importe','Cuánto falta pagar',s?s.monto.replace(/^\D+/,''):'','inputmode="decimal" autocomplete="off" maxlength="20" placeholder="1.200" required')}<label><span>Moneda</span><select data-c="moneda">${Object.entries(I.monedas).map(([k,t])=>op(k,t,s?.moneda===k)).join('')}</select></label>${c('vence','Hasta cuándo',s?s.vence:X.saldoVence,'type="date" required')}
+   <label><span>Quién lo ve</span><select data-c="para" required><option value="">Elegir</option>${q.map((p)=>op(p.nombre,p.nombre,p.nombre===ve)).join('')}</select></label><div class="acc todo"><button class="btn lleno">Guardar saldo</button>${s?`<button class="btn" type="button" data-h="pagado" data-s="${s.id}">Ya pagó</button><button class="btn texto" type="button" data-h="sinsaldo" data-s="${s.id}">Lo cargué por error</button><button class="btn texto" type="button" data-h="otrosaldo">Cargar otro</button>`:''}</div></form></details>`;
+}
+const vendedor=()=>{if(X.viaje.ejemplo)return'';const v=X.viaje.vendedor,otros=I.vendedores.filter((x)=>x.email!==v.email);return`<div class="deq"><span>${v.nombre?`Vendedor: <strong>${e(v.nombre)}</strong>`:'<strong>Sin vendedor</strong>'}</span>${X.puede.pasar&&otros.length?`<select id="pasar" aria-label="Pasar la carpeta a otro vendedor"><option value="">Pasar a otro…</option>${otros.map((x)=>op(x.email,x.nombre)).join('')}</select>`:''}</div>`;};
+const sinNumeros=()=>(X.viaje.cerrada||!X.viaje.archivos.length||X.descartadas.some((m)=>m.k.startsWith('sincodigo:'))?[]:X.accesos.filter((p)=>p.viaja&&!p.codigo&&!p.bebe)),POCOS=12;
+function numeros(){
+const l=sinNumeros(),sinNum=X.activas.findIndex((m)=>m.k.startsWith('sincodigo:'));if(!l.length||l.length>POCOS)return'';
+return`<form id="fnums"><p>${l.length===1?`Para que pueda entrar ${e(l[0].nombre)}, poné los últimos 4 números de su documento.`:`${l.length<X.viaje.pasajeros.length?'Hay pasajeros que todavía no pueden entrar. P':'Para que puedan entrar, p'}oné los últimos 4 números del documento de cada uno.`}${X.viaje.atlas.pendiente?' Si no los tenés a mano, llegan solos de Atlas.':''}</p>${l.map((p)=>`<label><span>${e(p.nombre)}</span><input data-num="${e(p.nombre)}" inputmode="numeric" maxlength="12" autocomplete="off"></label>`).join('')}<button class="btn">Guardar</button>${sinNum>=0&&X.activas[sinNum].no?`<button class="btn texto" type="button" data-h="descartar" data-i="${sinNum}">${e(X.activas[sinNum].no)}</button>`:''}</form>`;
+}
+function accesos(){
+const q=X.accesos.filter((p)=>p.codigo||p.entro);if(!q.length||!(X.viaje.enviado||X.viaje.visitas.n))return'';
+const van=(l)=>(l.length>3?`${l.length} personas`:l.map((p)=>p.nombre).join(', ').replace(/, ([^,]*)$/,' y $1')),si=q.filter((p)=>p.entro),no=q.filter((p)=>!p.entro),sin=si.filter((p)=>p.sinVer);
+const t=[q.length===1?(si.length?`Entró el ${dia(si[0].entro)}`:'Todavía no entró'):`${si.length===1?'Entró':'Entraron'} ${si.length} de ${q.length}`,si.length&&no.length&&`Falta${no.length>1?'n':''} ${van(no)}`,sin.length&&(q.length===1?'No abrió lo último que se sumó':`${van(sin)} no ${sin.length>1?'abrieron':'abrió'} lo último que se sumó`)].filter(Boolean).join('. ')+'.';
+if(q.length===1)return`<p class="quien">${e(t)}</p>`;
+const l=X.accesos.map((p)=>`<li><strong>${e(p.nombre)}</strong><span>${p.viaja?'':'No viaja. '}${p.bebe?'Bebé: no necesita entrar':!p.codigo?(p.viaja?'No puede entrar: falta su documento':'No puede entrar hasta que elijas qué ve'):p.entro?`${p.repetido?'Entró alguien con este número':'Entró'} el ${dia(p.entro)}${p.sinVer?`. No abrió ${p.sinVer>1?`los últimos ${p.sinVer} archivos`:'el último archivo'}`:''}`:'No entró'}</span></li>`).join('');
+return`<details class="quien" ${$('.quien')?.open?'open':''}><summary>${e(t)}</summary><ul>${l}</ul></details>`;
+}
+const HACE={subir:'Subir archivo',datos:'Ver la lista',numeros:'Poner los números',familias:'Ver las familias',link:'Ver el link',avisos:'Ver el aviso',cambiarlink:'Cambiar el link',vendedor:'Cargar el celular',aceptar:'Ver la cotización',archivo:'Revisar los datos',ver:'Abrir el archivo',usar:'El nuevo reemplaza al viejo',compartir:'Sí, compartirlo',ir:'Ver el archivo',saldo:'Ver el saldo',pagado:'Ya pagó',quitar:'Quitarlos'};
+const marca=(m,i)=>{const h=m.hacer&&!(m.k==='sinhotel'&&I.yo.rol==='vendedor'&&I.conOperaciones)&&!(m.k==='contacto'&&X.viaje.vendedor.nombre&&!I.puede.usuarios)&&(m.boton||HACE[m.hacer.split(':')[0]]);return`<li class="${m.grave?'grave':''}"><h3>${e(m.t)}</h3><p>${e(m.d)}</p><div class="acc">${h?`<button class="btn" data-h="hacer" data-i="${i}">${h}</button>`:''}${m.no?`<button class="btn ${h?'texto':''}" data-h="descartar" data-i="${i}">${e(m.no)}</button>`:''}</div></li>`;};
+const fin=()=>{const v=X.viaje;return`<section class="fin"><a class="btn texto" target="_blank" rel="noopener" href="/respaldo/${v.id}">Historial y respaldo</a>${(v.enviado||v.visitas.n)&&!v.cerrada?'<button class="btn texto" data-h="cambiarlink">Cambiar el link</button>':''}${X.puede.borrar&&(v.ejemplo||(!X.entregada&&!(I.yo.rol==='vendedor'&&v.archivos.some((a)=>a.quien==='operaciones'))))?`<button class="btn texto" data-h="borrar">Borrar ${v.ejemplo?'el ejemplo':'esta carpeta y sus archivos'}</button>`:''}${v.cerrada||v.ejemplo?'':`<button class="btn texto" data-h="cerrar">Cerrar la carpeta</button>`}${cerrando?`<form class="ficha todo" id="fcerrar"><p class="todo">El pasajero deja de ver el viaje y se le dice que te escriba. Los archivos quedan guardados.</p><label><span>Por qué se cierra</span><select data-c="motivo" required><option value="">Elegir</option>${Object.entries(I.motivos).map(([k,t])=>op(k,t)).join('')}</select></label>${c('nota','Detalle, si hace falta','','maxlength="300"')}<div class="acc todo"><button class="btn lleno">Cerrar la carpeta</button><button class="btn texto" type="button" data-h="nocerrar">Cancelar</button></div></form>`:''}</section>`;};
+const LLEGO={nueva:()=>'Carpeta nueva',tomo:()=>'La abrió Operaciones y quedó a tu nombre',ajena:(v)=>`Ya tenía carpeta${v.vendedor.nombre?', de '+v.vendedor.nombre:''}`};
+const fijo=(x)=>JSON.stringify(x,(_,y)=>(y&&typeof y==='object'&&!Array.isArray(y)?Object.fromEntries(Object.entries(y).sort(([a],[b])=>(a<b?-1:1))):y));
+const loQueVe=()=>{const v=X.viaje;return fijo([v.destino,v.desde,v.hasta,v.pasajeros,v.archivos,v.vendedor,v.cerrada,X.avisos.map((a)=>[a.texto,a.para]),X.saldos,X.familias,X.ven,X.otros,X.guia]);};
+function pintarViaje(){
+const v=X.viaje,falta=X.pide.some((x)=>!x.esta&&!x.descartado),nums=numeros(),pregunta=X.puede.aceptar&&X.activas.some((m)=>m.k.startsWith('aceptar:')),a=X.activas.map((m,i)=>({m,i})).filter(({m})=>!(nums&&m.k.startsWith('sincodigo:'))&&!m.k.startsWith('aceptar:')),nadie=nums&&sinNumeros().length===v.pasajeros.length,misma=app.dataset.viaje===v.id&&!!$('.marco'),msjAbierto=misma&&$('#dmsj')?.open,puedeEntrar=X.accesos.find((p)=>p.codigo)?.nombre;
+document.title=v.destino||'Ficha '+v.ficha;
+const y=scrollY,foco=document.activeElement,desde=foco?.selectionStart,escritos=X.viaje.id===app.dataset.viaje?[...app.querySelectorAll('form[data-sucio]')]:[];
+if(!misma){app.innerHTML=`${CABEZA(I,true)}<div class="marco"><main class="vend"></main><aside class="pas" aria-label="Lo que ve el pasajero"><div class="fijo"><p></p></div></aside></div>`;loQueVeia='';}
+app.dataset.viaje=v.id;
+$('.vend').innerHTML=`
+  ${recien?`<div class="cuidado atl"><p><strong>${e(LLEGO[recien](v))}: ficha ${e(v.ficha)}${v.pasajeros[0]?', '+e(v.pasajeros[0]):''}.</strong></p><button class="btn" data-h="noesesta">No es ésta</button></div>`:''}
+  ${v.cerrada?`<div class="cuidado atl"><p><strong>${e(v.cerrada.texto)}.</strong> La cerró ${e(v.cerrada.quien)} el ${dia(v.cerrada.cuando)}. El pasajero ya no ve el viaje.</p><button class="btn" data-h="abrir">Volver a abrirla</button></div>`:''}
+  <h1>${e([v.destino,v.pasajeros[0]].filter(Boolean).join(', ')||'Ficha '+v.ficha)}</h1><p class="sub">${e([v.ejemplo?'Viaje de ejemplo, con datos inventados':(v.destino||v.pasajeros[0])&&'Ficha '+v.ficha,v.fechas,v.pasajeros.length&&v.pasajeros.length+(v.pasajeros.length>1?' pasajeros':' pasajero'),!v.ejemplo&&v.vendedor.email!==I.yo.email&&(v.vendedor.nombre?'Vendedor: '+v.vendedor.nombre:'Sin vendedor')].filter(Boolean).join('. '))}</p>
+  ${v.ejemplo?(v.archivos.length<8?'<div class="cuidado atl"><p>Mirá lo que marca. Después sumale los papeles que faltan y fijate cómo se va resolviendo.</p><button class="btn" data-h="sumar">Sumar los papeles que faltan</button></div>':''):''}
+  ${v.atlas.motivo&&!(v.atlas.pendiente&&v.pasajeros.length&&(nums||X.accesos.every((p)=>p.codigo||p.bebe||!p.viaja)))?`<div class="cuidado atl"><p>${e(v.atlas.motivo)} ${v.archivos.length||!I.lee?'Podés seguir igual y completar los pasajeros a mano.':'Mientras tanto subí el pasaje: de ahí salen el destino, las fechas y los nombres. Los números del documento llegan con Atlas, o los escribís vos en «Datos del viaje».'}</p>${v.atlas.pendiente&&!v.atlas.caido?'':'<button class="btn" data-h="atlas">Volver a probar</button>'}</div>`:''}
+  ${a.length&&v.archivos.length>6&&!v.cerrada?`<div><a class="salto" href="#revisar" data-h="bajar">Hay ${a.length} ${a.length>1?'cosas':'cosa'} para revisar</a></div>`:''}
+  <div class="extras">${datos()}${saldos()}</div>${X.enBok===false&&!v.ejemplo?'<p class="cuidado">Esa ficha no está en el reporte del BOK que hay cargado.</p>':''}
+  <section><h2>1. Subí los papeles</h2>${v.cerrada?'':`<div class="zona" id="zona"><p>${!v.archivos.length?`Todo lo que tengas del viaje, en PDF, foto o captura. Cédulas y pasaportes no: no hacen falta.${I.conOperaciones?' Operaciones carga los vouchers de hotel en esta misma carpeta.':''}`:X.pide.length?'Sumá acá lo que falte.':'Si sumás la cotización, te digo qué falta mandar.'}</p><button class="btn" data-h="elegir">${v.archivos.length?'Sumar archivos':'Elegir archivos'}</button></div>`}
+  <ul class="docs">${plegar(v.archivos,(d)=>'papel '+(d.datos?.clase||''),(d)=>(d.datos?I.clases[d.datos.clase]:'Sin completar'),archivo,(d)=>abierto===d.id||nuevos.has(d.id))}${subiendo.map((x,i)=>x.viaje!==id()?'':`<li class="${x.error?'fallo':''}">${icono('otro')}<div>${x.error?`<strong>No entró</strong><div class="error">${e(x.error)}</div><div class="f">${e(x.archivo.name)}</div><div class="acc">${x.sinSentido?'':`<button class="btn texto" data-h="reintentar" data-i="${i}">Probar de nuevo</button>`}<button class="btn texto" data-h="olvidar" data-i="${i}">Entendido</button></div>`:`<span class="sub">Leyendo ${e(x.archivo.name)}…</span>`}</div></li>`).join('')}</ul></section>
+  <section id="revisar"><h2 tabindex="-1" id="trev">2. Revisá</h2>${!v.archivos.length?'<p class="sub">Cuando subas la primera confirmación, acá aparece lo que falta o no cierra.</p>':a.length||falta?'<p class="sub">El pasajero no ve nada de esto.</p>':''}${pide()}<ul class="marcas">${plegar(a,({m})=>'marca '+m.t+(m.grave?'!':''),({m})=>m.t,({m,i})=>marca(m,i))}</ul>
+  ${v.archivos.length&&!a.length&&!falta?pregunta?'<p class="sub">Sólo queda decir, arriba, si la cotización es la que aceptó el pasajero.</p>':`<p class="listo">${X.pide.some((x)=>x.esta)?`Está todo lo de la cotización: ${e([...new Set(X.pide.filter((x)=>x.esta).map((x)=>I.clases[x.clase].toLowerCase()))].join(', '))}.`:'No queda nada para revisar.'}</p>`:''}${X.descartadas.length?`<details class="vistas" ${app.dataset.vistas?'open':''}><summary>Lo que ya resolviste (${X.descartadas.length})</summary><ul>${X.descartadas.map((m,i)=>`<li><span>${e(m.t)}: ${e(m.no.toLowerCase())}</span><button class="btn texto" data-h="volver" data-i="${i}">Volver a marcar</button></li>`).join('')}</ul></details>`:''}</section>
+  ${v.cerrada?'':`<section id="mandar"><h2>3. Mandá el link</h2>${nums}${X.noSeManda&&!(nadie&&v.archivos.some((x)=>x.compartir))?`<p class="${v.archivos.length?'cuidado':'sub'}">${e(X.noSeManda)}</p>`:''}
+  <div class="env">${X.noSeManda?'':`<button class="btn ${v.enviado&&!X.nuevo.length?'':'lleno'}" data-h="copiar">Copiar mensaje</button>`}${v.enviado&&X.link?'<button class="btn texto" data-h="copiarlink">Copiar sólo el link</button>':''}${v.archivos.length?`<a class="btn celu" target="_blank" rel="noopener" href="/vista/${v.id}">Ver como el pasajero</a>`:''}${v.enviado?`<p class="estado sub">Lo copiaste el ${dia(v.enviado)}.${X.nuevo.length&&!X.noSeManda?` El mensaje ahora cuenta lo nuevo: ${e(X.nuevo.join(', '))}.`:''}</p>`:X.noSeManda?'':'<p class="estado"><strong>Todavía no lo mandaste.</strong> Es el mismo link para todos, y lo que sumes después aparece ahí.</p>'}</div>
+  ${X.noSeManda?'':`<details id="dmsj" ${msjAbierto?'open':''}><summary>Ver o cambiar el mensaje</summary><textarea id="msj" rows="9" aria-label="Mensaje para el pasajero">${e(mensaje??X.mensaje)}</textarea></details>`}${accesos()}</section>${avisos()}`}
+  ${fin()}`;
+$('.fijo>p').innerHTML=`${v.cerrada?'Así lo veía el pasajero. Ahora el link le dice que la carpeta está cerrada.':`Así lo ve ${X.familias.length||X.otros.length?'cada uno':e(puedeEntrar||'el pasajero')} cuando entra.`}${X.guia&&!v.cerrada&&(X.puede.ajustes||v.ejemplo)?` ${X.guia.lista?'':X.guia.nombre?`La guía de ${e(X.guia.nombre)} es un borrador${v.ejemplo?': sólo se ve en el ejemplo':' y no la ve'}.`:`No hay guía de ${e(v.destino)}.`} ${X.puede.ajustes?`<a href="/destinos">${X.guia.lista?'Ver la guía del destino':X.guia.nombre?'Revisarla':'Escribirla'}</a>`:''}`:''}`;
+for(const f of escritos){document.getElementById(f.id)?.replaceWith(f);for(let d=f.closest('details');d;d=d.parentElement.closest('details'))d.open=true;}
+const otra=foco?.isConnected?foco:foco?.id&&document.getElementById(foco.id);if(otra&&otra!==document.body){otra.focus({preventScroll:true});if(desde!=null)try{otra.setSelectionRange(desde,desde);}catch{}}
+const ve=loQueVe();if(ve!==loQueVeia&&matchMedia('(min-width:921px)').matches){const f=$('.fijo iframe');if(f)f.contentWindow.location.reload();else $('.fijo').append(marcoVista(v.id));loQueVeia=ve;}scrollTo(0,y);
+}
+function marcoVista(i){const f=document.createElement('iframe');f.title='Vista del pasajero';f.src='pasajero.html'+location.search+'#vista/'+i;return f;}
+const limpio=(n)=>{const f=document.getElementById(n);if(f)delete f.dataset.sucio;};
+const poner=(x)=>{if(x.viaje.id!==id())return;X=x;pintarViaje();};
+async function mostrar(){
+try{
+if(!I||!id())I=await pedir('/api/inicio');
+if(!id()){X=null;delete app.dataset.viaje;return mostrarLista(I,{cartel,abrir});}
+const quiero=id(),x=await pedir('/api/viajes/'+quiero);if(quiero!==id())return;X=x;
+if(x.viaje.vendedor.email===I.yo.email){x.nuevos.forEach((n)=>nuevos.add(n));pedir(V('/visto'),'POST',{}).catch(()=>{});}
+pintarViaje();
+}catch(x){if(id()&&I){history.replaceState(null,'','#');cartel(x.message);await mostrar();}else app.innerHTML=`<main class="lista"><p>${e(x.message)}</p><p style="margin-top:14px"><button class="btn" data-h="recargar">Probar de nuevo</button></p></main>`;}
+}
+const deCero=async()=>{if(!X)alto=scrollY;cartel('');avisoNuevo='';abierto='';datosAbiertos=false;mensaje=null;nuevos=new Set();recien='';cerrando=false;saldoAbierto='';avisoPara='';delete app.dataset.vistas;scrollTo(0,0);await mostrar();if(!id())scrollTo(0,alto);};
+addEventListener('hashchange',deCero);
+addEventListener('beforeunload',(ev)=>{if(aMedias()||subiendo.some((x)=>!x.error))ev.preventDefault();});
+async function abrir(viaje,{archivos=[],nueva=false,ya=false,tomo}={}){
+dejarLista();history.pushState(null,'','#'+viaje);await deCero();if(X?.viaje.id!==viaje)return;
+recien=nueva?'nueva':tomo?'tomo':tomo===false?'ajena':'';if(recien)pintarViaje();else if(ya&&!archivos.length)cartel('Esa ficha ya tenía carpeta: es ésta.');
+if(archivos.length&&(tomo===undefined||confirm(`${LLEGO[recien](X.viaje)}${X.viaje.pasajeros[0]?': '+X.viaje.pasajeros[0]:''}. ¿${archivos.length>1?`Subimos ahí los ${archivos.length} archivos`:'Subimos ahí el archivo'}?`)))subir(archivos,'',nueva?recien:'');
+}
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible'||!I)return;if(id()&&X&&!subiendo.some((x)=>!x.error))try{const x=await pedir('/api/viajes/'+id());if(fijo(x)!==fijo(X))poner(x);}catch{}});
+async function subir(archivos,viejo='',llego=''){
+const v=id(),van=[...archivos].map((archivo)=>({viaje:v,ficha:X?.viaje.ficha,archivo,reemplaza:viejo}));if(!van.length)return;recien=llego;
+subiendo.push(...van);pintarViaje();
+await mandar(van,async(x,r,error)=>{
+if(error){x.error=error.message;x.sinSentido=error.codigo===400;}else subiendo=subiendo.filter((y)=>y!==x);
+if(id()!==v)return void(error&&cartel(`En la ficha ${x.ficha} no entró «${x.archivo.name}». ${error.message} Volvé a esa carpeta para probar de nuevo.`));
+if(r?.aviso)avisoNuevo=r.aviso;if(r)poner(r);else pintarViaje();if(r?.aviso)proponerAviso(X.sugeridos.find((s)=>s.texto===r.aviso));
+});
+if(id()===v&&!subiendo.some((x)=>!x.error))poner(await pedir('/api/viajes/'+v));
+}
+function proponerAviso(cual=X.sugeridos.at(-1)){const t=$('#faviso textarea');if(!t)return;const s=cual,p=$('#faviso select');limpio('faviso');t.value=avisoNuevo=s?.texto||avisoNuevo;avisoPara=s?.para||'';if(p)p.value=avisoPara||(X.familias.length?'*':'');t.closest('form').dataset.sucio='1';$('#avisos details').open=true;$('#avisos').scrollIntoView();cartel('Quedó el nuevo. Te dejé escrito el aviso para el pasajero: revisalo y publicalo.');}
+async function copiar(t){
+try{await navigator.clipboard.writeText(t);return;}catch{}
+const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();const va=document.execCommand('copy');x.remove();if(va)return;
+if($('#dmsj')){$('#dmsj').open=true;$('#msj').focus();$('#msj').select();}throw new Error('El navegador no dejó copiar. No pegues nada: saldría lo que copiaste antes. Marcá el texto y copialo a mano.');
+}
+async function copiado(t,mas={}){await copiar(t);try{return await pedir(V('/enviado'),'POST',{texto:t,...mas});}catch(y){if(y.codigo){mensaje=null;poner(await pedir(V()));throw y;}throw new Error('Se copió, pero no quedó anotado que lo mandaste. '+y.message);}}
+const descarte=async(k,si)=>{poner(await pedir(V('/descartes'),'POST',{k,si}));$('#trev')?.focus({preventScroll:true});},irA=(s,donde='center')=>{const x=$(s);for(let d=x?.parentElement?.closest('details');d;d=d.parentElement.closest('details'))d.open=true;x?.scrollIntoView({block:donde});};
+const conAviso=(r)=>{poner(r);if(r.aviso){avisoNuevo=r.aviso;proponerAviso(X.sugeridos.find((s)=>s.texto===r.aviso));}};
+async function conSaldo(x,listo,eran=elSaldo(x.id)?.sello){const n=x.id||'nuevo';let r;try{r=await pedir(V('/saldo'),'POST',{...x,eran});}catch(y){if(y.codigo===409){limpio('fsaldo-'+n);saldoAbierto=n;poner(await pedir(V()));}throw y;}limpio('fsaldo-'+n);saldoAbierto='';poner(r);cartel(listo);}
+async function sacarCarpeta(){try{await pedir(V('?vio='+X.viaje.archivos.length),'DELETE');location.hash='';}catch(y){if(y.codigo===409)poner(await pedir(V()));throw y;}}
+const elSaldo=(i)=>X.saldos.find((s)=>s.id===i);
+const HACER={
+...HACER_LISTA,recargar:()=>mostrar(),salir:async()=>{await pedir('/api/salir','POST',{});location.assign('/ingreso');},
+elegir:()=>{reemplaza='';elegirPapeles(id(),false,(f)=>{const r=reemplaza;reemplaza='';return id()?subir(r?f.slice(0,1):f,r):soltar(f);});},bok:()=>$('#elegirbok').click(),reemplazar:(b)=>{reemplaza=b.dataset.a;elegirPapeles(id(),true,(f)=>{const r=reemplaza;reemplaza='';return id()?subir(r?f.slice(0,1):f,r):soltar(f);});},
+reintentar:(b)=>{const[x]=subiendo.splice(b.dataset.i,1);subir([x.archivo],x.reemplaza);},olvidar:(b)=>{subiendo.splice(b.dataset.i,1);pintarViaje();},
+sumar:async(b)=>{b.disabled=true;b.textContent='Sumando…';await pedir('/api/ejemplo','POST',{todos:true});poner(await pedir(V()));},
+noesesta:async()=>{if(recien!=='nueva'){await pedir(V('/soltar'),'POST',{});location.hash='';}else if(!X.viaje.archivos.length||confirm('¿Borrar esta carpeta y sus archivos?'))await sacarCarpeta();},
+otropax:(b)=>{const f=b.closest('.ficpax'),z=f.querySelector('.nov')||b.closest('.acc');z.insertAdjacentHTML('beforebegin',FILA());f.form.dataset.sucio='1';z.previousElementSibling.querySelector('input').focus();},
+noviaja:(b)=>{const f=b.closest('.ficpax'),z=b.closest('.acc'),t=f.querySelector('.nov')?null:X.viaje.atlas.paga;z.insertAdjacentHTML('beforebegin',(f.querySelector('.nov')?'':NO_VIAJAN)+FILA(t?.nombre,t?.codigo,'','*'));if(t)cartel('Es el titular de la ficha en Atlas. Si es otra persona, cambialo.');f.form.dataset.sucio='1';[...f.querySelectorAll('[data-p=nombre]')].at(-1).focus();},
+separar:(b)=>{const f=b.closest('.ficpax'),si=f.classList.toggle('fam'),l=[...f.querySelectorAll('.fpax:not(.cabp,[data-con])')].map((r)=>[r.querySelector('[data-p=nombre]').value,r.querySelector('[data-p=familia]')]);b.textContent=si?'No separar por familia':'Son varias familias';if(si&&!l.some(([,i])=>i.value)&&new Set(Object.values(X.sugeridas)).size>1)for(const[n,i]of l)i.value=X.sugeridas[n]||'';f.form.dataset.sucio='1';if(si)l[0]?.[1].focus();},
+sacarpax:(b)=>{const f=b.closest('.fpax'),n=f.querySelector('[data-p=nombre]').value,q=X.accesos.find((p)=>p.nombre===n);if(q?.entro&&!confirm(`${n} ya entró a la carpeta. Si lo sacás, deja de verla. Si no tiene que volver a entrar, después cambiá el link: puede saber los números de otro. ¿Seguimos?`))return;b.closest('form').dataset.sucio='1';f.remove();},
+atlas:async(b)=>{if(X.viaje.pasajeros.length&&X.viaje.nombresDe!=='atlas'&&!confirm('Se reemplaza la lista de pasajeros por la de Atlas. ¿Seguimos?'))return;b.disabled=true;b.textContent='Consultando Atlas…';mensaje=null;limpio('fdatos');poner(await pedir(V('/atlas'),'POST',{}));if(!X.viaje.atlas.motivo)cartel('Pasajeros traídos de Atlas.');},
+bajar:(b,ev)=>{ev.preventDefault();irA('#revisar','start');$('#trev').focus({preventScroll:true});},
+editar:(b)=>{abierto=abierto===b.dataset.a?'':b.dataset.a;pintarViaje();},cancelar:()=>{limpio('ed-'+abierto);abierto='';pintarViaje();},
+tramo:(b)=>{b.closest('.acc').insertAdjacentHTML('beforebegin',MOM());b.closest('form').dataset.sucio='1';},
+leer:async(b)=>{b.disabled=true;b.textContent='Leyendo…';conAviso(await pedir(V(`/archivos/${b.dataset.a}/leer`),'POST',{}));},
+quitar:async(b)=>{const d=X.viaje.archivos.find((a)=>a.id===b.dataset.a);if(confirm(d.datos?.clase==='documento'&&!d.salio?'¿Quitar este documento? Se borra del todo.':'¿Quitar este archivo de la carpeta? El pasajero deja de verlo.'))conAviso(await pedir(V('/archivos/'+b.dataset.a),'DELETE'));},
+hacer:async(b)=>{
+const[h,a,viejo]=X.activas[b.dataset.i].hacer.split(':');
+if(h==='quitar'){const l=a.split(',');if(!confirm(`¿Quitar ${l.length>1?`estos ${l.length} archivos`:'este archivo'} de la carpeta?${X.entregada?' Quedan guardados en el respaldo.':''}`))return;b.disabled=true;let r;for(const x of l)r=await pedir(V('/archivos/'+x),'DELETE');return conAviso(r);}
+if(h==='vetodo'){b.disabled=true;return poner(await pedir(V(),'PUT',{pasajeros:X.accesos.filter((p)=>p.viaja).map((p)=>({nombre:p.nombre,codigo:p.codigo})),otros:X.otros.map((o)=>(o.nombre===a?{...o,con:'*'}:o)),eran:X.gente}));}
+if(h==='usar'){b.disabled=true;return conAviso(await pedir(V(`/archivos/${a}/enlugarde`),'POST',{viejo}));}
+if(h==='subir')return HACER.elegir();if(h==='link')return irA('#mandar','start');if(h==='numeros'&&$('#fnums')){irA('#fnums');return $('#fnums input').focus({preventScroll:true});}if(h==='avisos'){if(X.sugeridos.length){const de=X.activas[b.dataset.i].k;proponerAviso(X.sugeridos.find((s)=>de.startsWith('avisar:')&&de.endsWith(':'+s.para)));return cartel('');}if($('#avisos details'))$('#avisos details').open=true;return irA('#avisos','start');}if(h==='cambiarlink')return HACER.cambiarlink();
+if(h==='vendedor')return I.puede.usuarios?location.assign('/usuarios'):X.puede.pasar?(datosAbiertos=true,pintarViaje(),irA('#pasar')):cartel('Lo resuelve un vendedor al abrir la carpeta con el número de ficha.');
+if(h==='saldo'){saldoAbierto=a;pintarViaje();return irA('#saldo-'+a,'start');}if(h==='pagado')return HACER.pagado({dataset:{s:a}});
+if(h==='familias'){datosAbiertos=true;pintarViaje();if(!$('.ficpax.fam'))HACER.separar($('[data-h=separar]'));return irA('.ficpax','start');}
+if(h==='datos'||h==='numeros'){datosAbiertos=true;pintarViaje();return irA('#datos','start');}if(h==='aceptar'||h==='ir')return irA('#a-'+a);if(h==='ver')return void verPapel(V('/archivos/'+a));
+if(h==='compartir'){b.disabled=true;return poner(await pedir(V('/compartir'),'POST',{ids:a.split(',')}));}abierto=a;pintarViaje();irA('#a-'+a,'start');
+},
+descartar:(b)=>descarte(X.activas[b.dataset.i].k,true),volver:(b)=>{app.dataset.vistas='1';return descarte(X.descartadas[b.dataset.i].k,false);},nova:(b)=>{const x=X.pide[b.dataset.i];return descarte(x.k,!x.descartado);},
+desmarcar:async(b)=>{if(confirm('¿Desmarcarla? El pasajero deja de ver esta cotización.'))poner(await pedir(V('/aceptada'),'POST',{archivo:b.dataset.a,si:false}));},
+quitaraviso:async(b)=>poner(await pedir(V('/avisos'),'POST',{quitar:b.dataset.a})),
+copiaraviso:async(b)=>{poner(await copiado(`${I.publicada?'':'PRUEBA, no mandar al pasajero.\n\n'}${X.avisos.find((a)=>a.id===b.dataset.a).texto}\n\nEstá también en la carpeta del viaje:\n${X.link}`,{aviso:b.dataset.a}));cartel('Aviso copiado. Pegalo en el WhatsApp del pasajero.');},
+copiarlink:async()=>{await copiar(X.link);cartel('Link copiado.');},
+copiar:async()=>{
+const x=await copiado($('#msj').value);mensaje=null;poner(x);cartel('Mensaje copiado. Pegalo en el WhatsApp del pasajero.');
+},
+cambiarlink:async()=>{if(!confirm('El link que ya mandaste deja de servir para todos, y vas a tener que mandar el nuevo. ¿Lo cambiamos?'))return;mensaje=null;poner(await pedir(V('/link'),'POST',{}));irA('#mandar');cartel('Link nuevo. Mandáselo a los pasajeros.');},
+pagado:async(b)=>{const s=elSaldo(b.dataset.s);if(confirm(`¿Marcar como pago ${s.monto}${s.para?' de '+s.para:''}? Deja de verlo.`))await conSaldo({id:s.id,pagado:true},'Marcado como pago.');},sinsaldo:async(b)=>{if(confirm('¿Sacar este saldo? El pasajero deja de verlo.'))await conSaldo({id:b.dataset.s,quitar:true},'Saldo sacado.');},
+otrosaldo:()=>{saldoAbierto='nuevo';pintarViaje();irA('#saldo-nuevo','start');$('#fsaldo-nuevo input').focus({preventScroll:true});},
+cerrar:()=>{cerrando=true;pintarViaje();irA('#fcerrar');},nocerrar:()=>{cerrando=false;limpio('fcerrar');pintarViaje();},abrir:async()=>poner(await pedir(V('/cerrar'),'POST',{abrir:true})),
+borrar:async()=>{if(confirm(X.viaje.ejemplo?'¿Borrar el ejemplo?':'¿Borrar esta carpeta y todos sus archivos? No se puede deshacer.'))await sacarCarpeta();},
+};
+document.addEventListener('click',(ev)=>{const b=ev.target.closest('[data-h]');if(b&&HACER[b.dataset.h]){cartel('');probar(HACER[b.dataset.h])(b,ev);}});
+document.addEventListener('change',probar(async(ev)=>{
+const t=ev.target;
+if(t.dataset.c==='clase')return void t.closest('form').classList.toggle('cot',t.value==='cotizacion');
+if(t.dataset.para)return poner(await pedir(V('/archivos/'+t.dataset.para),'PUT',{para:t.value}));
+if(t.id==='pasar'&&t.value){const n=t.selectedOptions[0].text;if(!confirm(`¿Pasar esta carpeta a ${n}? El pasajero le va a escribir a ${n}.`)){t.value='';return;}const r=await pedir(V('/vendedor'),'POST',{email:t.value});if(I.puede.verTodas)poner(r);else{history.pushState(null,'','#');await deCero();}return cartel(`La carpeta ahora es de ${n}.`);}
+if(t.id==='elegir'){const f=[...t.files],r=reemplaza;t.value='';reemplaza='';return id()?subir(r?f.slice(0,1):f,r):soltar(f);}
+if(t.id==='elegirbok'&&t.files[0]){const f=t.files[0];t.value='';cartel('Leyendo el reporte…');const r=await pedir('/api/bok','POST',f,{'content-type':'application/pdf'});await mostrar();return cartel(`Listo: ${r.fichas} fichas.`);}
+if(t.dataset.compartir){
+const d=X.viaje.archivos.find((a)=>a.id===t.dataset.compartir);const ojo=d.mirar==='clave'?'Este archivo pide una contraseña para abrirse. ¿El pasajero la tiene?':d.mirar==='plata'?'Este archivo trae un número de cuenta. Si no lo esperabas, puede ser un engaño: ¿lo confirmaste con el proveedor?':d.mirar==='salud'?'Este archivo dice algo de la salud o un pedido especial de alguien. ¿Está bien que lo baje todo el que lo ve?':d.datos.muestra_precio?'Este archivo muestra un precio. ¿Revisaste que no sea el costo del proveedor?':'';if(t.checked&&ojo&&!confirm(ojo)){t.checked=false;return;}
+try{poner(await pedir(V('/archivos/'+d.id),'PUT',{compartir:t.checked}));}catch(y){t.checked=!t.checked;throw y;}
+}
+}));
+document.addEventListener('input',(ev)=>{const f=ev.target.closest('form');if(f?.id&&app.dataset.viaje)f.dataset.sucio='1';if(ev.target.id==='msj')mensaje=ev.target.value;if(f?.id==='faviso'){if(ev.target.dataset.c==='para')avisoPara=ev.target.value;else avisoNuevo=ev.target.value;}});
+const valores=(f)=>Object.fromEntries([...f.querySelectorAll('[data-c]')].filter((x)=>!x.closest('.mom')).map((x)=>[x.dataset.c,x.value]));
+document.addEventListener('submit',probar(async(ev)=>{
+ev.preventDefault();const f=ev.target;if(await enviarLista(f))return;const x=valores(f),v=X.viaje;
+if(f.id==='fdatos'){
+const fam=!!f.querySelector('.ficpax.fam'),dice=(r,k)=>r.querySelector(`[data-p=${k}]`).value.trim(),todas=[...f.querySelectorAll('.fpax:not(.cabp)')].map((r)=>({r,nombre:dice(r,'nombre'),codigo:dice(r,'codigo'),familia:fam?Number(dice(r,'familia').replace(/\D/g,''))||0:0})).filter((p)=>p.nombre||p.codigo);
+const l=todas.filter((p)=>!p.r.dataset.con).map(({r,...p})=>p),otros=todas.filter((p)=>p.r.dataset.con).map(({r,nombre,codigo,familia})=>({nombre,codigo,con:!fam||String(familia||'')===r.dataset.g?r.dataset.con:familia?String(familia):'*'})),eran=JSON.parse(f.dataset.eran),cambio=Object.fromEntries(['destino','ficha','desde','hasta'].filter((k)=>k in x&&x[k].trim()!==eran[k]).map((k)=>[k,x[k]]));
+if(todas.some((p)=>!p.nombre))throw new Error('Falta un nombre en la lista.');if(fam&&l.some((p)=>!p.familia))throw new Error(`Falta el número de familia de ${l.find((p)=>!p.familia).nombre}.`);
+if(fam&&new Set(l.map((p)=>p.familia)).size<2&&(l.length>=X.viaje.pasajeros.length||new Set(l.map((p)=>X.grupos[p.nombre]).filter(Boolean)).size>1))throw new Error('Están todos en la misma familia. Poné un número distinto a cada una, o tocá «No separar por familia».');
+if('vendido'in x&&renglones(x.vendido).join('\n')!==eran.vendido)Object.assign(cambio,{vendido:renglones(x.vendido),vendidoEra:renglones(eran.vendido)});if(JSON.stringify([...l.map((p)=>[p.nombre,p.codigo,...(p.familia?[p.familia]:[])]),...otros.map((o)=>[o.nombre,o.codigo,o.con,'no viaja'])])!==JSON.stringify(eran.pax))Object.assign(cambio,{pasajeros:l,otros,eran:eran.pax});
+const r=Object.keys(cambio).length?await pedir(V(),'PUT',cambio):X;datosAbiertos=false;mensaje=null;limpio('fdatos');poner(r);return cartel('Datos guardados.');
+}
+if(f.id==='fnums'){
+const n=Object.fromEntries([...f.querySelectorAll('[data-num]')].map((i)=>[i.dataset.num,i.value.trim()]));if(!Object.values(n).some(Boolean))throw new Error('Poné los números de al menos uno.');
+const r=await pedir(V(),'PUT',{pasajeros:X.accesos.filter((p)=>p.viaja).map((p)=>({nombre:p.nombre,codigo:p.codigo||n[p.nombre]||''})),eran:X.gente});limpio('fnums');mensaje=null;poner(r);return cartel('Guardado.');
+}
+if(f.dataset.saldo!==undefined)return conSaldo({...x,...(f.dataset.saldo?{id:f.dataset.saldo}:{})},`Guardado. Lo ve sólo ${x.para}, cuando entra a su carpeta.`,f.dataset.eran);
+if(f.dataset.acepta){const r=await pedir(V('/aceptada'),'POST',{archivo:f.dataset.acepta,opcion:x.opcion||'',para:x.para||''});limpio(f.id);poner(r);return cartel('Quedó como la cotización aceptada.');}
+if(f.id==='faviso'){const r=await pedir(V('/avisos'),'POST',{texto:x.texto,para:x.para||'',vio:X.sugeridos.flatMap((s)=>s.vio)});avisoNuevo=avisoPara='';limpio('faviso');poner(r);return cartel('Publicado en la carpeta. Al pasajero no le suena nada: tocá «Copiar para WhatsApp» y mandáselo.');}
+if(f.id==='fcerrar'){const r=await pedir(V('/cerrar'),'POST',x);cerrando=false;limpio('fcerrar');poner(r);return scrollTo(0,0);}
+if(!f.dataset.doc)return;if(!x.clase)throw new Error('Elegí qué es este archivo.');
+const viejo=v.archivos.find((a)=>a.id===f.dataset.doc)?.datos,momentos=[...f.querySelectorAll('.mom')].map((m)=>Object.fromEntries([...m.querySelectorAll('[data-c]')].map((i)=>[i.dataset.c,i.value]))),si=f.querySelector('[data-compartelo]');
+const r=await pedir(V('/archivos/'+f.dataset.doc),'PUT',{rev:Number(f.dataset.rev),datos:{...x,opciones:renglones(x.opciones),incluye:aIncluye(x.incluye,viejo?.incluye),destino:viejo?.destino||'',nombres:renglones(x.nombres),momentos},...(si?{compartir:si.checked}:{})});limpio(f.id);abierto='';conAviso(r);
+}));
+for(const n of['dragover','drop','dragleave'])document.addEventListener(n,(ev)=>{if(![...ev.dataTransfer.types].includes('Files'))return;ev.preventDefault();($('#zona')||$('#buscar'))?.classList.toggle('sobre',n==='dragover');if(n==='drop'&&I){const f=[...ev.dataTransfer.files];if(id()){if(!X?.viaje.cerrada)subir(f);}else soltar(f);}});
+mostrar();
+</script></body></html>

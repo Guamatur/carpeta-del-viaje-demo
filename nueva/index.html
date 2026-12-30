@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es-UY"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Carpeta del viaje</title>
+<meta property="og:title" content="Carpeta del viaje"><meta property="og:description" content="Demo con viajes y documentos inventados.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#000000">
+<style>:root{--marca:#cd0039;--marca2:#981632;--fondo:#fcf6eb;--alerta:#cd0039;--alerta2:#981632}@font-face{font-family:Texto;src:url(letra.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--gris:#efefef;--suave:#4d4d4d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:#fff;color:#000;font:500 1rem/1.5 Texto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--marca);outline-offset:2px}
+h1{font-size:clamp(1.75rem,3.2vw,2.5rem);line-height:1.08;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:1.3125rem;line-height:1.25;font-weight:700}
+.sub{color:var(--suave);font-size:0.9375rem}
+.btn{display:inline-block;min-height:44px;border-radius:10px;padding:9px 18px;font-weight:600;border:1.5px solid #000;background:#fff;text-decoration:none;color:#000}
+.btn:hover:not(:disabled){background:var(--gris)}
+.btn.lleno{background:var(--marca);border-color:var(--marca);color:#fff}
+.btn.lleno:hover:not(:disabled){background:var(--marca2);border-color:var(--marca2)}
+.btn.texto{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:3px;padding-inline:4px;font-weight:500}
+input,textarea,select{width:100%;border:1.5px solid #8a8a8a;border-radius:10px;padding:9px 12px;background:#fff;min-height:44px}
+textarea{resize:vertical;line-height:1.5;display:block}
+label>span{display:block;font-size:0.875rem;font-weight:600;margin-bottom:4px}
+.error{color:var(--alerta2);font-weight:600}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#cartel{pointer-events:none;position:fixed;left:16px;right:16px;bottom:20px;width:fit-content;max-width:560px;margin-inline:auto;background:#000;color:#fff;border-radius:12px;padding:13px 20px;font-weight:600;z-index:9}
+html,body{overscroll-behavior-y:none}
+html,body{height:100%}body{display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+nav{background:#000;color:#fff}nav div{max-width:1100px;margin:0 auto;display:flex}
+nav button{flex:1 1 auto;border:0;background:none;color:#fff;min-height:48px;padding:6px 2px;font-size:clamp(0.75rem,3.6vw,0.9375rem);font-weight:600;border-bottom:4px solid transparent}nav button[aria-pressed=true]{border-color:var(--marca)}nav :focus-visible{outline-color:#fff;outline-offset:-4px}
+#pista{grid-row:2;background:var(--fondo);border-bottom:1px solid #e6dccb;padding:8px 8px 8px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:0.9375rem;line-height:1.35}#pista span{flex:1 1 200px}#pista .btn{min-height:38px;padding:5px 14px}#pista .btn{order:3}#pista [aria-label]{border:0;background:none;width:40px;height:40px;font-size:1.375rem;line-height:1;flex:none;order:2}@media(min-width:700px){#pista [aria-label]{order:4}}@media(hover:none){#pista .btn:hover:not(:disabled){background:#fff}}
+#pantallas{grid-row:3;position:relative;min-height:0}#pantallas>*{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}#pantallas>iframe{background:none}.espera{opacity:.55}
+#inicio{overflow-y:auto}.cielo{overflow:hidden;background:var(--fondo)}.foto{display:block;width:100%;height:clamp(150px,28vh,280px)}@media(min-width:700px){.foto{width:600px;margin:0 auto;overflow:visible}}
+.franja{background:var(--marca);color:#fff}.franja>div{max-width:860px;margin:0 auto;padding:20px 22px 26px}.franja svg{height:30px;display:block;margin-bottom:18px}.franja p{margin-top:10px;font-size:1.0625rem;max-width:56ch}
+.pasos{max-width:860px;margin:0 auto;padding:8px 22px 20px}.pasos li{padding:20px 0;border-bottom:1px solid var(--gris);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center}.pasos p{margin-top:4px;max-width:58ch}.pasos .btn{min-width:180px;text-align:center}
+.suma{background:var(--fondo)}.suma>h2{max-width:860px;margin:0 auto;padding:26px 22px 0;font-size:1.5rem}.suma li{border-color:#e6dccb}.suma li:last-child{border:0}.suma h3{font-size:1.125rem;line-height:1.3}
+.pie{max-width:860px;margin:0 auto;padding:22px 22px 40px}
+dialog::backdrop{background:#0009}dialog h2{overflow-wrap:anywhere}
+#visor,#encima{border:0;padding:0;width:min(100vw,900px);max-width:none;height:100dvh;max-height:none;background:#e6e6e6;margin:0 auto}#visor[open],#encima[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#visor header,#encima header{background:#fff;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;border-bottom:1px solid #ccc}#visor header strong,#encima header strong{overflow-wrap:anywhere;font-size:0.9375rem;line-height:1.3}#visor .papel{overflow:auto;padding:10px}#visor img{width:100%;display:block;background:#fff;box-shadow:0 1px 8px #0003}#visor img.grande{width:200%}
+#encima{width:min(100vw,460px);background:#fff}#encima iframe{width:100%;height:100%;border:0;display:block}#encima header{grid-template-columns:minmax(0,1fr) auto}
+#pasan,#elegir{border:0;border-radius:16px;padding:22px;width:min(92vw,460px)}#pasan p{margin-top:10px;overflow-wrap:anywhere;white-space:pre-line}#elegir p{margin-top:6px}.acc{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:18px}
+.tilde{display:flex;gap:12px;align-items:center;min-height:46px;cursor:pointer;border-bottom:1px solid var(--gris)}.tilde input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--marca)}#elegir form{margin-top:10px}
+#cartel{bottom:84px}
+@media(max-width:560px){.pasos li{grid-template-columns:minmax(0,1fr)}.pasos .btn{width:100%}}
+@media(min-width:921px){#pasajero{max-width:430px;inset:20px auto auto 50%!important;transform:translateX(-50%);height:calc(100% - 40px)!important;border:10px solid #000!important;border-radius:44px}#pantallas{background:var(--fondo)}}
+</style></head>
+<body><nav aria-label="Partes de la demo"><div><button data-ir="inicio" aria-pressed="true">Inicio</button><button data-ir="pasajero">Pasajero</button><button data-ir="vendedor">Vendedor</button><button data-ir="operaciones">Operaciones</button><button data-ir="respaldo">Respaldo</button></div></nav>
+<div id="pista" role="status" hidden><span></span><button class="btn" hidden></button><button aria-label="Sacar esta ayuda">×</button></div>
+<div id="pantallas"><main id="inicio">
+<div class="cielo"><svg class="foto" viewBox="0 0 364 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="var(--fondo)" d="M-600 0h1600v150H-600z"/><circle cx="250" cy="82" r="42" fill="var(--marca)"/><path d="M34 52c50-26 96-32 150-24" fill="none" stroke="var(--marca2)" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/><path fill="var(--marca2)" d="M206 32l-26-12 5 11-13 3 13 3-3 10z"/><path fill="var(--marca2)" opacity=".35" d="M-600 100C-480 70-360 124-220 126-130 127-50 138 0 104c50-34 92-30 140-8 60 26 130 4 224-14 94-18 196 28 316 22 120-6 220-34 320-20v66H-600z"/><path fill="var(--marca2)" d="M-600 118C-470 100-330 136-200 138-120 139-60 152 0 128c70-28 130-12 190-2 64 10 116-6 174-20 66-16 196 26 326 20 110-5 210-22 310-14v38H-600z"/><path fill="var(--marca)" d="M-600 138C-450 128-300 146-180 146-110 146-60 156 0 143c90-20 220 10 364-8 96-12 236 13 376 7 100-4 180-12 260-4v12H-600z"/></svg></div>
+<div class="franja"><div><svg role="img" aria-label="Guamatur Viajes" id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1975.6 467.3">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <path class="cls-1" d="M0,467.3h467.3V0H0v467.3h0ZM49.8,49.8h367.8v367.8H49.8V49.8Z"/>
+      <path class="cls-1" d="M745.6,90.7c-7.1-6.7-15.4-12-24.7-15.6-9.3-3.8-19.3-5.6-30.1-5.8-8.9,0-18.2,1.5-27.6,4.5-9.4,3-18.2,7.8-26.6,14.5-8.3,6.7-15.1,15.5-20.4,26.5-5.2,10.9-7.8,23.8-7.8,38.8s3.4,27.7,10.2,39.9c6.7,12.3,16.2,22.2,28.4,29.6,12.2,7.5,25.6,11.5,40.5,12.2,13.1,0,26.8-3.4,41.3-10.3v-30.3c-14.8,8.6-27.6,12.9-38.5,12.9s-19.7-2.4-27.5-7.1c-7.7-4.8-13.7-11-17.9-18.6s-6.5-15.4-6.9-23.3c0-1.9-.2-3.7-.7-5,.1-13.2,2.8-24.1,7.9-32.5,5.2-8.5,11.7-14.7,19.8-18.5s17-5.7,26.7-5.7,16.3,2.3,23.8,6.9c7.5,4.7,13.4,11.3,17.8,20,4.5,8.8,6.9,18.9,7.1,30.4v77.9c0,9.4-2.3,17.7-6.9,25-4.6,7.2-11,12.8-19.2,16.8-8.2,3.9-17.4,5.9-27.5,5.9s-14.6-.6-21.2-1.8c-6.6-1.2-14.9-3.3-25-6.2l-7.3,26.5c17.8,6.1,35.9,9.2,54.4,9.2,17.5-.2,31.9-3.6,43.1-10.3,11.3-6.7,19.7-14.8,25.2-24.2,5.6-9.4,9.3-18.3,11-26.7,1.9-8.4,2.8-15.4,2.8-20.8v-81.7c-.7-10.5-3.1-20.3-7.2-29.2-4.1-9.1-9.8-16.9-16.9-23.7l-.1-.2Z"/>
+      <path class="cls-1" d="M909.7,168.7c-.8,10.1-4.8,19.1-12.1,27s-16.5,11.9-27.4,11.9c-6.4-.3-12.4-2-18.1-5.2-5.7-3.2-10.4-7.7-14-13.5-3.7-5.8-5.7-12.5-6.1-20.2v-96h-29.4v90.6c0,24,6.6,41.7,19.7,53.4,13.1,11.7,29,17.8,47.9,18.7,13.3,0,25.1-3,35.7-9,10.5-5.9,18.6-14.1,24.4-24.6,5.9-10.4,8.7-21.9,8.7-34.5v-94.6h-29.3v96h0Z"/>
+      <path class="cls-1" d="M1111,91.3c-6.8-6.8-15.2-12.2-25.4-16-10.1-4-21.5-5.9-34.3-5.9s-32.9,3.7-45.6,11c-12.6,7.3-22.2,17.2-28.7,29.6-6.4,12.4-9.5,26.1-9.5,41.2s3.7,31.4,11.4,44.2c7.5,12.9,17.4,22.7,29.5,29.6,12.2,6.9,24.7,10.4,37.9,10.4,7.4-.3,13.6-1,18.4-2.3s8.5-2.6,11.3-4.2,7.5-4.3,13.8-8.3v-35.1c-11.9,14.9-25.5,22.3-40.8,22.3s-17.4-2.3-25.4-6.7c-8-4.5-14.4-11-19.3-19.6s-7.3-18.7-7.3-30.3c.2-12.9,3.1-23.5,8.8-31.6,5.6-8.1,12.4-13.9,20.4-17.3,7.9-3.4,15.6-5.1,22.9-5.1,10.5,0,19.6,1.9,27.3,5.6,7.7,3.7,13.8,8.8,18.1,15.3,4.2,6.5,6.6,13.8,7,21.9v92.1h30.2v-89.6c0-9.7-1.7-19-5.2-27.7-3.6-8.8-8.5-16.6-15.3-23.3l-.2-.2Z"/>
+      <path class="cls-1" d="M1348.4,76.5c-8.6-4.8-17.8-7.1-27.4-7.1s-20.7,2.1-29,6.5c-8.4,4.2-14.8,9.5-19.1,15.9-11.4-14.5-26.1-21.9-44-22.4-11.9,0-22.3,2.4-31.4,7.4s-16,11.5-20.8,19.6-7.4,16.9-7.6,26.1v109.6h29.3v-96.8c0-11.4,2-20.5,6.1-27.4,4-7,12-10.6,23.7-10.8,9.6,0,17,3.2,22,9.7,4.9,6.5,7.5,15.3,7.5,26.5v98.8h30.1v-100.7c0-9.3,2.4-17.4,7.1-24.2,4.7-6.7,12.7-10.1,24-10.1,10.1.3,17.4,3.9,21.8,10.8,4.4,6.9,6.5,14.7,6.5,23.4v100.7h29.3v-109.6c0-9.5-2.5-18.3-7.6-26.5s-12.1-14.7-20.6-19.4h.1Z"/>
+      <path class="cls-1" d="M1528.6,185.3c-11.8,14.9-25.5,22.3-40.8,22.3s-17.4-2.3-25.4-6.7c-8-4.5-14.4-11-19.3-19.6s-7.4-18.7-7.4-30.3c.3-12.9,3.2-23.5,8.8-31.6,5.7-8.1,12.5-13.9,20.4-17.3,7.9-3.4,15.6-5.1,22.9-5.1,10.5,0,19.6,1.9,27.4,5.6,7.7,3.7,13.7,8.8,18,15.3s6.6,13.8,7.1,21.9v92.1h30.1v-89.6c0-9.7-1.7-19-5.1-27.7-3.4-8.8-8.6-16.6-15.3-23.3-6.8-6.8-15.2-12.2-25.4-16-10.2-4-21.5-5.9-34.3-5.9s-33,3.7-45.6,11-22.2,17.2-28.7,29.6c-6.4,12.4-9.6,26.1-9.6,41.2s3.8,31.4,11.4,44.2c7.6,12.9,17.4,22.7,29.5,29.6s24.7,10.4,37.9,10.4c7.5-.3,13.5-1,18.3-2.3,4.7-1.3,8.6-2.6,11.4-4.2,2.9-1.6,7.4-4.3,13.7-8.3v-35.3Z"/>
+      <path class="cls-1" d="M1637.2,32.1h-29.1v150.1c0,9,1.6,17.3,4.8,24.8,3.3,7.5,8.7,13.5,16.1,18,7.3,4.6,16.7,6.9,28.1,6.9h36.9v-27.7h-36.1c-6.8,0-11.9-1.5-15.4-4.8-3.6-3.2-5.4-7.1-5.4-11.5v-87.6h56.9v-27.7h-56.9v-40.6l.1.1Z"/>
+      <path class="cls-1" d="M1829.4,168.7c-.7,10.1-4.8,19.1-12.1,27-7.3,7.9-16.4,11.9-27.4,11.9-6.4-.3-12.5-2-18.2-5.2s-10.2-7.7-14-13.5c-3.7-5.8-5.7-12.5-6-20.2v-96h-29.4v90.6c0,24,6.5,41.7,19.6,53.4,13.1,11.7,29.1,17.8,48,18.7,13.2,0,25.1-3,35.5-9,10.6-5.9,18.7-14.1,24.5-24.6,5.8-10.4,8.8-21.9,8.8-34.5v-94.6h-29.3v96h0Z"/>
+      <path class="cls-1" d="M1966.5,69.3c-9.7,0-18.1,2-25.1,6.2-7.1,4.1-12.6,9.2-16.4,15.6v-18.4h-27.9v159.3h29.4v-83.8c.4-12.4,3.8-24,10.2-34.9,6.4-10.9,17-16.3,32-16.3h6.9v-27.7h-9.1Z"/>
+      <path class="cls-1" d="M1011.1,383.2c-7.2,23.1-10.8,36.1-10.8,39.3h-1.4c0-3.2-3.6-16.8-10.8-40.7-7.2-23.9-10.8-37.8-10.8-41.8h-25.6c0,3.9,5.7,21.4,17,52.3,11.3,31,17,48.5,17,52.6h22.2c0-4.3,6.1-21.8,18.4-52.4,12.3-30.6,18.4-48.2,18.4-52.6h-22.7c0,5.8-3.6,20.2-10.8,43.2l-.1.1Z"/>
+      <path class="cls-1" d="M1090.2,340c.7,13.8,1,30.4,1,50.1s-.4,38.2-1,54.9h22.8c-.7-16.3-1-34.6-1-54.9s.4-36.5,1-50.1h-22.8Z"/>
+      <path class="cls-1" d="M1226.7,340h-30.5c0,3.3-6.3,21.1-18.8,53.4s-18.8,49.5-18.8,51.6h24.3c0-3.8,2.5-13.9,7.6-30.2h37.2c4.9,16.6,7.3,26.6,7.3,30.2h25.8c0-2.9-5.7-20.4-17.1-52.4s-17.1-49.5-17.1-52.6h.1ZM1194.2,399.4c9.5-27.9,14.3-42.9,14.3-45h1.3c0,2.3,4.6,17.3,13.8,45h-29.4Z"/>
+      <path class="cls-1" d="M1330,401c0,12.3-2.3,20.6-6.9,25-3.2,3.1-8.3,4.6-15.3,4.6s-7.2-.8-10.8-2.4l-1.5,17.3c4.7,1.1,9.4,1.7,14.1,1.7,13.2,0,22.9-3.2,29.1-9.7,7.4-7.5,11-20.2,11-38.1s.3-43.3,1-59.3h-22c.8,16.1,1.2,36.4,1.2,61l.1-.1Z"/>
+      <path class="cls-1" d="M1426.8,398c11.4,0,23.5.3,36,.8v-16.8c-12.8.6-24.8.9-36,.9,0-10.2-.3-19-.8-26.4,13.1,0,27.7.4,43.9,1.3l.9-17.7h-65.5c.7,13.8,1,30.5,1,50.1s-.4,38.7-1,54.9h68.6l.6-17.7c-16.7.9-32.4,1.4-47.1,1.4-.4-9.5-.6-19.7-.6-30.6v-.2Z"/>
+      <path class="cls-1" d="M1564.1,382c-8.7-3.5-14.3-6.2-16.9-8.1-3-2.3-4.4-5.2-4.4-8.8,0-6.8,6.3-10.2,19-10.2s16.3,1.3,23.5,3.9l3-17.9c-7.1-1.8-16-2.7-26.5-2.7s-22.7,2.6-29.5,7.8c-6.9,5.2-10.3,12.4-10.3,21.7s2.6,14.6,7.8,20.1c4.1,4.3,10.5,8.3,18.9,11.9,9.4,4,15.6,7.2,18.6,9.7,3.5,2.8,5.3,6.2,5.3,10.3s-1.9,6.7-5.6,8.4c-3.8,1.7-9.9,2.5-18.5,2.5s-16-1.5-24.7-4.5l-4,18c8.8,2.5,18.4,3.7,28.6,3.7,30.2,0,45.3-10.5,45.3-31.5s-3-16.1-9.1-22.1c-4.6-4.5-11.4-8.5-20.6-12.3l.1.1Z"/>
+    </g>
+  </g>
+</svg>
+<h1>Carpeta del viaje</h1><p>El vendedor sube los papeles, el sistema le avisa qué no cierra y el pasajero tiene todo en un solo link. La agencia se queda con el respaldo.</p></div></div>
+<ol class="pasos" style="list-style:none;margin:0 auto"><li><div><h2>Entrá como pasajera</h2><p>Sos Julieta y te vas a Cancún. Mirá cuánto te falta pagar, bajá tus papeles y guardá el viaje para verlo sin internet.</p></div><button class="btn lleno" data-va="pasajera">Ver mi viaje</button></li>
+<li><div><h2>Pasá del lado del vendedor</h2><p>La carpeta de Porto de Galinhas tiene errores. Mirá qué marcó el sistema y subí los papeles que faltan.</p></div><button class="btn lleno" data-va="porto">Revisar una carpeta</button></li>
+<li><div><h2>Mirá qué quedó anotado</h2><p>Lo que hiciste como Julieta está en el respaldo, con fecha y hora.</p></div><button class="btn lleno" data-va="respaldo">Ver el respaldo</button></li></ol>
+<section class="suma"><h2>Tres situaciones de todos los días</h2><ul class="pasos">
+<li><div><h3>Cambió un vuelo</h3><p>El vendedor sube el pasaje nuevo. El sistema saca el viejo, deja escrito el aviso y avisa si algo ya no coincide.</p></div><button class="btn" data-va="cambio">Cambiar el vuelo</button></li>
+<li><div><h3>Dos familias en la misma ficha</h3><p>Cada una ve lo suyo y su saldo. La abuela, que paga y no viaja, ve sólo lo de los suyos.</p></div><button class="btn" data-va="familias">Ver a cada familia</button></li>
+<li><div><h3>Operaciones carga todo junto</h3><p>Cuatro vouchers de cuatro viajes, de una vez. Cada uno va a su carpeta, y el que está mal emitido queda marcado.</p></div><button class="btn" data-va="juntos">Repartir los vouchers</button></li></ul></section>
+<p class="pie sub">Es un prototipo. Las personas, las empresas, los importes y los documentos son inventados. Lo que toques queda sólo en tu pantalla y se borra al cerrarla.</p></main></div>
+<dialog id="visor" aria-label="Documento"><header><strong></strong><button class="btn lleno" id="bajar">Descargar</button><button class="btn" id="cerrar">Cerrar</button></header><div class="papel"><p></p><img alt="" hidden></div></dialog>
+<dialog id="encima" aria-label="Así lo ve el pasajero"><header><strong>Lo que ve cada pasajero, mirado desde la agencia</strong><button class="btn" data-c>Cerrar</button></header><div class="cabe"></div></dialog>
+<dialog id="elegir"><h2></h2><p class="sub"></p><form><div></div><div class="acc"><button class="btn lleno">Subir los elegidos</button><button class="btn" value="todos">Subir todos</button><button class="btn texto" type="button" data-c>Cancelar</button></div></form></dialog>
+<dialog id="pasan"><h2></h2><p></p><div class="acc"><button class="btn lleno"></button><button class="btn texto" data-c>Cerrar</button></div></dialog><div id="cartel" role="status" hidden></div>
+<script>self.temprano = (ev) => { const b = ev.target.closest('[data-ir],[data-va]'); if (b) { self.PIDIO?.classList.remove('espera'); self.PIDIO = b; b.classList.add('espera'); } }; addEventListener('click', temprano);
+setTimeout(() => { if (!self.DEMO) document.querySelector('.pie').insertAdjacentHTML('beforebegin', '<p class="pie" style="padding-bottom:0"><strong>Si los botones no hacen nada, abrí este link en Chrome o en Safari, con el sistema del teléfono al día.</strong></p>'); }, 25000);</script>
+<script src="foto.js?v=37a2c45c"></script><script src="motor.js?v=37a2c45c"></script><script src="demo.js?v=37a2c45c"></script></body></html>
