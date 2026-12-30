@@ -894,7 +894,7 @@ const{SIGNO}=M_controles;
 const{arreglarFicha}=M_publico_ficha;
 const URUGUAY={
 nombre:'Uruguay',gentilicio:'uruguaya',hora:'America/Montevideo',celular:'099 000 000',monedas:{USD:'Dólares',UYU:'Pesos uruguayos'},
-documento:'Cédula o pasaporte',ayuda:'En la cédula, contá también el que va después del guion: 1.234.*567-8*',entero:'En la cédula, con el que va después del guion.',
+documento:'Cédula o pasaporte',ayuda:'En la cédula, contá también el que va después del guion: X.XXX.*XXX-X*',entero:'En la cédula, con el que va después del guion.',
 pista:'Fijate el número que va después del guion, o probá con el otro documento: la cédula o el pasaporte.',
 autoridad:'la Unidad Reguladora y de Control de Datos Personales (URCDP)',autoridadCorta:'la URCDP',registro:true,plazo:'cinco días hábiles',
 };
@@ -920,6 +920,7 @@ try{if(!new RegExp(m.ficha.forma).test(arreglarFicha(m.ficha.ejemplo)))mal.push(
 try{diaEn(P.hora);}catch{mal.push(`marca.json: «${P.hora}» no es una zona horaria. Va como America/Montevideo.`);}
 const M=Object.keys(P.monedas||{}),signos=M.map((k)=>SIGNO[k]||k);if(!M.length||M.some((k)=>!/^[A-Z]{3}$/.test(k)||!P.monedas[k]))mal.push('marca.json: las monedas van como { "USD": "Dólares" }.');
 const igual=signos.find((s,i)=>signos.indexOf(s)!==i);if(igual)mal.push(`marca.json: hay dos monedas que se escriben «${igual}», y el pasajero no sabría cuál es. Dejá una sola.`);
+if(/\d{3}/.test(P.ayuda))mal.push('marca.json: «ayuda» no puede llevar un número de ejemplo, porque hay pasajeros que ponen ése. Va con equis: X.XXX.*XXX-X*.');
 const faltan=P.nombre===URUGUAY.nombre?[]:Object.keys(URUGUAY).filter((k)=>suyo[k]===undefined||suyo[k]==='');if(faltan.length)mal.push(`marca.json: si el país no es Uruguay hay que completar también ${faltan.map((k)=>`«${k}»`).join(', ')}.`);
 for(const[que,n]of[['whatsapp',m.whatsapp],['guardia',m.guardia?.telefono]])if(n&&!numeroEntero(n,P.nombre))mal.push(`marca.json: el teléfono de «${que}» no está completo. Va así: ${P.celular}. Si es de otro país, con el + y el código.`);
 for(const f of ARCHIVOS)if(!fs.existsSync(path.join(carpeta,f)))mal.push(`Falta ${f} en la carpeta de la marca.`);
@@ -1998,6 +1999,6 @@ return{NODO,controles:M_controles,
 arrancar({app,disco,pax,ahora}){
 for(const o of[app,disco])for(const[k,t]of Object.entries(o))NODO.A.set(k,Buffer.from(t));
 const config={publicada:true,direccion:'https://tu-viaje.ejemplo',puerto:0,escuchar:'',secreto:'demo-sin-nada-que-cuidar-demo-demo',supabase:null,google:null,administradores:[],clave:'demo',lecturasPorDia:1e6,atlas:null,avisos:null,borrarMeses:0,pruebaAnios:0,espacioGB:100,version:'',datos:'/c'};
-return M_servidor.crearServidor({config,marca:{bok:false},almacen:M_almacen.enDisco('/c',ahora),atlas:async(f)=>structuredClone(pax[f]||pax.otra),pedir:noHay,ahora});
+return M_servidor.crearServidor({config,marca:{bok:false,pais:{pista:'Los números para probar están arriba del casillero.'}},almacen:M_almacen.enDisco('/c',ahora),atlas:async(f)=>structuredClone(pax[f]||pax.otra),pedir:noHay,ahora});
 }};
 })();

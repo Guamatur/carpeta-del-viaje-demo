@@ -39,7 +39,7 @@ function comoPasajero(clave){$('#encima').open&&$('#encima').close();ir('pasajer
 function encima(id,rol){const f=document.createElement('iframe');f.title='Así lo ve el pasajero';f.dataset.rol=rol;f.src=`pasajero.html${V}#vista/${id}`;$('#encima .cabe').replaceChildren(f);$('#encima').showModal();}
 $('#encima').onclose=()=>$('#encima .cabe').replaceChildren();
 const VA={
-pasajera:()=>{ir('pasajero','v/'+(claveDe(ids.cancun)||claves.cancun));pista('pasajero','Sos Julieta. Entrás con 2468, los últimos números de tu documento.');},
+pasajera:()=>{ir('pasajero','v/'+(claveDe(ids.cancun)||claves.cancun));pista('pasajero','Sos Julieta. Para entrar, poné 2468.');},
 porto:()=>{ir('vendedor',ids.porto);pista('vendedor','Sos Andrés, el vendedor. En rojo está lo que no cierra. Con «Sumar archivos» elegís los papeles que faltan.');},
 respaldo:()=>{deQuien.respaldo='vendedor';ir('respaldo',ids.cancun);},
 cambio:()=>{ir('vendedor',ids.cancun);pista('vendedor','Sos Andrés. Tocá «Sumar archivos» y subí «Pasajes con horario nuevo».');pistas.vendedor.paso='cambio';},

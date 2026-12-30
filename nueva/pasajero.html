@@ -39,7 +39,7 @@ body{display:flex;flex-direction:column;background:#fff}
 .franja h1{font-size:2rem;overflow-wrap:anywhere}.franja p{margin-top:8px;font-size:0.9375rem}.franja .falta{font-weight:700}
 form{padding:22px}#socorro .sub{margin-top:14px}form label{font-weight:700;font-size:1.125rem;display:block}form label+.sub{margin-top:4px}#mas label{margin-top:16px}
 #cod,#ape{margin-top:12px;height:58px;font-size:1.5rem;font-weight:700;text-align:center}#cod{letter-spacing:.12em}#ape{margin-top:8px;font-size:1.25rem}
-form .btn{width:100%;margin-top:14px;min-height:52px;text-align:center}form .error{margin-top:12px}#priv{margin-top:26px;font-size:0.875rem}#priv a{color:var(--marca2)}.wa{margin-top:14px}
+form .btn{width:100%;margin-top:14px;min-height:52px;text-align:center}form .error{margin-top:12px}form .error:empty{margin:0}#priv{margin-top:26px;font-size:0.875rem}#priv a{color:var(--marca2)}.wa{margin-top:14px}
 .grande{font-size:1.25rem;font-weight:700;line-height:1.3}.grande+p{margin-top:8px}.tira{background:#000;color:#fff;padding:10px 22px;font-size:0.9375rem;text-align:center}.tira select{width:auto;max-width:100%;min-height:36px;padding:4px 8px;color:#000;margin-left:6px}
 .es-hoy{background:var(--fondo);border-radius:14px;padding-bottom:14px;margin-top:18px}.es-hoy h2{color:var(--marca2)}.es-hoy p{margin-top:6px}.es-hoy li{border-color:#e6dccb!important}.ojo{display:block;font-weight:700;margin-top:4px}.pie{padding:10px 22px 0}
 .pasados{padding:14px 22px 0}.pasados summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}.pasados .dia{padding-inline:0}.deotros{padding-inline:0}.deotros+.sub{margin-top:14px}
@@ -67,7 +67,7 @@ form .btn{width:100%;margin-top:14px;min-height:52px;text-align:center}form .err
 @media(max-height:480px),(max-width:300px){.foto{display:none}}
 @media print{body{display:block;height:auto}.rueda{overflow:visible}.barra,.foto,.oferta,.abrir,.aviso .btn{display:none!important}.franja{background:none;color:#000}.dia{break-inside:avoid}.aviso,.aviso.suave{background:none;color:#000;border:1.5px solid #000}.sub,.dia .s,.h{color:#000}}
 </style></head>
-<body data-doc="Cédula o pasaporte" data-ayuda="En la cédula, contá también el que va después del guion: 1.234.*567-8*" data-entero="En la cédula, con el que va después del guion." data-pais="Uruguay"><main class="rueda" id="cont" tabindex="-1"><p class="hoja ancho">Abriendo tu viaje…</p><p class="hoja ancho tarda">Está demorando más de lo normal. <a href="">Volver a cargar</a>. Si sigue igual, probá desde otro teléfono o pedile los archivos a tu vendedor.</p><noscript><p class="hoja ancho">Para ver tu viaje, abrí este link en el navegador del teléfono, con JavaScript prendido.</p></noscript></main><nav class="barra" id="barra" hidden></nav>
+<body data-doc="Cédula o pasaporte" data-ayuda="En la cédula, contá también el que va después del guion: X.XXX.*XXX-X*" data-entero="En la cédula, con el que va después del guion." data-pais="Uruguay"><main class="rueda" id="cont" tabindex="-1"><p class="hoja ancho">Abriendo tu viaje…</p><p class="hoja ancho tarda">Está demorando más de lo normal. <a href="">Volver a cargar</a>. Si sigue igual, probá desde otro teléfono o pedile los archivos a tu vendedor.</p><noscript><p class="hoja ancho">Para ver tu viaje, abrí este link en el navegador del teléfono, con JavaScript prendido.</p></noscript></main><nav class="barra" id="barra" hidden></nav>
 <script type="module">
 if(parent===self)location.replace('./');
 const DEMO=parent.DEMO||parent.parent?.DEMO,ROL=frameElement?.dataset.rol||parent.frameElement?.dataset.rol,fetch=(ruta,o)=>DEMO.pedir(ROL,ruta,o),verPapel=(ruta)=>DEMO.abrir(ROL,ruta);
@@ -129,8 +129,8 @@ const hoy=()=>{const h=new Date();return new Date(Date.UTC(h.getFullYear(),h.get
 async function entrar(aviso=''){
 $('#barra').hidden=true;D=null;document.title='Tu viaje';
 $('#cont').innerHTML=`${TAPA('Tu viaje','Vuelos, hotel y archivos en un solo lugar.')}<form class="ancho" id="fentrar"><label for="cod" id="lcod">Poné los últimos 4 números de tu documento</label><p class="sub" id="ayuda">${e(TEXTO.doc)}. ${e(TEXTO.ayuda).replace(/\*(.+?)\*/,'<strong>$1</strong>')}</p><input id="cod" inputmode="numeric" autocomplete="off" maxlength="20" required aria-describedby="ayuda err">
-  <div id="mas"></div><button class="btn lleno">Ver mi viaje</button><p class="error" id="err" role="alert">${e(aviso)}</p><div id="socorro"></div><p class="sub" id="priv"></p></form>`;
-$('#fentrar').insertAdjacentHTML('beforeend',`<p class="sub" style="margin-top:18px">${e(DEMO.codigos(clave))}</p>`);
+  <div id="mas"></div><p class="error" id="err" role="alert">${e(aviso)}</p><button class="btn lleno">Ver mi viaje</button><div id="socorro"></div><p class="sub" id="priv"></p></form>`;
+$('#cod').insertAdjacentHTML('beforebegin',`<p id="prueba" style="margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--fondo);font-size:0.9375rem">${e(DEMO.codigos(clave)).replace(/\d{4}/g,'<strong>$&</strong>')}</p>`);
 $('#fentrar').onsubmit=async(ev)=>{
 ev.preventDefault();const b=$('#fentrar button');b.disabled=true;b.textContent='Abriendo…';
 try{await pedir(`/v/${clave}/entrar`,'POST',{codigo:$('#cod').value,apellido:$('#ape')?.value});recordar(SALIO);recien=true;await traer();recien=false;}catch(x){
